@@ -1,0 +1,69 @@
+Welcome to the amazon-freertos wiki!
+* Now we are trying translating this documents to English.
+* Stable release is here: https://github.com/renesas-rx/amazon-freertos/releases/
+* Currently, simple version of document exists in following URL.
+	* [RX MCUs Amazon FreeRTOS: readme](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas)
+* If you have [Renesas Starter Kit+ for RX65N-2MB](https://www.renesas.com/us/en/products/software-tools/boards-and-kits/renesas-starter-kits/renesas-starter-kitplus-for-rx65n-2mb.html), you can find quick start guide into [Amazon Web Services](https://docs.aws.amazon.com/freertos/latest/userguide/index.html).
+
+Currently, following contents are for Japanese only.
+
+----
+
+# はじめに
+
+RX65Nを用いたAmazon FreeRTOSの使用方法を解説します。
+Amazon FreeRTOSを用いてRX65NをAWS(Amazon Web Services)に接続することが可能です。
+RX65Nに接続されたセンサ情報をAWSにアップロードし、AWSの各種サービスと連携させることができます。
+
+# 開発環境
+1. [[開発環境を揃える]]
+1. [[開発環境を使う]]
+1. [[CS+を使う]]
+# チュートリアル
+1. [[デバイスをAWS IoTに登録する]]
+1. [[Amazon FreeRTOSをダウンロードする]]
+1. [[Amazon FreeRTOSを設定する]]
+1. [[Amazon FreeRTOSを実行し、RX65NをAWS IoTに接続する]]
+# AWSの各種サービスを使用する
+1. [[シャドウを使用しAWSからRX65Nを制御]]
+1. [[ElasticSearchを使用しRX65Nに接続されたセンサデータをAWSで可視化]]
+1. [[Lambdaを使用しAWS経由でRX65N間のM2M通信]]
+# Tracealyzerの活用
+1. [[Tracealyzerの活用]] 
+# OTAの活用
+1. [[OTAの活用]] 
+# Amazon FreeRTOSのシステムに関する考察
+1. [[ソフトウェアアーキテクチャ]]
+1. [[機能ブロックとAPIプロトタイプ]]
+1. [[RXマイコンにおける実装(システムタイマとソフトウェア割り込み)]]
+1. [[スリープ機能]]
+1. [[タスク切り替えと割り込み発生時のレイテンシ]]
+1. [[ネットワークインタフェースとデバイスドライバの結合]]
+1. [[Amazon FreeRTOS Qualification Program]]
+1. [[Amazon FreeRTOS ROM/RAM容量考察]]
+1. [[Amazon FreeRTOS でFreeRTOS+TCPのみ使う方法]]
+1. [[シミュレータで動作させる]]
+1. [[乱数生成]]
+# Amazon FreeRTOSの通信性能に関する考察
+1. [[TCP/IP層の通信性能評価]]
+1. [[RX65N内蔵セキュリティIPを活用したSSL/TLS層の通信性能評価]]
+1. [[Tracealyzerを用いた通信中のCPU負荷率評価]]
+# セキュリティに関する考察
+1. [[RX65N内蔵セキュリティIP Trusted Secure IP]]
+1. [[モノの証明書に紐づく秘密鍵等の重要データをTrusted Secure IPで秘匿する方法]]
+1. [[SSL/TLS通信のマスターシークレットをTrusted Secure IPで秘匿する方法]]
+1. [[セキュアブート/セキュアアップデートの実現方法]]
+1. [[NIST FIPS140-2 CMVPとTrusted Secure IP]]
+1. [[Trusted Secure IP と Arm TrustZone]]
+1. [[EEMBC SecureMark]]
+1. [[Trusted Secure IPの暗号処理性能評価]]
+# 無線モジュールに関する考察
+1. [[ESP32]]
+# Amazon FreeRTOS 関連外部リンク集
+1. [Amazon FreeRTOS](https://aws.amazon.com/freertos/)
+1. [Amazon FreeRTOS の使用開始](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-getting-started.html)
+1. [Amazon FreeRTOS ドキュメント](https://docs.aws.amazon.com/freertos/)
+	1. [Amazon FreeRTOS ユーザーガイド](https://docs.aws.amazon.com/freertos/latest/userguide/index.html)
+	1. [Amazon FreeRTOS API リファレンス](https://docs.aws.amazon.com/freertos/latest/lib-ref/index.html)
+	1. [FreeRTOS カーネルリファレンスマニュアル](https://docs.aws.amazon.com/freertos-kernel/latest/ref/welcome.html)
+	1. [FreeRTOS カーネル開発者ガイド](https://docs.aws.amazon.com/freertos-kernel/latest/dg/about.html)
