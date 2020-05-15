@@ -1,11 +1,11 @@
 # はじめに
 * Renesas MCUs Amazon FreeRTOS は様々な環境に対応しています
-* 本項では、e2 studio/GCC/GR-ROSE の環境を例に説明します
+* 本項では、e2 studio/CC-RX/Renesas Starter Kit+ for RX65N の環境を例に説明します
 * 図中や説明中にある環境特有の言葉はご利用の環境の言葉に適宜読み替えてください
 
 # ベースフォルダの定義
 * ダウンロード後解凍またはgitでクローンした Amazon FreeRTOS のルートフォルダを ${base_folder} と表記します
-* ${base_folder} には demos や lib や tests フォルダが存在します
+* ${base_folder} には demos や tests フォルダが存在します
 * ベースフォルダは、Cドライブ直下等浅いパスにしてください。パス全長が256文字を超えるとe2 studioはビルド時にエラーを出力します。
 
 # e2 studio 起動 / プロジェクトインポート
@@ -27,12 +27,8 @@
 
 <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio5.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio5.png" width="480px" target="_blank"></a>
 
-* 参照ボタンで ${base_folder}\demos\renesas\rx65n-gr-rose\gnurx-e2studio を指定
+* 参照ボタンで ${base_folder}/projects/renesas/rx65n-rsk/e2studio/aws_demos/ を指定
 	* ただしくインポートできると、「プロジェクト」にインポートしたプロジェクトが表示される
-
-* 無線LANを使用する場合は、${base_folder}\demos\renesas\rx65n-gr-rose-uart-esp8266/gnurx-e2studio/ を指定
-
-<a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio6.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio6.png" width="480px" target="_blank"></a>
 
 * 復元ボタンを押す
 
