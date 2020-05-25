@@ -56,8 +56,8 @@ RX65Nに接続されたセンサ情報をAWSにアップロードし、AWSの各
 1. [[EEMBC SecureMark]]
 1. [[Trusted Secure IPの暗号処理性能評価]]
 # 無線モジュールに関する考察
-1. [[SX-ULPGN]]
-1. [[ESP32]]
+1. [[SX-ULPGN(Silex)]]
+1. [[ESP32(Espressif)]]
 # Amazon FreeRTOS 関連外部リンク集
 1. [Amazon FreeRTOS](https://aws.amazon.com/freertos/)
 1. [Amazon FreeRTOS の使用開始](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-getting-started.html)
