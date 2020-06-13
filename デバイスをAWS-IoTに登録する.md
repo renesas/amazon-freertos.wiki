@@ -80,6 +80,7 @@
 <a href="https://github.com/renesas/amazon-freertos/wiki/data/aws_register_things4.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/aws_register_things4.png" width="480px" target="_blank"></a>
 
 **証明書/パブリックキー/プライベートキー** は必ずここでダウンロードしてください。
+**有効化ボタン** を押してください。
 
 <a href="https://github.com/renesas/amazon-freertos/wiki/data/aws_register_things5.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/aws_register_things5.png" width="480px" target="_blank"></a>
 
