@@ -197,11 +197,11 @@
 1. ソフトウェアリセットを発行し、バンクスワップする
 1. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにあるinitial firmwareが正しいことを検証する
 1. FAWによって、Bootloader(mirror), user application, Bootloaderにロックをかける。フラッシュAPIのR_FLASH_Control()でできる。このとき、FSPR "0" を書けばFAWが永久にロックされる。危険なのでユーザがソースコードの該当行を書き換えて使用することにしている。
-FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/amazon-freertos/blob/82e5e4059cbd3c252241d7c11cf379fcddb2184d/lib/third_party/mcu_vendor/renesas/rx_mcu_boards/rx_driver_package/v120/r_flash_rx/src/flash_type_4/r_flash_type4.c#L428)
+FSPRの設定変更のためのコード：[link](https://github.com/renesas/amazon-freertos/blob/304131c12542c8e3a92ac9e06511876ffd43bf6a/vendors/renesas/rx_mcu_boards/rx_driver_package/v125/r_flash_rx/src/flash_type_4/r_flash_type4.c#L188)
 * 具体的な変更方法
     * r_flash_type4.cの「faw.BIT.FSPR = 1;」を「faw.BIT.FSPR = 0;」にする
     * ブートローダにおいてBootloader(mirror)のコピーが終わったところで、フラッシュAPIのR_FLASH_Control()でFAWレジスタ設定を行う⇒この時点でロックがかかる
-        * [FAWロックをかける位置](https://github.com/renesas-rx/amazon-freertos/blob/9874706050109d710461cdcf75d1b931e55bfaac/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2/src/boot_loader.c#L581)
+        * [FAWロックをかける位置](https://github.com/renesas/amazon-freertos/blob/304131c12542c8e3a92ac9e06511876ffd43bf6a/projects/renesas/rx65n-rsk/e2studio/boot_loader/src/boot_loader.c#L406)
 * FAWの意味合い
     * FAW=Flash Access Windowの略。「アクセスできる窓」という意味であり、FAWの対象範囲「外」がロック対象となる。
     * つまり、FAWに設定すべきは、buffer領域である。
@@ -280,11 +280,11 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
 ```
 7. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにあるinitial firmwareが正しいことを検証する
 8. FAWによって、Bootloader(mirror), user application, Bootloaderにロックをかける。フラッシュAPIのR_FLASH_Control()でできる。このとき、FSPR "0" を書けばFAWが永久にロックされる。危険なのでユーザがソースコードの該当行を書き換えて使用することにしている。
-FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/amazon-freertos/blob/82e5e4059cbd3c252241d7c11cf379fcddb2184d/lib/third_party/mcu_vendor/renesas/rx_mcu_boards/rx_driver_package/v120/r_flash_rx/src/flash_type_4/r_flash_type4.c#L428)
+FSPRの設定変更のためのコード：[link](https://github.com/renesas/amazon-freertos/blob/304131c12542c8e3a92ac9e06511876ffd43bf6a/vendors/renesas/rx_mcu_boards/rx_driver_package/v125/r_flash_rx/src/flash_type_4/r_flash_type4.c#L188)
 * 具体的な変更方法
     * r_flash_type4.cの「faw.BIT.FSPR = 1;」を「faw.BIT.FSPR = 0;」にする
     * ブートローダにおいてBootloader(mirror)のコピーが終わったところで、フラッシュAPIのR_FLASH_Control()でFAWレジスタ設定を行う⇒この時点でロックがかかる
-        * [FAWロックをかける位置](https://github.com/renesas-rx/amazon-freertos/blob/9874706050109d710461cdcf75d1b931e55bfaac/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2/src/boot_loader.c#L581)
+        * [FAWロックをかける位置](https://github.com/renesas/amazon-freertos/blob/304131c12542c8e3a92ac9e06511876ffd43bf6a/projects/renesas/rx65n-rsk/e2studio/boot_loader/src/boot_loader.c#L406)
 * FAWの意味合い
     * FAW=Flash Access Windowの略。「アクセスできる窓」という意味であり、FAWの対象範囲「外」がロック対象となる。
     * つまり、FAWに設定すべきは、buffer領域である。
@@ -363,15 +363,6 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
 |---------------------+---------------------------------------+ 0x00108000 +
 ```
 
-### [user applicationのデータ構造体](https://github.com/renesas-rx/amazon-freertos/blob/00a6a3115c05479ab77a0e0628dc00e31955c04f/lib/pkcs11/portable/renesas/rx65n-rsk/aws_pkcs11_pal.c#L122)
-```
-typedef struct _PKCS_CONTROL_BLOCK
-{
-    PKCS_STORAGE_CONTROL_BLOCK_SUB data;
-    uint8_t hash_sha256[PKCS_SHA256_LENGTH];
-} PKCS_CONTROL_BLOCK;
-```
-
 # ダウンロードデータフォーマット
 * MOTファイルはデバイスに書き込む為の実データ以外のデータ（署名値など）を保持する機構がない
     * コメント的な機能があるようだが、規格で明確になってないので使わない
@@ -432,7 +423,7 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
                           ブートローダーによって使用される一意のハードウェア ID です。
                           例: 0x00000001    MCUROM_RX65N_2M_SB_64KB
 ```
-* [MOT形式をRSU形式に変換するツール](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)を作った
+* [MOT形式をRSU形式に変換するツール](https://github.com/renesas/amazon-freertos/tree/master/vendors/renesas/rx_mcu_boards/tools/mot_file_converter)を作った
     * Visual Studio (C#) でデバッグ可能
     * 「MOTファイル変換ツール」と呼称
 * 課題
@@ -443,21 +434,21 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
         * ∵Image Sizeは平文にしておかないと、何バイト暗号化されているか不明になるため
 
 ## MOTファイル変換ツール使用方法
-1. [exeファイル](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug) を実行する
+1. [exeファイル](https://github.com/renesas/amazon-freertos/blob/master/vendors/renesas/rx_mcu_boards/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug/Renesas%20Secure%20Flash%20Programmer.exe) を実行する
     * 注意：exeファイル単体では完全動作しない。DLLが必要。実行する場合はエクスプローラでDebugフォルダまでいき、他のDLLファイルがexeファイルと同じフォルダにある状態で実行すること。
 1. "Initial Update"タブを押す (他の機能はTrusted Secure IPを使った高度なセキュアブート/アップデート機構を使いたい人向け。詳細はTrusted Secure IPドライバのマニュアル参照。[Trusted Secure IPドライバ](https://www.renesas.com/jp/ja/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html)はルネサス問い合わせで入手可能)
 1. Select MCU で "RX65N(ROM 2MB)/Secure Bootloader=256KB"を選ぶ
 1. Select Firmware Verification Type で 以下を選ぶ
     * "sig-sha256-ecdsa"
-5. Firmware Sequence Number で 1 を入力 (未実装。今後シーケンス番号が増えないとアップデートできない仕組みを増やす予定)
-1. Output Binary Formatのチェックを入れる：ユーザアプリケーション(署名付き)をRSUファイル(バイナリフォーマット)で出力する設定
+1. Select Output Format で "Bank0 User Program (Binary Format)" を選択
+1. Firmware Sequence Number で 1 を入力 (未実装。今後シーケンス番号が増えないとアップデートできない仕組みを増やす予定)
 1. Private Key Path に OpenSSLで作成した署名生成用の楕円曲線暗号の秘密鍵ファイル(PEM形式)を指定する
-    * 参考: [OpenSSLでのECDSA+SHA256用の鍵ペア生成方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95%E3%81%8A%E3%82%88%E3%81%B3%E3%83%86%E3%82%B9%E3%83%88%E7%94%A8%E3%81%AE%E7%BD%B2%E5%90%8D%E7%94%9F%E6%88%90%E6%A4%9C%E8%A8%BC%E6%96%B9%E6%B3%95)
-9. Boot Loader File Path にブートローダのMOTファイルを指定する
+    * 参考: [OpenSSLでのECDSA+SHA256用の鍵ペア生成方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95%E3%81%8A%E3%82%88%E3%81%B3%E3%83%86%E3%82%B9%E3%83%88%E7%94%A8%E3%81%AE%E7%BD%B2%E5%90%8D%E7%94%9F%E6%88%90%E6%A4%9C%E8%A8%BC%E6%96%B9%E6%B3%95)
 1. File Path にユーザアプリケーションのMOTファイルを指定する
-    * 全体の流れは、[実機動作確認方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) 参照
+    * 書き込み全体の流れは、[実機動作確認方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) 参照
 1. Generateボタンを押して userprog.rsu を出力する
-    * 参考: Output Binary Format のチェックを外すと、ブートローダとユーザアプリケーションを1枚のMOTファイルとして出力することが可能。量産工程ではこのほうが効率が良い。なぜならば1枚のMOTファイルをROMライタで書き込めばよいからである
+    * 参考: Select Output Format で"Bank0 User Program + Boot Loader (Motorola S Format)"を選ぶと、ブートローダとユーザアプリケーションを1枚のMOTファイルとして出力することが可能。量産工程ではこのほうが効率が良い。なぜならば1枚のMOTファイルをROMライタで書き込めばよいからである
+    * 参考: Select Output Format で"Bank0 & Bank1 User Program + Boot Loader (Motorola S Format)"を選ぶと、ブートローダとユーザアプリケーション1(bank0用)とユーザアプリケーション2(bank1用)を1枚のMOTファイルとして出力することが可能。量産工程ではこのほうが効率が良い。なぜならば1枚のMOTファイルをROMライタで書き込めばよいからである
 
 # OpenSSLでのECDSA+SHA256用の鍵ペア生成方法
 * <CA証明書の作成>
@@ -546,7 +537,7 @@ Verified OK
     * AWSサービス⇒IoT Core⇒管理⇒ジョブ⇒作成⇒OTA更新ジョブの作成⇒更新するデバイスの選択⇒作成済みの モノ を選択して次へ
     * 「新しいファームウェアイメージに署名します」を選択
     * 「コード署名プロファイル」を選択する
-        * 選択するプロファイルがない場合は「作成」を押して[AWSでコード署名させる方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#aws%E3%81%A7%E3%82%B3%E3%83%BC%E3%83%89%E7%BD%B2%E5%90%8D%E3%81%95%E3%81%9B%E3%82%8B%E6%96%B9%E6%B3%95)に進む
+        * 選択するプロファイルがない場合は「作成」を押して[AWSでコード署名させる方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#aws%E3%81%A7%E3%82%B3%E3%83%BC%E3%83%89%E7%BD%B2%E5%90%8D%E3%81%95%E3%81%9B%E3%82%8B%E6%96%B9%E6%B3%95)に進む
     * 「S3 のファームウェアイメージを選択またはアップロードします」を選択し、新しいuserprog.rsuを選択
     * 「デバイスのファームウェアイメージのパス名」に「aaa」等と入力（内容不問）
     * 「OTA 更新ジョブの IAM ロール」を選択⇒次へ
@@ -565,7 +556,7 @@ Verified OK
 
 # 実機動作確認方法
 ## 確実に動くビルド
-* https://github.com/renesas-rx/amazon-freertos/commit/9874706050109d710461cdcf75d1b931e55bfaac
+* xxxxxxxxxxxxxxxxxxx
 ## 動作確認済のボード
 * RX65N RSK (Ether)
 ## ブートローダとアプリのOTAタイプのまとめ
@@ -580,49 +571,20 @@ Verified OK
 
 ## 手順まとめ
 1. e2 studio でboot_loaderプロジェクトとuser_applicationプロジェクトを読み込みビルド
-    * [boot_loaderとuser_application](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/rx65n-rsk/e2studio/ccrx)
-    * boot_loader は [boot_loader type2 推奨](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2)
-    * user_application は [OTA type4 推奨](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/rx65n-rsk/e2studio/ccrx/user_application/ota/type4)
-1. user_applicationプロジェクトのaws_demo_runner.c を以下のように変更
-* 変更前: vStartMQTTEchoDemo()が有効になっている
-```
-/* Demo declarations. */
-/* extern void vStartDeviceDefenderDemo( void ); */
-/* extern void vStartGreenGrassDiscoveryTask( void ); */
-extern void vStartMQTTEchoDemo( void );
-/* extern void vStartOTAUpdateDemoTask( void );*/
-：
-：
-void DEMO_RUNNER_RunDemos( void )
-{
-    /* vStartDeviceDefenderDemo(); */
-    /* vStartGreenGrassDiscoveryTask(); */
-     vStartMQTTEchoDemo();
-    /*vStartOTAUpdateDemoTask();*/
-```
-* 変更後: vStartOTAUpdateDemoTask()が有効になっている
-```
-/* Demo declarations. */
-/* extern void vStartDeviceDefenderDemo( void ); */
-/* extern void vStartGreenGrassDiscoveryTask( void ); */
-/* extern void vStartMQTTEchoDemo( void ); */
-extern void vStartOTAUpdateDemoTask( void );
-：
-：
-void DEMO_RUNNER_RunDemos( void )
-{
-    /* vStartDeviceDefenderDemo(); */
-    /* vStartGreenGrassDiscoveryTask(); */
-    /* vStartMQTTEchoDemo(); */
-    vStartOTAUpdateDemoTask();
-```
-3. AWS関連のセットアップを以下参照して行う ([aws_clientcredential.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/common/include/aws_clientcredential.h) と [aws_clientcredential_keys.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/common/include/aws_clientcredential_keys.h) に 各種パラメータをセットできればセットアップ完了)
-    * [デバイスをAWS IoTに登録する](https://github.com/renesas-rx/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)
+    * [boot_loader](https://github.com/renesas/amazon-freertos/tree/master/projects/renesas/rx65n-rsk/e2studio/boot_loader)
+    * [user_application](https://github.com/renesas/amazon-freertos/tree/master/projects/renesas/rx65n-rsk/e2studio/aws_demos)
+1. user_applicationプロジェクトの [aws_demos_config.h](https://github.com/renesas/amazon-freertos/blob/304131c12542c8e3a92ac9e06511876ffd43bf6a/vendors/renesas/rx_mcu_boards/boards/rx65n-rsk/aws_demos/config_files/aws_demo_config.h#L46) を以下のように変更
+    * 変更前: #define CONFIG_OTA_UPDATE_DEMO_ENABLED 以外が選択されている場合
+    * 変更後: #define CONFIG_OTA_UPDATE_DEMO_ENABLED
+1. AWS関連のセットアップを以下参照して行う ([aws_clientcredential.h](https://github.com/renesas/amazon-freertos/blob/master/demos/include/aws_clientcredential.h) と [aws_clientcredential_keys.h](https://github.com/renesas/amazon-freertos/blob/master/demos/include/aws_clientcredential_keys.h) に 各種パラメータをセットできればセットアップ完了)
+    * [デバイスをAWS IoTに登録する](https://github.com/renesas/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)
     * [Amazon FreeRTOS 無線による更新](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html)
+        * 参考: [RX72N Envision Kit による実験メモ](https://github.com/renesas/rx72n-envision-kit/wiki/AWS%E3%81%A8FreeRTOS%E3%82%92%E7%94%A8%E3%81%84%E3%81%9FOTA%E3%81%AB%E3%82%88%E3%82%8B%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%A2%E3%83%83%E3%83%97%E3%83%87%E3%83%BC%E3%83%88%E6%96%B9%E6%B3%95)
+        * 注意事項: AWS設定のみ参照すること。RX72N Envision Kitのファームウェアは鍵データをUART経由で入力できる機構を独自に追加しているが、Amazon FreeRTOSのデフォルト状態ではコンパイル時にソースコードに埋め込む方式であるため。
 1. ファームウェア検証に使用する鍵をOpenSSLで作成する
-    * [OpenSSLでのECDSA+SHA256用の鍵ペア生成方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
+    * [OpenSSLでのECDSA+SHA256用の鍵ペア生成方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
 1. ファームウェア検証にECDSA+SHA256を使用するため、ブートローダに署名検証用の公開鍵=secp256r1.publickeyを仕込む
-    * [code_signer_public_key.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2/src/key/code_signer_public_key.h)
+    * [code_signer_public_key.h](https://github.com/renesas/amazon-freertos/blob/master/projects/renesas/rx65n-rsk/e2studio/boot_loader/src/key/code_signer_public_key.h)
 ```
 -----BEGIN PUBLIC KEY-----
 MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWiAlaCQGEgIKoP+qk7Uqc/ME/hjw
@@ -631,7 +593,7 @@ amq1v/z/LWx15CKig59Pd3+ar2RFOlMMOhIfkYgS+Ha7tH+w0ggnKDrUug==
 ```
 6. ファームウェア検証にECDSA+SHA256を使用するため、アプリケーションに署名検証用の公開鍵(証明書形式)=secp256r1.crtを仕込む
     * 改行コードなどの1行末処理が必要なので注意
-    * [aws_ota_codesigner_certificate.h](https://github.com/renesas-rx/amazon-freertos/blob/c793f9f5434f5dbe6f33a81cf17da51267562191/demos/common/include/aws_ota_codesigner_certificate.h#L39)
+    * [aws_ota_codesigner_certificate.h](https://github.com/renesas/amazon-freertos/blob/master/demos/include/aws_ota_codesigner_certificate.h)
 ```
 static const char signingcredentialSIGNING_CERTIFICATE_PEM[] =
 "-----BEGIN CERTIFICATE-----\n"\
@@ -656,8 +618,8 @@ static const char signingcredentialSIGNING_CERTIFICATE_PEM[] =
         * OTA用のプロジェクトは、この設定不要。「ブートローダから起動する用」に設定済み
         * OTA用のプロジェクトを詳細デバッグしたいときは「デバッグ用」の設定に変更することでデバッグ可能
 1. user_applicationのMOTファイル「aws_demos.mot」をMOTファイル変換ツールで変換する（userprog.rsuに変換される）
-    * [MOTファイル変換ツール](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)
-    * [MOTファイル変換ツールの使用方法](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#mot%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%A4%89%E6%8F%9B%E3%83%84%E3%83%BC%E3%83%AB%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95)
+    * [MOTファイル変換ツール](https://github.com/renesas/amazon-freertos/tree/master/vendors/renesas/rx_mcu_boards/tools/mot_file_converter)
+    * [MOTファイル変換ツールの使用方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#mot%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%A4%89%E6%8F%9B%E3%83%84%E3%83%BC%E3%83%AB%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95)
 1. RX65N RSKのG1CUSB端子とPCを繋ぎ、PCでCOMポートを開きターミナルソフト起動
     * ボーレート: 115200 bps
     * データ: 8bit
@@ -665,9 +627,9 @@ static const char signingcredentialSIGNING_CERTIFICATE_PEM[] =
     * ストップ: 1bit
     * フロー制御: none
     * 改行コード: CRLF
-1. ターミナルソフトは [Tera Term 4.87](https://ja.osdn.net/projects/ttssh2/downloads/63335/teraterm-4.87.exe/)で動作確認済み。(最新版だと57600bps以上の転送速度でのバイナリファイル転送がうまくいかない現象が有る）
-    * Tera Term 4.89以降では、以下の通り TeraTerm.iniファイルにFileSendHighSpeedMode=offを設定すると 115200bps でも転送可能(たぶん 115200bps 以上でもOK)。
-        * https://ttssh2.osdn.jp/manual/4/ja/setup/teraterm-trans.html#FileSendHighSpeedMode
+1. ターミナルソフトは [Tera Term](https://osdn.net/projects/ttssh2/) 4.105以降を使用する
+        * [シリアル接続における高速なファイル転送](https://ttssh2.osdn.jp/manual/4/ja/setup/teraterm-trans.html#FileSendHighSpeedMode) を OFF にする
+            * Tera Term -> 設定 -> 設定の読み込み -> TERATERM.INI を テキストエディタで開く -> 設定を変更 -> 保存 -> Tera Term再起動
 1. RX65N RSKにACアダプタで給電する
 1. e2 studio でboot_loaderプロジェクトをRX65Nにダウンロードする
 1. e2 studio でboot_loaderプロジェクトを実行する
@@ -698,11 +660,15 @@ send "userprog.rsu" via UART.
 1. user_application (userprog.rsu) のインストールが始まる
 1. すべてのインストールが終わると再起動して、boot_loader経由でuser_applicationが起動してくる
 1. バージョンデータ値を増加させ(0.9.2 -> 0.9.3等)、再ビルド
-    * [aws_application_version.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/common/include/aws_application_version.h)
-1. 再度[MOTファイル変換ツール](https://github.com/renesas-rx/amazon-freertos/tree/master/demos/renesas/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)を使ってuserprog.rsu を生成
+    * [aws_application_version.h](https://github.com/renesas/amazon-freertos/blob/master/demos/include/aws_application_version.h)
+1. 再度[MOTファイル変換ツール](https://github.com/renesas/amazon-freertos/tree/master/vendors/renesas/rx_mcu_boards/tools/mot_file_converter)を使ってuserprog.rsu を生成
     * このとき、MOTファイル変換ツールのタブは"Initial Firm" ではなく、"Update Firm" を選択する
+    * Select Firmware Verification Type には "user-specified" を選択する
+        * この後AWSがuserprog.rsuに対し署名を付与するためである
+            * SDカードからファームアップデートする場合などはSelect Firmware Verification Type に "sig-sha256-ecdsa" などを指定し本ツールで署名を付与することも可能
+            * またAWSに署名を付与させる方法ではユーザの秘密鍵をAWSに預ける必要があり、実運用においては自前で秘密鍵を管理することが望ましい
 1. OTAジョブが参照するS3のOTA対象フォルダにuserprog.rsuを格納
-    * OTAジョブの作成、S3の設定については、「[OTAジョブの作成](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#ota%E3%82%B8%E3%83%A7%E3%83%96%E3%81%AE%E4%BD%9C%E6%88%90)」の項目を参照
+    * OTAジョブの作成、S3の設定については、「[OTAジョブの作成](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#ota%E3%82%B8%E3%83%A7%E3%83%96%E3%81%AE%E4%BD%9C%E6%88%90)」の項目を参照
 1. boot_loader 経由でaws_demosを実行するとaws_demos 上のOTAエージェントがS3上のuserprog.rsuを検出し、RX65Nのファームウェアが書き変わり、自動的にリブートしてファームアップデートが完了。
 1. AWS画面上のOTAのジョブも「成功」表記に変わる
 
@@ -726,10 +692,10 @@ send "userprog.rsu" via UART.
                 * 実際はこの限りではなく、多くのTCP/IP実装体は、「2個パケット受信を待ってからACKを返信する」という推奨ルールにより1個パケット受信したからといって即座にACKを返信するとは限らない。Windowsの場合1個だけパケットを受け取ったときは200msのタイムアウト時間を待ってACKを返信する。従って、TCP/IPの送信側は最低限2個パケットをACKを待たず送信できるよう、TCP送信ウィンドウは2個分の3000バイト用意しておくのがセオリーとなる。([FreeRTOS+TCPもデフォルト3000](https://github.com/renesas-rx/amazon-freertos/blob/3d9d11573132f6dc9b8742b0d7d2ab82ab4ab0af/demos/renesas/rx65n-rsk/common/config_files/FreeRTOSIPConfig.h#L284))
                 * TCPウィンドウウィングメカニズムを使わない場合、上述のタイムアウト時間200msが1パケット送受信毎に発生する上、この200msという時間も実装体によってまちまちである。どの実装体も概ね200ms程度の時間を待つため、TCPウィンドウイングメカニズムを使わない場合は転送速度が著しく遅くなることを考慮に入れたい。
             * TCPウィンドウウィングメカニズムを使う場合、送信元(AWS)は送信先(マイコン)のTCP受信ウィンドウに空きが存在する限りACKを待たずに連続パケットを送信する。マイコン側でTCP受信ウィンドウを10個持つ場合(1500×10で15KBのRAMを割り当てる)、1パケット1500バイト程度×10個に対しACKが戻ってきて送信完了と見做されるまでレイテンシ分(=20ms)の時間かかる。つまり1秒間に1500バイト×50×10=750000バイト転送可能。1MBの転送に1.33秒かかる。
-        * [TCPウィンドウイングのON/OFFを決めるFreeRTOS+TCPの設定値](https://github.com/renesas-rx/amazon-freertos/blob/3d9d11573132f6dc9b8742b0d7d2ab82ab4ab0af/demos/renesas/rx65n-rsk/common/config_files/FreeRTOSIPConfig.h#L222)
+        * [TCPウィンドウイングのON/OFFを決めるFreeRTOS+TCPの設定値](https://github.com/renesas/amazon-freertos/blob/304131c12542c8e3a92ac9e06511876ffd43bf6a/vendors/renesas/rx_mcu_boards/boards/rx65n-rsk/aws_demos/config_files/FreeRTOSIPConfig.h#L225)
 
 # 通信性能に関する考察
-* [RX65N内蔵セキュリティIPを活用したSSL TLS層の通信性能評価](https://github.com/renesas-rx/amazon-freertos/wiki/RX65N%E5%86%85%E8%94%B5%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3IP%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9FSSL-TLS%E5%B1%A4%E3%81%AE%E9%80%9A%E4%BF%A1%E6%80%A7%E8%83%BD%E8%A9%95%E4%BE%A1)
+* [RX65N内蔵セキュリティIPを活用したSSL TLS層の通信性能評価](https://github.com/renesas/amazon-freertos/wiki/RX65N%E5%86%85%E8%94%B5%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3IP%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9FSSL-TLS%E5%B1%A4%E3%81%AE%E9%80%9A%E4%BF%A1%E6%80%A7%E8%83%BD%E8%A9%95%E4%BE%A1)
 
 # 量産時のメモリ保護に対する考慮
 * ここまでで説明した内容は、システム動作中の保護に対する考え方である
@@ -745,44 +711,3 @@ $ aws signer list-signing-profiles
 ```
 $ aws signer cancel-signing-profile --profile-name <user_profile_name>
 ```
-
-# ブートローダの設計情報
-* ブートローダでは2種類のステータスにて処理を行っています。
-	* フラッシュメモリ・ライフサイクルステータス
-		* LIFECYCLE_STATE_BLANK：フラッシュメモリ・ブランク状態
-		* LIFECYCLE_STATE_TESTING：フラッシュメモリ・テスト状態
-		* LIFECYCLE_STATE_INSTALLING：フラッシュメモリ・インストール状態
-		* LIFECYCLE_STATE_VALID：フラッシュメモリ有効状態
-		* LIFECYCLE_STATE_INVALID：フラッシュメモリ無効状態
-	* ブートローダ・ステータス
-		* BOOT_LOADER_STATE_INITIALIZING：初期化中
-		* BOOT_LOADER_STATE_BANK1_CHECK：バンク1の状態確認中
-		* BOOT_LOADER_STATE_BANK1_UPDATE_LIFECYCLE_ERASE_WAIT：バンク1のライフサイクル領域の消去待ち
-		* BOOT_LOADER_STATE_BANK1_UPDATE_LIFECYCLE_ERASE_COMPLETE：バンク1のライフサイクル領域の消去完了
-		* BOOT_LOADER_STATE_BANK1_UPDATE_LIFECYCLE_WRITE_WAIT：バンク1のライフサイクル領域の書込み待ち
-		* BOOT_LOADER_STATE_BANK1_UPDATE_LIFECYCLE_WRITE_COMPLETE：バンク1のライフサイクル領域の書込み完了
-		* BOOT_LOADER_STATE_BANK0_CHECK：バンク0の状態確認中
-		* BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_ERASE_WAIT：バンク0のセキュアブート領域の消去待ち
-		* BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_ERASE_COMPLETE：バンク0のセキュアブート領域の消去完了
-		* BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_WRITE_WAIT1：バンク0のセキュアブート領域の書込み待ち1
-		* BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_WRITE_COMPLETE1：バンク0のセキュアブート領域の書込み完了1
-		* BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_WRITE_WAIT2：バンク0のセキュアブート領域の書込み待ち2
-		* BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_WRITE_COMPLETE2：バンク0のセキュアブート領域の書込み完了2
-		* BOOT_LOADER_STATE_INSTALL_DATA_FLASH_ERASE_WAIT：データフラッシュ領域の消去待ち
-		* BOOT_LOADER_STATE_INSTALL_DATA_FLASH_ERASE_COMPLETE：データフラッシュ領域の消去完了
-		* BOOT_LOADER_STATE_BANK0_INSTALL_CODE_FLASH_ERASE_WAIT：バンク0のコードフラッシュ領域の消去待ち
-		* BOOT_LOADER_STATE_BANK0_INSTALL_CODE_FLASH_ERASE_COMPLETE：バンク0のコードフラッシュ領域の消去完了
-		* BOOT_LOADER_STATE_BANK0_INSTALL_CODE_FLASH_READ_WAIT：バンク0のコードフラッシュ領域の読出し待ち
-		* BOOT_LOADER_STATE_BANK0_INSTALL_CODE_FLASH_READ_COMPLETE：バンク0のコードフラッシュ領域の読出し完了
-		* BOOT_LOADER_STATE_BANK0_INSTALL_CODE_FLASH_WRITE_WAIT：バンク0のコードフラッシュ領域の書込み待ち
-		* BOOT_LOADER_STATE_BANK0_INSTALL_CODE_FLASH_WRITE_COMPLETE：バンク0のコードフラッシュ領域の書込み完了
-		* BOOT_LOADER_STATE_INSTALL_DATA_FLASH_READ_WAIT：データフラッシュ領域の読出し待ち
-		* BOOT_LOADER_STATE_INSTALL_DATA_FLASH_READ_COMPLETE：データフラッシュ領域の読出し完了
-		* BOOT_LOADER_STATE_INSTALL_DATA_FLASH_WRITE_WAIT：データフラッシュ領域の書込み待ち
-		* BOOT_LOADER_STATE_INSTALL_DATA_FLASH_WRITE_COMPLETE：データフラッシュ領域の書込み完了
-		* BOOT_LOADER_STATE_BANK0_UPDATE_CHECK：バンク0のアップデート状態確認中
-		* BOOT_LOADER_STATE_BANK1_UPDATE_CODE_FLASH_ERASE_WAIT：バンク1のコードフラッシュ領域の消去待ち
-		* BOOT_LOADER_STATE_BANK1_UPDATE_CODE_FLASH_ERASE_COMPLETE ：バンク1のコードフラッシュ領域の消去完了
-		* BOOT_LOADER_STATE_FINALIZE：完了
-		* BOOT_LOADER_STATE_FATAL_ERROR：エラー状態
-* ブートローダの状態遷移図は次の通り。(状態遷移図の状態名は、上記の状態名を一部を省略したりWAITとCOMPLETEを1つにまとめた状態名になっています。例：BOOT_LOADER_STATE_BANK0_INSTALL_SECURE_BOOT_WRITE_WAIT2 → BANK0_INSTALL_SECURE_BOOT_WRITE_XXX2）
