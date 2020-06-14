@@ -557,15 +557,6 @@ Verified OK
 * xxxxxxxxxxxxxxxxxxx
 ## 動作確認済のボード
 * RX65N RSK (Ether)
-## ブートローダとアプリのOTAタイプのまとめ
-* Bootloader type: Initial firmware load from
-1. USB filesystem
-1. SCI-UART
-* Application OTA type: Firmware update data temporary buffer onto
-1. USB filesystem
-1. QSPI serial flash
-1. Internal Flash ROM (text data format) -> discarded
-1. Internal Flash ROM (binary data format) -> recommended
 
 ## 手順まとめ
 1. e2 studio でboot_loaderプロジェクトとuser_applicationプロジェクトを読み込みビルド
