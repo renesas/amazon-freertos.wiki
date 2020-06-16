@@ -268,21 +268,21 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas/ama
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  blank               | <768KB>   |
- |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank1
+ |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank0
  |                      |  Bootloader(mirror)  |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
  |                      |  user application    |  initial firmware    | <768KB>   |
- |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
+ |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank1
  |                      |  Bootloader          |  Bootloader(mirror)  | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-7. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにあるinitial firmwareが正しいことを検証する
+7. Bootloader(mirror)がinitial firmwareを検証する
 8. FAWによって、Bootloader(mirror), user application, Bootloaderにロックをかける。フラッシュAPIのR_FLASH_Control()でできる。このとき、FSPR "0" を書けばFAWが永久にロックされる。危険なのでユーザがソースコードの該当行を書き換えて使用することにしている。
-FSPRの設定変更のためのコード：[link](https://github.com/renesas/amazon-freertos/blob/304131c12542c8e3a92ac9e06511876ffd43bf6a/vendors/renesas/rx_mcu_boards/rx_driver_package/v125/r_flash_rx/src/flash_type_4/r_flash_type4.c#L188)
+FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/amazon-freertos/blob/82e5e4059cbd3c252241d7c11cf379fcddb2184d/lib/third_party/mcu_vendor/renesas/rx_mcu_boards/rx_driver_package/v120/r_flash_rx/src/flash_type_4/r_flash_type4.c#L428)
 * 具体的な変更方法
     * r_flash_type4.cの「faw.BIT.FSPR = 1;」を「faw.BIT.FSPR = 0;」にする
     * ブートローダにおいてBootloader(mirror)のコピーが終わったところで、フラッシュAPIのR_FLASH_Control()でFAWレジスタ設定を行う⇒この時点でロックがかかる
-        * [FAWロックをかける位置](https://github.com/renesas/amazon-freertos/blob/304131c12542c8e3a92ac9e06511876ffd43bf6a/projects/renesas/rx65n-rsk/e2studio/boot_loader/src/boot_loader.c#L406)
+        * [FAWロックをかける位置](https://github.com/renesas-rx/amazon-freertos/blob/9874706050109d710461cdcf75d1b931e55bfaac/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2/src/boot_loader.c#L581)
 * FAWの意味合い
     * FAW=Flash Access Windowの略。「アクセスできる窓」という意味であり、FAWの対象範囲「外」がロック対象となる。
     * つまり、FAWに設定すべきは、buffer領域である。
@@ -294,11 +294,11 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas/ama
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  next firmware       | <768KB>   |
- |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank1
+ |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank0
  |                      |  Bootloader(mirror)  |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
  |                      |  user application    |  initial firmware    | <768KB>   |
- |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
+ |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank1
  |                      |  Bootloader          |  Bootloader(mirror)  | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
@@ -315,7 +315,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas/ama
  |                      |  Bootloader          |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
-13. bank0に再配置されたBootloaderがbank0に再配置されたnext firmwareが正しいことを検証し、bank1に残っているinitial firmwareを消去する <ロールバック禁止はセキュリティ要件であるので、セキュリティを気にしない場合は古いファームウェアを残しておいてもよいが非推奨>
+13. Bootloaderがnext firmwareを検証し、temporary areaに残っているinitial firmwareを消去する <ロールバック禁止はセキュリティ要件であるので、セキュリティを気にしない場合は古いファームウェアを残しておいてもよいが非推奨>
 ```
  +----------------------+----------------------+----------------------+ 0xFFE00000-
  |                      |  buffer              |  blank               | <768KB>   |
