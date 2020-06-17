@@ -619,6 +619,7 @@ static const char signingcredentialSIGNING_CERTIFICATE_PEM[] =
 1. ターミナルソフトは [Tera Term](https://osdn.net/projects/ttssh2/) 4.105以降を使用する
     * [シリアル接続における高速なファイル転送](https://ttssh2.osdn.jp/manual/4/ja/setup/teraterm-trans.html#FileSendHighSpeedMode) を OFF にする
         * Tera Term -> 設定 -> 設定の読み込み -> TERATERM.INI を テキストエディタで開く -> 設定を変更 -> 保存 -> Tera Term再起動
+    * ファイル -> ファイル送信 -> オプション「バイナリ」にチェック -> userprog.rsu を指定
 1. RX65N RSKにACアダプタで給電する
 1. e2 studio でboot_loaderプロジェクトをRX65Nにダウンロードする
 1. e2 studio でboot_loaderプロジェクトを実行する
