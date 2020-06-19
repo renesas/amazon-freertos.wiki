@@ -687,6 +687,11 @@ send "userprog.rsu" via UART.
 # 通信性能に関する考察
 * [RX65N内蔵セキュリティIPを活用したSSL TLS層の通信性能評価](https://github.com/renesas/amazon-freertos/wiki/RX65N%E5%86%85%E8%94%B5%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3IP%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9FSSL-TLS%E5%B1%A4%E3%81%AE%E9%80%9A%E4%BF%A1%E6%80%A7%E8%83%BD%E8%A9%95%E4%BE%A1)
 
+# 量産時のメモリ保護に対する考慮
+* ここまでで説明した内容は、システム動作中の保護に対する考え方である
+* 一般的には量産時にデバッガやROMライタ接続を禁止してセキュリティ強度を引き上げる考え方もあり、RXマイコンでは以下のようなメモリ保護機能がある。
+    * https://www.renesas.com/jp/ja/doc/products/mpumcu/apn/rx/002/r01an0896jj0400-rx.pdf
+
 # セキュリティに関する考察
 * AWS接続に必要な「クライアント証明書」「クライアント秘密鍵」は、ユーザ認証における「ID」「パスワード」に相当する
 * 本システムにおいては「クライアント証明書」「クライアント秘密鍵」が平文のままフラッシュメモリ上に配置されており、ROMライタなどで容易く外部から読み出せてしまう
@@ -700,11 +705,6 @@ send "userprog.rsu" via UART.
             * [[RX65N内蔵セキュリティIP Trusted Secure IP]]
             * [[モノの証明書に紐づく秘密鍵等の重要データをTrusted Secure IPで秘匿する方法]]
             * [[SSL TLS通信のマスターシークレットをTrusted Secure IPで秘匿する方法]]
-
-# 量産時のメモリ保護に対する考慮
-* ここまでで説明した内容は、システム動作中の保護に対する考え方である
-* 一般的には量産時にデバッガやROMライタ接続を禁止してセキュリティ強度を引き上げる考え方もあり、RXマイコンでは以下のようなメモリ保護機能がある。
-    * https://www.renesas.com/jp/ja/doc/products/mpumcu/apn/rx/002/r01an0896jj0400-rx.pdf
 
 # AWS IoT Console ではできない OTA関連の AWS CLI の役に立つコマンド
 * コード署名プロファイルのリストを取得
