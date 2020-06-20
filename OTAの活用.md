@@ -52,7 +52,7 @@
  |  temporary area      +----------------------+ 0xFFEC0000| bank1  +---------------+
  |                      |  Bootloader(mirror)  | <256KB>   |        |               |
  +----------------------+----------------------+ 0xFFF00000+--------+               |
- |                      |  user application    | <768KB>   |        | protected     |
+ |                      |  user program        | <768KB>   |        | protected     |
  |  execute area        +----------------------+ 0xFFFC0000| bank0  |               |
  |                      |  Bootloader          | <256KB>   |        |               |
  +----------------------+----------------------+ 0xFFFFFFFF+--------+ --------------+
@@ -162,7 +162,7 @@
  |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank1
  |                      |  Bootloader(mirror)  |  contents            | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
- |                      |  user application    |  contents            | <768KB>   |
+ |                      |  user program        |  contents            | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
  |                      |  Bootloader          |  contents            | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
@@ -176,7 +176,7 @@
 * この場合、ユーザアプリが使用できるROM容量は768KBとなる。Amazon FreeRTOSはこの768KB側に格納される
 * Bootloader(mirror)というのは、バンクスワップ後にbank0とbank1の内容が入れ替わったあとでも、まったく同じBootloaderが動作するようにするために必要な部分である
     * マイコンとしてのリセットベクタが0xFFFFFFFCであるため、バンクスワップ動作に備えてbank0とbank1の下位エリアには同じBootloaderを仕込んでおく必要がある
-* user application の先頭0x300バイトはBootloaderがuser applicationを検証するための署名データ等を入れる領域のため、user applicationの開始アドレスは0x300バイト後方にずらしてセクション設定を行う必要がある
+* user program の先頭0x300バイトはBootloaderがuser programを検証するための署名データ等を入れる領域のため、user programの開始アドレスは0x300バイト後方にずらしてセクション設定を行う必要がある
 * ブートローダは本来immutable(不変)であるべきだが、ブートローダに不具合があり更新したいケースと相反する
     * この課題の暫定対策は以下のいずれかと考えられる
         * セキュリティ要件であるimmutable(不変)を諦めてブートローダを更新できる仕組みを入れる
@@ -194,7 +194,7 @@
 1. Bootloaderがtemporary areaのinitial firmwareが正しいことを検証する
 1. ソフトウェアリセットを発行し、バンクスワップする
 1. bank0に再配置されたBootloader(mirror)がbank0に再配置されたtemporary areaにあるinitial firmwareが正しいことを検証する
-1. FAWによって、Bootloader(mirror), user application, Bootloaderにロックをかける。フラッシュAPIのR_FLASH_Control()でできる。このとき、FSPR "0" を書けばFAWが永久にロックされる。危険なのでユーザがソースコードの該当行を書き換えて使用することにしている。
+1. FAWによって、Bootloader(mirror), user program, Bootloaderにロックをかける。フラッシュAPIのR_FLASH_Control()でできる。このとき、FSPR "0" を書けばFAWが永久にロックされる。危険なのでユーザがソースコードの該当行を書き換えて使用することにしている。
 FSPRの設定変更のためのコード：[link](https://github.com/renesas/amazon-freertos/blob/304131c12542c8e3a92ac9e06511876ffd43bf6a/vendors/renesas/rx_mcu_boards/rx_driver_package/v125/r_flash_rx/src/flash_type_4/r_flash_type4.c#L188)
 * 具体的な変更方法
     * r_flash_type4.cの「faw.BIT.FSPR = 1;」を「faw.BIT.FSPR = 0;」にする
@@ -222,7 +222,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas/ama
  |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank1
  |                      |  Bootloader(mirror)  |  blank               | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
- |                      |  user application    |  blank               | <768KB>   |
+ |                      |  user program        |  blank               | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
  |                      |  Bootloader          |  blank               | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
@@ -234,7 +234,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas/ama
  |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank1
  |                      |  Bootloader(mirror)  |  blank               | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
- |                      |  user application    |  blank               | <768KB>   |
+ |                      |  user program        |  blank               | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
  |                      |  Bootloader          |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
@@ -246,7 +246,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas/ama
  |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank1
  |                      |  Bootloader(mirror)  |  Bootloader(mirror)  | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
- |                      |  user application    |  blank               | <768KB>   |
+ |                      |  user program        |  blank               | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
  |                      |  Bootloader          |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
@@ -258,7 +258,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas/ama
  |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank1
  |                      |  Bootloader(mirror)  |  Bootloader(mirror)  | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
- |                      |  user application    |  blank               | <768KB>   |
+ |                      |  user program        |  blank               | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
  |                      |  Bootloader          |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
@@ -271,13 +271,13 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas/ama
  |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank0
  |                      |  Bootloader(mirror)  |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
- |                      |  user application    |  initial firmware    | <768KB>   |
+ |                      |  user program        |  initial firmware    | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank1
  |                      |  Bootloader          |  Bootloader(mirror)  | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
 ```
 7. Bootloader(mirror)がinitial firmwareを検証する
-8. FAWによって、Bootloader(mirror), user application, Bootloaderにロックをかける。フラッシュAPIのR_FLASH_Control()でできる。このとき、FSPR "0" を書けばFAWが永久にロックされる。危険なのでユーザがソースコードの該当行を書き換えて使用することにしている。
+8. FAWによって、Bootloader(mirror), user program, Bootloaderにロックをかける。フラッシュAPIのR_FLASH_Control()でできる。このとき、FSPR "0" を書けばFAWが永久にロックされる。危険なのでユーザがソースコードの該当行を書き換えて使用することにしている。
 FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/amazon-freertos/blob/82e5e4059cbd3c252241d7c11cf379fcddb2184d/lib/third_party/mcu_vendor/renesas/rx_mcu_boards/rx_driver_package/v120/r_flash_rx/src/flash_type_4/r_flash_type4.c#L428)
 * 具体的な変更方法
     * r_flash_type4.cの「faw.BIT.FSPR = 1;」を「faw.BIT.FSPR = 0;」にする
@@ -297,7 +297,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
  |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank0
  |                      |  Bootloader(mirror)  |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
- |                      |  user application    |  initial firmware    | <768KB>   |
+ |                      |  user program        |  initial firmware    | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank1
  |                      |  Bootloader          |  Bootloader(mirror)  | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
@@ -310,7 +310,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
  |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank1
  |                      |  Bootloader(mirror)  |  Bootloader(mirror)  | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
- |                      |  user application    |  next firmware       | <768KB>   |
+ |                      |  user program        |  next firmware       | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
  |                      |  Bootloader          |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
@@ -322,7 +322,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
  |  temporary area      +----------------------+----------------------+ 0xFFEC0000| bank1
  |                      |  Bootloader(mirror)  |  Bootloader(mirror)  | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFF00000-
- |                      |  user application    |  next firmware       | <768KB>   |
+ |                      |  user program        |  next firmware       | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
  |                      |  Bootloader          |  Bootloader          | <256KB>   |
  +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
@@ -355,9 +355,9 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
 +---------------------+---------------------------------------+ 0x00100000 + C_PKCS11_STORAGE
 |                     | Amazon FreeRTOS PKCS const data       |   <8KB>    | 
 |  const data of      +---------------------------------------+ 0x00102000 + C_PKCS11_STORAGE_MIRROR
-|  user application   | Amazon FreeRTOS PKCS const data mirror|   <8KB>    | 
+|  user program       | Amazon FreeRTOS PKCS const data mirror|   <8KB>    | 
 |                     +---------------------------------------+ 0x00104000 + 
-|                     | free area for user application        |   <16KB>   | 
+|                     | free area for user program        |   <16KB>   | 
 |---------------------+---------------------------------------+ 0x00108000 +
 ```
 
@@ -442,11 +442,11 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 1. Firmware Sequence Number で 1 を入力 (未実装。今後シーケンス番号が増えないとアップデートできない仕組みを増やす予定)
 1. Private Key Path に OpenSSLで作成した署名生成用の楕円曲線暗号の秘密鍵ファイル(PEM形式)を指定する
     * 参考: [OpenSSLでのECDSA+SHA256用の鍵ペア生成方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95%E3%81%8A%E3%82%88%E3%81%B3%E3%83%86%E3%82%B9%E3%83%88%E7%94%A8%E3%81%AE%E7%BD%B2%E5%90%8D%E7%94%9F%E6%88%90%E6%A4%9C%E8%A8%BC%E6%96%B9%E6%B3%95)
-1. File Path にユーザアプリケーションのMOTファイルを指定する
+1. File Path にユーザプログラムのMOTファイルを指定する
     * 書き込み全体の流れは、[実機動作確認方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) 参照
 1. Generateボタンを押して userprog.rsu を出力する
-    * 参考: Select Output Format で"Bank0 User Program + Boot Loader (Motorola S Format)"を選ぶと、ブートローダとユーザアプリケーションを1枚のMOTファイルとして出力することが可能。量産工程ではこのほうが効率が良い。なぜならば1枚のMOTファイルをROMライタで書き込めばよいからである
-    * 参考: Select Output Format で"Bank0 & Bank1 User Program + Boot Loader (Motorola S Format)"を選ぶと、ブートローダとユーザアプリケーション1(bank0用)とユーザアプリケーション2(bank1用)を1枚のMOTファイルとして出力することが可能。量産工程ではこのほうが効率が良い。なぜならば1枚のMOTファイルをROMライタで書き込めばよいからである
+    * 参考: Select Output Format で"Bank0 User Program + Boot Loader (Motorola S Format)"を選ぶと、ブートローダとユーザプログラムを1枚のMOTファイルとして出力することが可能。量産工程ではこのほうが効率が良い。なぜならば1枚のMOTファイルをROMライタで書き込めばよいからである
+    * 参考: Select Output Format で"Bank0 & Bank1 User Program + Boot Loader (Motorola S Format)"を選ぶと、ブートローダとユーザプログラム1(bank0用)とユーザプログラム2(bank1用)を1枚のMOTファイルとして出力することが可能。量産工程ではこのほうが効率が良い。なぜならば1枚のMOTファイルをROMライタで書き込めばよいからである
 
 # OpenSSLでのECDSA+SHA256用の鍵ペア生成方法
 * <CA証明書の作成>
