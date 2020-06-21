@@ -357,7 +357,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
 |  const data of      +---------------------------------------+ 0x00102000 + C_PKCS11_STORAGE_MIRROR
 |  user program       | Amazon FreeRTOS PKCS const data mirror|   <8KB>    | 
 |                     +---------------------------------------+ 0x00104000 + 
-|                     | free area for user program        |   <16KB>   | 
+|                     | free area for user program            |   <16KB>   | 
 |---------------------+---------------------------------------+ 0x00108000 +
 ```
 
