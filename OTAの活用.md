@@ -4,7 +4,7 @@
 * 以降説明では「ですます調」でなくなります。
 
 # メモを書いている人
-*  hiroki.ishiguro.fv@renesas.com
+*  https://github.com/HirokiIshiguro
 
 # ブートローダの構築
 ## ブートローダとは？
