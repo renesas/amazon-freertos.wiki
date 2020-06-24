@@ -53,3 +53,5 @@
 	1. [Amazon FreeRTOS API リファレンス](https://docs.aws.amazon.com/freertos/latest/lib-ref/index.html)
 	1. [FreeRTOS カーネルリファレンスマニュアル](https://docs.aws.amazon.com/freertos-kernel/latest/ref/welcome.html)
 	1. [FreeRTOS カーネル開発者ガイド](https://docs.aws.amazon.com/freertos-kernel/latest/dg/about.html)
+# 設計メモ
+1. [[設計メモ]]
