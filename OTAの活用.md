@@ -55,7 +55,7 @@
  |                      |  user program        | <768KB>   |        | protected     |
  |  execute area        +----------------------+ 0xFFFC0000| bank0  |               |
  |                      |  Bootloader          | <256KB>   |        |               |
- +----------------------+----------------------+ 0xFFFFFFFF+--------+ --------------+
+ +----------------------+----------------------+ 0xFFFFFFFF+--------+ --------------+ <- reset vector
 ```
 
 2. ブートローダはダウンロードしたアプリケーションイメージに対して電子署名を用いて検証しなければならない。電子署名はOTA image signerと互換である必要がある。詳しくはAppendix I: OTA Updatesを参照。
@@ -116,7 +116,7 @@
  |                                 |            |
  |       execute area              |            | bank0
  |                                 |            |
- +---------------------------------+ 0xFFFFFFFF +
+ +---------------------------------+ 0xFFFFFFFF + <- reset vector
 ```
 
 * バンクスワップを実行すると(具体的にはフラッシュAPIのR_FLASH_Control()でバンクスワップコマンドを発行した後にリセット)、bank0にあるコードとbank1にあるコードがスワップ(入れ替わる)する。
@@ -165,7 +165,7 @@
  |                      |  user program        |  contents            | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
  |                      |  Bootloader          |  contents            | <256KB>   |
- +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF- <- reset vector
 ```
 
 * ブートローダ用の256KBはブート時に実行したい処理に依存するため、ユーザ依存である
@@ -225,7 +225,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas/ama
  |                      |  user program        |  blank               | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
  |                      |  Bootloader          |  blank               | <256KB>   |
- +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF- <- reset vector
 ```
 2. BootloaderをROMライタで書き込む
 ```
@@ -237,7 +237,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas/ama
  |                      |  user program        |  blank               | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
  |                      |  Bootloader          |  Bootloader          | <256KB>   |
- +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF- <- reset vector
 ```
 3. Bootloaderを実行し、Bootloader(mirror)をセルフプログラミングでコピー
 ```
@@ -249,7 +249,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas/ama
  |                      |  user program        |  blank               | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
  |                      |  Bootloader          |  Bootloader          | <256KB>   |
- +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF- <- reset vector
 ```
 4. Bootloaderのロード機能を使用し、temporary areaにinitial firmwareを書き込みソフトウェアリセット
 ```
@@ -261,7 +261,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas/ama
  |                      |  user program        |  blank               | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
  |                      |  Bootloader          |  Bootloader          | <256KB>   |
- +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF- <- reset vector
 ```
 5. Bootloaderがtemporary areaのinitial firmwareが正しいことを検証する
 6. ソフトウェアリセットを発行し、バンクスワップする
@@ -274,7 +274,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas/ama
  |                      |  user program        |  initial firmware    | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank1
  |                      |  Bootloader          |  Bootloader(mirror)  | <256KB>   |
- +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF- <- reset vector
 ```
 7. Bootloader(mirror)がinitial firmwareを検証する
 8. FAWによって、Bootloader(mirror), user program, Bootloaderにロックをかける。フラッシュAPIのR_FLASH_Control()でできる。このとき、FSPR "0" を書けばFAWが永久にロックされる。危険なのでユーザがソースコードの該当行を書き換えて使用することにしている。
@@ -300,7 +300,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
  |                      |  user program        |  initial firmware    | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank1
  |                      |  Bootloader          |  Bootloader(mirror)  | <256KB>   |
- +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF- <- reset vector
 ```
 11. initial firmwareがtemporary areaのnext firmwareが正しいことを検証する
 12. ソフトウェアリセットを発行し、バンクスワップする
@@ -313,7 +313,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
  |                      |  user program        |  next firmware       | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
  |                      |  Bootloader          |  Bootloader          | <256KB>   |
- +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF- <- reset vector
 ```
 13. Bootloaderがnext firmwareを検証し、temporary areaに残っているinitial firmwareを消去する <ロールバック禁止はセキュリティ要件であるので、セキュリティを気にしない場合は古いファームウェアを残しておいてもよいが非推奨>
 ```
@@ -325,7 +325,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
  |                      |  user program        |  next firmware       | <768KB>   |
  |  execute area        +----------------------+----------------------+ 0xFFFC0000| bank0
  |                      |  Bootloader          |  Bootloader          | <256KB>   |
- +----------------------+----------------------+----------------------+ 0xFFFFFFFF-
+ +----------------------+----------------------+----------------------+ 0xFFFFFFFF- <- reset vector
 ```
 14. Bootloaderが次期ファームウェアにジャンプする（next firmwareが起動する）
 15. 以下繰り返し(9に戻る)
@@ -358,7 +358,7 @@ FSPRの設定変更のためのコード：[link](https://github.com/renesas-rx/
 |  user program       | Amazon FreeRTOS PKCS const data mirror|   <8KB>    | 
 |                     +---------------------------------------+ 0x00104000 + 
 |                     | free area for user program            |   <16KB>   | 
-|---------------------+---------------------------------------+ 0x00108000 +
+|---------------------+---------------------------------------+ 0x00108000 + <- reset vector
 ```
 
 # ダウンロードデータフォーマット
