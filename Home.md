@@ -8,15 +8,15 @@ Currently, following contents are for Japanese only.
 ----
 
 # はじめに
-
 RX65Nを用いたAmazon FreeRTOSの使用方法を解説します。
 Amazon FreeRTOSを用いてRX65NをAWS(Amazon Web Services)に接続することが可能です。
 RX65Nに接続されたセンサ情報をAWSにアップロードし、AWSの各種サービスと連携させることができます。
-
 # 開発環境
 1. [[開発環境を揃える]]
 1. [[開発環境を使う]]
 1. [[CS+を使う]]
+# 動作確認状況
+* [[動作確認状況]]
 # チュートリアル
 1. [[デバイスをAWS IoTに登録する]]
 1. [[Amazon FreeRTOSをダウンロードする]]
