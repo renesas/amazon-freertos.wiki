@@ -9,7 +9,7 @@ Currently, following contents are for Japanese only.
 https://github.com/renesas/amazon-freertos/releases
 
 # Amazon FreeRTOS for Renesas MCUs versioning (release tags name)
-https://github.com/renesas-rx/amazon-freertos/issues/15
+https://github.com/renesas/amazon-freertos/issues/8
 
 ----
 
