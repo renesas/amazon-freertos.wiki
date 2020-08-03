@@ -8,6 +8,9 @@ Currently, following contents are for Japanese only.
 # Release tags
 https://github.com/renesas/amazon-freertos/releases
 
+# How to clone
+aaaaa
+
 # Amazon FreeRTOS for Renesas MCUs versioning (release tags name)
 https://github.com/renesas/amazon-freertos/issues/8
 
