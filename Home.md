@@ -1,7 +1,7 @@
 Welcome to the amazon-freertos wiki!
 * Now we are trying translating this documents to English.
 * Stable release is here: https://github.com/renesas/amazon-freertos/releases/
-* If you have [Renesas Starter Kit+ for RX65N-2MB](https://www.renesas.com/us/en/products/software-tools/boards-and-kits/renesas-starter-kits/renesas-starter-kitplus-for-rx65n-2mb.html), you can find quick start guide into [Amazon Web Services FreeRTOS supported devices](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-hardware.html).
+* If you have [Renesas Starter Kit+ for RX65N-2MB](https://www.renesas.com/us/en/products/software-tools/boards-and-kits/renesas-starter-kits/renesas-starter-kitplus-for-rx65n-2mb.html), you can find quick start guide into [Amazon Web Services FreeRTOS certified hardware platform](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-hardware.html).
 
 # Release tags
 https://github.com/renesas/amazon-freertos/releases
