@@ -9,7 +9,14 @@ Currently, following contents are for Japanese only.
 https://github.com/renesas/amazon-freertos/releases
 
 # How to clone
-aaaaa
+1. clone the master branch
+    * `git clone https://github.com/renesas/amazon-freertos.git`
+1. change directory to the master branch
+    * `cd amazon-freertos`
+1. check out the release tag like
+    * `git checkout v202002.00-rx-1.0.0`
+1. update the submodules like
+    * `git submodule update --init --recursive`
 
 # Amazon FreeRTOS for Renesas MCUs versioning (release tags name)
 https://github.com/renesas/amazon-freertos/issues/8
