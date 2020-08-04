@@ -18,7 +18,7 @@ https://github.com/renesas/amazon-freertos/releases
 1. update the submodules like
     * `git submodule update --init --recursive`
 
-# Amazon FreeRTOS for Renesas MCUs versioning (release tags name)
+# Amazon FreeRTOS for Renesas MCUs versioning
 https://github.com/renesas/amazon-freertos/issues/8
 
 ----
