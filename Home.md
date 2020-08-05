@@ -15,6 +15,8 @@ https://github.com/renesas/amazon-freertos/releases
     * `git checkout v202002.00-rx-1.0.0`
 1. update the submodules like
     * `git submodule update --init --recursive`
+1. Please rename from amazon-freertos to afr if you would use RTOS configuration features on SmartConfigrator.
+    * (this issue will be fixed at next e2 studio version from 2020-07)
 
 # Amazon FreeRTOS for Renesas MCUs versioning
 https://github.com/renesas/amazon-freertos/issues/8
