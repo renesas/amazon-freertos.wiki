@@ -423,7 +423,7 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
                           ブートローダーによって使用される一意のハードウェア ID です。
                           例: 0x00000001    MCUROM_RX65N_2M_SB_64KB
 ```
-* [MOT形式をRSU形式に変換するツール](https://github.com/renesas/amazon-freertos/tree/master/vendors/renesas/rx_mcu_boards/tools/mot_file_converter)を作った
+* [MOT形式をRSU形式に変換するツール](https://github.com/renesas/amazon-freertos/tree/cf2d707487235b92c5c3ace0e9931c072eacd2d6/vendors/renesas/rx_mcu_boards/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug)を作った
     * Visual Studio (C#) でデバッグ可能
     * 「MOTファイル変換ツール」と呼称
 * 課題
@@ -434,7 +434,7 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
         * ∵Image Sizeは平文にしておかないと、何バイト暗号化されているか不明になるため
 
 ## MOTファイル変換ツール使用方法
-1. [exeファイル](https://github.com/renesas/amazon-freertos/blob/master/vendors/renesas/rx_mcu_boards/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug/Renesas%20Secure%20Flash%20Programmer.exe) を実行する
+1. [exeファイル](https://github.com/renesas/amazon-freertos/tree/cf2d707487235b92c5c3ace0e9931c072eacd2d6/vendors/renesas/rx_mcu_boards/tools/mot_file_converter/Renesas%20Secure%20Flash%20Programmer/bin/Debug/Renesas%20Secure%20Flash%20Programmer/bin/Debug/Renesas%20Secure%20Flash%20Programmer.exe) を実行する
     * 注意：exeファイル単体では完全動作しない。DLLが必要。実行する場合はエクスプローラでDebugフォルダまでいき、他のDLLファイルがexeファイルと同じフォルダにある状態で実行すること。
 1. "Initial Update"タブを押す (他の機能はTrusted Secure IPを使った高度なセキュアブート/アップデート機構を使いたい人向け。詳細はTrusted Secure IPドライバのマニュアル参照。[Trusted Secure IPドライバ](https://www.renesas.com/jp/ja/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html)はルネサス問い合わせで入手可能)
 1. Select MCU で "RX65N(ROM 2MB)/Secure Bootloader=256KB"を選ぶ
