@@ -434,7 +434,7 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
         * ∵Image Sizeは平文にしておかないと、何バイト暗号化されているか不明になるため
 
 ## MOTファイル変換ツール使用方法
-1. [exeファイル](https://github.com/renesas/Amazon-FreeRTOS-Tools/Renesas%20Secure%20Flash%20Programmer.exe) を実行する
+1. [exeファイル](https://github.com/renesas/Amazon-FreeRTOS-Tools/blob/master/Renesas%20Secure%20Flash%20Programmer.exe) を実行する
     * 注意：exeファイル単体では完全動作しない。DLLが必要。実行する場合はエクスプローラでDebugフォルダまでいき、他のDLLファイルがexeファイルと同じフォルダにある状態で実行すること。
 1. "Initial Update"タブを押す (他の機能はTrusted Secure IPを使った高度なセキュアブート/アップデート機構を使いたい人向け。詳細はTrusted Secure IPドライバのマニュアル参照。[Trusted Secure IPドライバ](https://www.renesas.com/jp/ja/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html)はルネサス問い合わせで入手可能)
 1. Select MCU で "RX65N(ROM 2MB)/Secure Bootloader=256KB"を選ぶ
