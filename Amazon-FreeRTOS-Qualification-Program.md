@@ -206,7 +206,7 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id Full
   }
 }
 ```
-# build.bat の例 <改行コード=CRLFであることに注意>
+# build.bat の例 <デバイステスタに同梱される同名ファイルの改行コードがLFであるのに対し、Windows上で実行する際は改行コード=CRLFである必要があることに注意>
 * <<C:\Renesas\e2_studio_v760\eclipse>> は使用している e2 studioのパスで置き換える
 * <<C:\cygwin64\home\a5088582\openssl_exp\secp256r1.privatekey>> は作成したテスト用鍵が存在するパスで置き換える
 * 以下コマンドラインは、e2 studioのサイレントビルド機能（コマンドライン起動GUI無し）を用いたGUI無しでのビルド手法を活用している
@@ -218,7 +218,7 @@ C:\Renesas\e2_studio_v760\eclipse\eclipsec.exe -nosplash -debug -consolelog -app
 "C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\tools\mot_file_converter\Renesas Secure Flash Programmer\bin\Debug\Renesas Secure Flash Programmer.exe" CUI Update "RX65N(ROM 2MB)/Secure Bootloader=256KB" "sig-sha256-ecdsa" 1 "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\aws_tests.mot" "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\userprog.rsu"
 
 ```
-# flash.bat の例 <改行コード=CRLFであることに注意>
+# flash.bat の例 <デバイステスタに同梱される同名ファイルの改行コードがLFであるのに対し、Windows上で実行する際は改行コード=CRLFである必要があることに注意>
 * <<C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\>> は使用している はRenesas Flash Programmerのパスで置き換える
 * GitHubに登録されているプロジェクトはE2 Lite設定なので、E1やE2など他のエミュレータ使用者はプロジェクトファイルを開いてデバッガ設定変更が必要
 
