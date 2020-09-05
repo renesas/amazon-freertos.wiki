@@ -248,7 +248,7 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id Full
 ```
 # build.bat の例 
 * <<C:\Renesas\e2_studio_v780\eclipse>> は使用している e2 studioのパスで置き換える
-* <<C:\cygwin64\home\a5088582\openssl_exp\secp256r1.privatekey>> は作成したテスト用鍵が存在するパスで置き換える
+* <<C:\devicetester_freertos_win\sample_keys\secp256r1.privatekey>> は作成したテスト用鍵が存在するパスで置き換える
 * 以下コマンドラインは、e2 studioのヘッドレスビルド機能（コマンドライン起動GUI無し）を用いたGUI無しでのビルド手法を活用している
     * cc-rxなどのコンパイラのコマンドを使ってコンパイルしていく方法も採れるがmakefile作成等が面倒なので、GUIでプロジェクトを組み立てて手動デバッグ時はそのままGUIでビルド・デバッグするが、テストフェーズに移り自動テスト環境にプロジェクトを組み込みたい際に、改めてmakefileを作らなくても既存のプロジェクトファイルを使ってコマンドラインからビルド制御でき、非常に便利である
 
