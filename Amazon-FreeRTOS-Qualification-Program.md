@@ -34,6 +34,8 @@ PC-----------------+
     * 動作確認済みのコミット: https://github.com/renesas/amazon-freertos/commit/104b156310f79b174b0c6a2890b94b270a6f990c (branch: ota_project_fix の head) ★要確認
         * NGが2件出るが、NGについてAmazonに問い合わせし問題ないことを確認。 ★要確認
             * test result log: xxxxxxxxxxxxxx  ★要確認
+* gitでAmazon FreeRTOS Toolsリポジトリをクローンする: https://github.com/renesas/Amazon-FreeRTOS-Tools
+    * 動作確認済みのコミット: https://github.com/renesas/Amazon-FreeRTOS-Tools/commit/2dc4b4028de2f4642ae57c01b5363d5b45f1004f
 
 # ソフトウェア環境@Windows PC
 * Amazon Web Services の doc サイトから、[AWS IoT Device Tester for FreeRTOS のサポートされているバージョン](https://docs.aws.amazon.com/freertos/latest/userguide/dev-test-versions-afr.html) を入手
@@ -58,6 +60,8 @@ PC-----------------+
         * もしこのフォルダを変更したい場合は、デバイステスタのファイル群を全文"devicetester_afreertos_win"でgrep検索し、パスを書き換えること
 1. gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする。クローン後のフォルダをデバイステスタのルートフォルダにコピーする
     * C:\devicetester_afreertos_win\amazon-freertos
+1. gitでAmazon FreeRTOS Toolsリポジトリをクローンする。クローン後のフォルダをデバイステスタのルートフォルダにコピーする
+    * C:\devicetester_afreertos_win\Amazon-FreeRTOS-Tools
 1. opensslでテスト用の鍵を作る
     * [参考リンク](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
 1. ファームウェア検証にECDSA+SHA256を使用するため、ブートローダに署名検証用の公開鍵=secp256r1.publickeyを仕込む（以下は例）
@@ -98,12 +102,6 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id Full
     * \results\xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxxx\logs\test_manager.log の最後に全テストの結果のサマリが書き込まれる
 
 ## デバイステスタ実行時の注意事項
-* 以下ファイルにテスト用の鍵が追記され続けるため、デバイステスタを複数回実行するとビルドエラーになることがある
-    * C:\devicetester_freertos_win\amazon-freertos\tests\include\aws_clientcredential_keys.h
-        * 毎回以下からクリーンなaws_clientcredential_keys.hをコピーしてテスト用鍵を消せばよい
-            * C:\devicetester_freertos_win\amazon-freertos\demos\include\aws_clientcredential_keys.h
-                * build.bat で毎回この作業をさせれば良いのでは？
-                    * build.bat の:TESTでビルド完了後にaws_clientcredential_keys.hをクリーンするようにした
 * build.bat から呼び出されるヘッドレスビルド実行時にmakeのパスが通らずエラーになる場合はmake.exeの存在するe2 studioインストールフォルダのUtilitiesフォルダを環境変数PATHに登録すること
 
 # config.json の例
@@ -284,23 +282,60 @@ GOTO END
 * GitHubに登録されているプロジェクトはE2 Lite設定なので、E1やE2など他のエミュレータ使用者はプロジェクトファイルを開いてデバッガ設定変更が必要
 * 注意事項
     * デバイステスタに同梱される同名ファイルの改行コードがLFであるのに対し、Windows上で実行する際は改行コード=CRLFである必要があることに注意
+* メカニズム
+    * 概要
+        * IDTを起動するとIDTがAmazon FreeRTOSのコンフィグ値をテスト用に書き換えてビルドを実行する
+        * IDTがビルドを実行する際にbuild.batが呼び出される
+        * build.batの中身はマイコンベンダが用意するものであり、マイコンに応じたビルドコマンドを書くことでIDTによる自動ビルド環境に任意のマイコン環境を組み込むことができる
+        * RXマイコンでは、e2 studioのヘッドレスビルド(GUI無しで動作するビルドモード)を用いてビルドを行う
+    * システム全体の動作説明
+        * ファームウェアアップデートを含むシステムとなっており、システムは以下2プロジェクトにより構成されている
+            * ブートローダ（ファームウェアの正当性検証やライフサイクル管理等）
+            * ユーザアプリケーション
+        * ブートローダとユーザアプリケーションは個別のプロジェクトとなっておりそれぞれ独立している
+        * リセット解除時はブートローダが起動され、ユーザアプリケーションの正当性が確認できた場合にユーザアプリケーションにプログラムカウンタが引き渡される仕組み
+        * ファームウェアは[MOT変換ツール](https://github.com/renesas/Amazon-FreeRTOS-Tools.git) により以下のように変換される
+            * ファームウェアアップデート時はユーザアプリケーション部分のみをバイナリ(userprog.rsu)として配信するべく構築される
+            * 初期ファームウェアインストール時はブートローダとユーザアプリケーションが合成され1枚のテキスト(userprog.mot)として構築される
+    * build.batの説明
+        * IDTからはbuild.batは引数 0 or 1 を伴って呼び出される
+            * 0 の場合は、aws_demos プロジェクトを用いた実際のAWSとの通信における挙動を確認するテストが行われる 
+            * 1 の場合は、aws_tests プロジェクトを用いたAWS作成のテストベクタを用いた詳細動作確認するテストが行われる 
+        * aws_demos
+            * aws_demosはOTAを利用しないユーザ向けに、通常のセクション配置設定となっているが、OTAのテストを実行する際はセクション配置を切り替えなければならない
+            * そのため、OTAsection.py を用いてセクション配置を保持する.cprojectを書き換える動作を行う
+            * この調整が完了すると、ヘッドレスビルドを用いてaws_demosのビルドが行われる
+            * ヘッドレスビルドが終わるとMOT変換ツールを用いて、ブートローダとユーザアプリケーション(aws_demos)のMOTファイルの結合を行う
+                * その際、MOT変換ツールには署名付加用の秘密鍵(secp256r1.privatekey)が指定される
+            * ヘッドレスビルドが終わるとMOT変換ツールを用いて、ユーザアプリケーション(aws_demos)のRSUファイルへの変換を行う
+                * その際、署名はAWS側が付与するため、MOT変換ツールには署名付加用の秘密鍵(secp256r1.privatekey)が指定されない
+        * aws_demos
+            * ヘッドレスビルドを用いてaws_testsのビルドが行われる
+            * 以下ファイルにテスト用の鍵が追記され続けるため、デバイステスタを複数回実行するとビルドエラーになることがある
+                * C:\devicetester_freertos_win\amazon-freertos\tests\include\aws_clientcredential_keys.h
+                    * 毎回以下からクリーンなaws_clientcredential_keys.hをコピーしてテスト用鍵を消せばよい
+                        * C:\devicetester_freertos_win\amazon-freertos\demos\include\aws_clientcredential_keys.h
+                            * build.bat の:TESTでビルド完了後にaws_clientcredential_keys.hをクリーンすることで対策とした
 
 ```
 @echo off
-set message =  Hello Flash
-IF %1== demo GOTO demo_flash
-IF %1 == test GOTO test_flash
+set message =  Hello Build
+IF %1 == 0 GOTO demo_build
+IF %1 == 1 GOTO test_build
 
+echo %message%
 GOTO END
 
-:demo_flash
-"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\rx_mcu_boards\boards\rx65n-rsk\aws_tests\flash_project\erase_from_bank1\erase.rpj" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\test.log"
-"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\rx_mcu_boards\boards\rx65n-rsk\aws_tests\flash_project\flash_project.rpj" /file "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\userprog.mot" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\test.log"
+:demo_build
+python C:\devicetester_freertos_win\Amazon-FreeRTOS-Tools\section_OTA\OTAsection.py --path-aws "C:\devicetester_freertos_win\amazon-freertos"
+C:\Renesas\e2_studio_v780\eclipse\eclipsec.exe -nosplash -debug -consolelog -application org.eclipse.cdt.managedbuilder.core.headlessbuild -data C:\devicetester_freertos_win\devicetester_freertos_win\builddemos -import C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos -cleanBuild all
+"C:\devicetester_freertos_win\Amazon-FreeRTOS-Tools\Renesas Secure Flash Programmer.exe" CUI Initial "RX65N(ROM 2MB)/Secure Bootloader=256KB" "sig-sha256-ecdsa" 1 "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\boot_loader\HardwareDebug\boot_loader.mot" "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\aws_demos.mot" "C:\devicetester_freertos_win\sample_keys\secp256r1.privatekey" "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\userprog.mot"
+"C:\devicetester_freertos_win\Amazon-FreeRTOS-Tools\Renesas Secure Flash Programmer.exe" CUI Update "RX65N(ROM 2MB)/Secure Bootloader=256KB" "sig-sha256-ecdsa" 1 "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\aws_demos.mot" "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\userprog.rsu"
 GOTO END
 
-:test_flash
-"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\rx_mcu_boards\boards\rx65n-rsk\aws_tests\flash_project\erase_from_bank1\erase.rpj" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\HardwareDebug\test.log"
-"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\rx_mcu_boards\boards\rx65n-rsk\aws_tests\flash_project\flash_project.rpj" /file "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\HardwareDebug\aws_tests.mot" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\HardwareDebug\test.log"
+:test_build
+C:\Renesas\e2_studio_v780\eclipse\eclipsec.exe -nosplash -debug -consolelog -application org.eclipse.cdt.managedbuilder.core.headlessbuild -data C:\devicetester_freertos_win\buildtest -import C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests -cleanBuild all
+copy /y C:\devicetester_freertos_win\amazon-freertos\demos\include\aws_clientcredential_keys.h C:\devicetester_freertos_win\amazon-freertos\tests\include\aws_clientcredential_keys.h
 GOTO END
 
 :END
