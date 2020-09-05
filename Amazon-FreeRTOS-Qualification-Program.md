@@ -45,8 +45,9 @@ PC-----------------+
 * Java 
     * e2 studio でJavaランタイムを32bit/64bit両方抱えていて適切な方が呼ばれるので追加インストール要らないが、もしデバイステスタ実行中にエラーが出る場合は、PCにインストールされている Java を32bit版にすれば直る可能性あり。（調査中）
 
-* [e2 studio 2020-07](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
+* [e2 studio 7.8](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html) ★旧バージョンであり要注意★
 * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.01 を使用すること ★旧バージョンであり要注意★
+    * 2020-07だとヘッドレスビルドが通らない？？ ★要確認
 
 # デバイステスタ実行手順
 1. デバイステスタをダウンロードし解凍。解凍後のフォルダをCドライブ直下にコピーする
