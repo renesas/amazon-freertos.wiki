@@ -49,9 +49,9 @@ PC-----------------+
 * python 3.8.5
     * https://www.python.org/downloads/release/python-385/
 * [e2 studio 7.8](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html) ★旧バージョンであり要注意★
-* [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.01 を使用すること ★旧バージョンであり要注意★
     * 2020-07だとヘッドレスビルドの仕様が変わっている。
         * -application org.eclipse.cdt.managedbuilder.core.headlessbuild -> -application org.eclipse.ease.listEngines ★要調査
+* [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.01 を使用すること ★旧バージョンであり要注意★
 * [Renesas Flash Programmer 3.06.01](https://www.renesas.com/jp/ja/products/software-tools/tools/programmer/renesas-flash-programmer-programming-gui.html)
 
 # デバイステスタ実行手順
