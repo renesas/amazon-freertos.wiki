@@ -330,13 +330,13 @@ GOTO END
         * aws_demos
             * aws_demosはOTAを利用しないユーザ向けに、通常のセクション配置設定となっているが、OTAのテストを実行する際はセクション配置を切り替えなければならない
                 * そのため、OTAsection.py を用いてセクション配置を保持する.cprojectを書き換える動作を行う
-                * さらに、aws_demosの起動デモ設定を aws_demo_config.h にて CONFIG_MQTT_DEMO_ENABLED -> CONFIG_OTA_UPDATE_DEMO_ENABLEDへの切り替えを行わなければならない
+                * さらに、OTAsection.py を用いてaws_demosの起動デモ設定を aws_demo_config.h にて CONFIG_MQTT_DEMO_ENABLED -> CONFIG_OTA_UPDATE_DEMO_ENABLEDへの切り替えを行う
             * この調整が完了すると、ヘッドレスビルドを用いてaws_demosのビルドが行われる
             * ヘッドレスビルドが終わるとMOT変換ツールを用いて、ブートローダとユーザアプリケーション(aws_demos)のMOTファイルの結合を行う
                 * その際、MOT変換ツールには署名付加用の秘密鍵(secp256r1.privatekey)が指定される
             * ヘッドレスビルドが終わるとMOT変換ツールを用いて、ユーザアプリケーション(aws_demos)のRSUファイルへの変換を行う
                 * その際、署名はAWS側が付与するため、MOT変換ツールには署名付加用の秘密鍵(secp256r1.privatekey)が指定されない
-        * aws_demos
+        * aws_tests
             * ヘッドレスビルドを用いてaws_testsのビルドが行われる
             * 以下ファイルにテスト用の鍵が追記され続けるため、デバイステスタを複数回実行するとビルドエラーになることがある
                 * C:\devicetester_freertos_win\amazon-freertos\tests\include\aws_clientcredential_keys.h
