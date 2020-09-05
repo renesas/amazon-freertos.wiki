@@ -31,7 +31,7 @@ PC-----------------+
 
 # ソフトウェア環境@RX65N RSK (2MB)
 * gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする: https://github.com/renesas/amazon-freertos
-    * 動作確認済みのコミット: https://github.com/renesas/amazon-freertos/commit/1c8ceb1a903ca84301fcfc8ea68fb029c000c969 ★要確認
+    * 動作確認済みのコミット: https://github.com/renesas/amazon-freertos/commit/104b156310f79b174b0c6a2890b94b270a6f990c (branch: ota_project_fix の head) ★要確認
         * NGが2件出るが、NGについてAmazonに問い合わせし問題ないことを確認。 ★要確認
             * test result log: xxxxxxxxxxxxxx  ★要確認
 
