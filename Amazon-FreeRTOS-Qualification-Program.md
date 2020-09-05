@@ -263,7 +263,7 @@ echo %message%
 GOTO END
 
 :demo_build
-python C:\devicetester_freertos_win\Amazon-FreeRTOS-Tools\section_OTA\OTAsection.py --path-aws "C:\devicetester_freertos_win\amazon-freertos"
+python C:\devicetester_freertos_win\Amazon-FreeRTOS-Tools\section_OTA\OTAsection.py --path-aws "C:\devicetester_freertos_win"
 C:\Renesas\e2_studio_v780\eclipse\eclipsec.exe -nosplash -debug -consolelog -application org.eclipse.cdt.managedbuilder.core.headlessbuild -data C:\devicetester_freertos_win\devicetester_freertos_win\builddemos -import C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos -cleanBuild all
 "C:\devicetester_freertos_win\Amazon-FreeRTOS-Tools\Renesas Secure Flash Programmer.exe" CUI Initial "RX65N(ROM 2MB)/Secure Bootloader=256KB" "sig-sha256-ecdsa" 1 "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\boot_loader\HardwareDebug\boot_loader.mot" "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\aws_demos.mot" "C:\devicetester_freertos_win\sample_keys\secp256r1.privatekey" "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\userprog.mot"
 "C:\devicetester_freertos_win\Amazon-FreeRTOS-Tools\Renesas Secure Flash Programmer.exe" CUI Update "RX65N(ROM 2MB)/Secure Bootloader=256KB" "sig-sha256-ecdsa" 1 "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\aws_demos.mot" "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\userprog.rsu"
