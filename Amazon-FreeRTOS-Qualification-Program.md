@@ -101,12 +101,10 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id Full
 * 以下ファイルにテスト用の鍵が追記され続けるため、デバイステスタを複数回実行するとビルドエラーになることがある
     * C:\devicetester_freertos_win\amazon-freertos\tests\include\aws_clientcredential_keys.h
         * 毎回以下からクリーンなaws_clientcredential_keys.hをコピーしてテスト用鍵を消せばよい
-            * build.bat で毎回この作業をさせれば良いのでは？
+            * C:\devicetester_freertos_win\amazon-freertos\demos\include\aws_clientcredential_keys.h
+                * build.bat で毎回この作業をさせれば良いのでは？
+                    * build.bat の:TESTでビルド完了後にaws_clientcredential_keys.hをクリーンするようにした
 * build.bat から呼び出されるヘッドレスビルド実行時にmakeのパスが通らずエラーになる場合はmake.exeの存在するe2 studioインストールフォルダのUtilitiesフォルダを環境変数PATHに登録すること
-
-***
-以下旧リポジトリから移植して無編集状態
-***
 
 # config.json の例
 * "awsRegion" を使用しているリージョンに変更
@@ -142,7 +140,13 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id Full
       },
       {
         "name": "OTA",
-        "value": "Yes"
+        "value": "Yes",
+        "configs": [
+          {
+            "name": "OTADataPlaneProtocol",
+            "value": "MQTT"
+          }
+        ]
       },
       {
         "name": "TCP/IP",
@@ -150,16 +154,32 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id Full
       },
       {
         "name": "TLS",
-        "value": "On-chip"
+        "value": "Yes"
+      },
+      {
+        "name": "PKCS11",
+        "value": "ECC"
+      },
+      {
+        "name": "KeyProvisioning",
+        "value": "Import"
+      },
+      {
+        "name": "BLE",
+        "value": "No"
       }
     ],
     "devices": [
       {
-        "id": "<renesas-pool-id-1>",
+         "id": "<renesas-pool-id-1>",
         "connectivity": {
           "protocol": "uart",
-          "serialPort": "COM6"
+          "serialPort": "COM3"
         },
+    "secureElementConfig": {
+        "publicKeyAsciiHexFilePath": "<absolute-path-to-public-key>",
+        "secureElementSerialNumber": "<optional: serialnumber-of-secure-element>"
+		},	
         "identifiers": [
           {
             "name": "serialNo",
@@ -177,61 +197,107 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id Full
 * "awsUntrustedSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したもの以外を指定
 ```
 {
-  "sourcePath": "C:/devicetester_afreertos_win/amazon-freertos",
+  "sourcePath": "C:/devicetester_freertos_win/amazon-freertos",
+  "vendorPath": "C:/devicetester_freertos_win/amazon-freertos/vendors/renesas/rx_mcu_boards/boards/rx65n-rsk",
   "buildTool": {
     "name": "e2studio",
-    "version": "7.6",
+    "version": "7.8",
     "command": [
-      "C:/devicetester_afreertos_win/configs/script_templates/build.bat"
+      "C:/devicetester_freertos_win/configs/script_templates/build.bat {{enableTests}}"
     ]
   },
-  "flashTool":{
+  "flashTool": {
     "name": "RFPV3",
     "version": "v3.06",
     "command": [
-      "C:/devicetester_afreertos_win/configs/script_templates/flash.bat"
-    ]
+      "C:/devicetester_freertos_win/configs/script_templates/flash.bat {{buildImageName}}"
+    ],
+    "buildImageInfo" : {
+      "testsImageName": "test",
+      "demosImageName": "demo"
+    }
   },
   "clientWifiConfig": {
-    "wifiSSID": "xxxxx",
-    "wifiPassword": "xxxxx",
+    "wifiSSID": "xxxxxx",
+    "wifiPassword": "xxxxxx",
     "wifiSecurityType": "eWiFiSecurityWPA2"
   },
   "testWifiConfig": {
-    "wifiSSID": "xxxxx",
-    "wifiPassword": "xxxxx",
+    "wifiSSID": "xxxxxx",
+    "wifiPassword": "xxxxxx",
     "wifiSecurityType": "eWiFiSecurityWPA2"
   },
-   "otaConfiguration":{
-    "otaFirmwareFilePath":"C:/devicetester_afreertos_win/amazon-freertos/tests/renesas/rx65n-rsk/e2studio/HardwareDebug/userprog.rsu",
-    "deviceFirmwareFileName":"userprog.rsu",
-    "awsSignerPlatform":"AmazonFreeRTOS-Default",
-    "awsSignerCertificateArn":"arn:aws:acm:ap-northeast-1:094025684215:certificate/f7bf6fc9-4f70-4c5c-a09e-724f81c677cb",
-    "awsUntrustedSignerCertificateArn":"arn:aws:acm:ap-northeast-1:094025684215:certificate/19e68e65-2a0e-4c47-a9ad-09b9903d458d",
-    "awsSignerCertificateFileName":"xxxxx.xxx",
-    "compileCodesignerCertificate":true,
-    "otaDemoConfigFilePath": "C:/devicetester_afreertos_win/amazon-freertos/tests/renesas/rx65n-rsk/common/config_files/aws_demo_config.h"
-  }
+  "echoServerConfiguration": {
+    "securePortForSecureSocket": 33333,
+    "insecurePortForSecureSocket": 33334,
+    "insecurePortForWiFi": 33335
+  },
+  "otaConfiguration": {
+    "otaFirmwareFilePath": "C:/devicetester_freertos_win/amazon-freertos/projects/renesas/rx65n-rsk/e2studio/aws_demos/HardwareDebug/userprog.rsu",
+    "deviceFirmwareFileName": "userprog.rsu",
+    "otaDemoConfigFilePath": "C:/devicetester_freertos_win/amazon-freertos/vendors/renesas/rx_mcu_boards/boards/rx65n-rsk/aws_demos/config_files/aws_demo_config.h",
+    "codeSigningConfiguration": {
+      "signingMethod": "AWS",
+      "signerHashingAlgorithm": "SHA256",
+      "signerSigningAlgorithm": "ECDSA",
+      "signerCertificate": "arn:aws:acm:ap-northeast-1:094025684215:certificate/19e68e65-2a0e-4c47-a9ad-09b9903d458d",
+      "signerCertificateFileName": "secp256r1.crt",
+      "compileSignerCertificate": true,
+      "signerPlatform": "AmazonFreeRTOS-Default",
+      "untrustedSignerCertificate": "arn:aws:acm:ap-northeast-1:094025684215:certificate/f7bf6fc9-4f70-4c5c-a09e-724f81c677cb"
+    }
+	}
 }
 ```
 # build.bat の例 <デバイステスタに同梱される同名ファイルの改行コードがLFであるのに対し、Windows上で実行する際は改行コード=CRLFである必要があることに注意>
-* <<C:\Renesas\e2_studio_v760\eclipse>> は使用している e2 studioのパスで置き換える
+* <<C:\Renesas\e2_studio_v780\eclipse>> は使用している e2 studioのパスで置き換える
 * <<C:\cygwin64\home\a5088582\openssl_exp\secp256r1.privatekey>> は作成したテスト用鍵が存在するパスで置き換える
 * 以下コマンドラインは、e2 studioのサイレントビルド機能（コマンドライン起動GUI無し）を用いたGUI無しでのビルド手法を活用している
     * cc-rxなどのコンパイラのコマンドを使ってコンパイルしていく方法も採れるがmakefile作成等が面倒なので、GUIでプロジェクトを組み立てて手動デバッグ時はそのままGUIでビルド・デバッグするが、テストフェーズに移り自動テスト環境にプロジェクトを組み込みたい際に、改めてmakefileを作らなくても既存のプロジェクトファイルを使ってコマンドラインからビルド制御でき、非常に便利である
 
 ```
-C:\Renesas\e2_studio_v760\eclipse\eclipsec.exe -nosplash -debug -consolelog -application org.eclipse.cdt.managedbuilder.core.headlessbuild -data C:\devicetester_afreertos_win\results -import C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio -cleanBuild all
-"C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\tools\mot_file_converter\Renesas Secure Flash Programmer\bin\Debug\Renesas Secure Flash Programmer.exe" CUI Initial "RX65N(ROM 2MB)/Secure Bootloader=256KB" "sig-sha256-ecdsa" 1 "C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\rx65n-rsk\e2studio\ccrx\boot_loader\type2\HardwareDebug\boot_loader.mot" "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\aws_tests.mot" "C:\cygwin64\home\a5088582\openssl_exp\secp256r1.privatekey" "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\userprog.mot"
-"C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\tools\mot_file_converter\Renesas Secure Flash Programmer\bin\Debug\Renesas Secure Flash Programmer.exe" CUI Update "RX65N(ROM 2MB)/Secure Bootloader=256KB" "sig-sha256-ecdsa" 1 "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\aws_tests.mot" "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\userprog.rsu"
+@echo off
+set message =  Hello Build
+IF %1 == 0 GOTO demo_build
+IF %1 == 1 GOTO test_build
 
+echo %message%
+GOTO END
+
+:demo_build
+C:\Renesas\e2_studio_v780\eclipse\eclipsec.exe -nosplash -debug -consolelog -application org.eclipse.cdt.managedbuilder.core.headlessbuild -data C:\devicetester_freertos_win\devicetester_freertos_win\builddemos -import C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos -cleanBuild all
+"C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\rx_mcu_boards\tools\mot_file_converter\Renesas Secure Flash Programmer\bin\Debug\Renesas Secure Flash Programmer.exe" CUI Initial "RX65N(ROM 2MB)/Secure Bootloader=256KB" "sig-sha256-ecdsa" 1 "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\boot_loader\HardwareDebug\boot_loader.mot" "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\aws_demos.mot" "C:\devicetester_freertos_win\sample_keys\secp256r1.privatekey" "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\userprog.mot"
+"C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\rx_mcu_boards\tools\mot_file_converter\Renesas Secure Flash Programmer\bin\Debug\Renesas Secure Flash Programmer.exe" CUI Update "RX65N(ROM 2MB)/Secure Bootloader=256KB" "sig-sha256-ecdsa" 1 "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\aws_demos.mot" "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\userprog.rsu"
+GOTO END
+
+:test_build
+C:\Renesas\e2_studio_v780\eclipse\eclipsec.exe -nosplash -debug -consolelog -application org.eclipse.cdt.managedbuilder.core.headlessbuild -data C:\devicetester_freertos_win\buildtest -import C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests -cleanBuild all
+copy /y C:\devicetester_freertos_win\amazon-freertos\demos\include\aws_clientcredential_keys.h C:\devicetester_freertos_win\amazon-freertos\tests\include\aws_clientcredential_keys.h
+GOTO END
+
+:END
 ```
 # flash.bat の例 <デバイステスタに同梱される同名ファイルの改行コードがLFであるのに対し、Windows上で実行する際は改行コード=CRLFである必要があることに注意>
 * <<C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\>> は使用している はRenesas Flash Programmerのパスで置き換える
 * GitHubに登録されているプロジェクトはE2 Lite設定なので、E1やE2など他のエミュレータ使用者はプロジェクトファイルを開いてデバッガ設定変更が必要
 
 ```
-"C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\flash_project_dummy.rpj" /file "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\userprog.mot" /log "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\test.log"
-"C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\flash_project.rpj" /file "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\userprog.mot" /log "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\test.log"
-ECHO %ErrorLevel%
+@echo off
+set message =  Hello Flash
+IF %1== demo GOTO demo_flash
+IF %1 == test GOTO test_flash
+
+GOTO END
+
+:demo_flash
+"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\rx_mcu_boards\boards\rx65n-rsk\aws_tests\flash_project\erase_from_bank1\erase.rpj" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\test.log"
+"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\rx_mcu_boards\boards\rx65n-rsk\aws_tests\flash_project\flash_project.rpj" /file "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\userprog.mot" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\test.log"
+GOTO END
+
+:test_flash
+"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\rx_mcu_boards\boards\rx65n-rsk\aws_tests\flash_project\erase_from_bank1\erase.rpj" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\HardwareDebug\test.log"
+"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\rx_mcu_boards\boards\rx65n-rsk\aws_tests\flash_project\flash_project.rpj" /file "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\HardwareDebug\aws_tests.mot" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\HardwareDebug\test.log"
+GOTO END
+
+:END
 ```
