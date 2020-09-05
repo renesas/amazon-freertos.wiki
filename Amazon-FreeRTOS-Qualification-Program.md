@@ -48,10 +48,6 @@ PC-----------------+
 * [e2 studio 2020-07](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
 * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.01 を使用すること ★旧バージョンであり要注意★
 
-***
-以下旧リポジトリから移植して無編集状態
-***
-
 # デバイステスタ実行手順
 1. デバイステスタをダウンロードし解凍。解凍後のフォルダをCドライブ直下にコピーする
     * C:\devicetester_afreertos_win
@@ -60,17 +56,18 @@ PC-----------------+
 1. gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする。クローン後のフォルダをデバイステスタのルートフォルダにコピーする
     * C:\devicetester_afreertos_win\amazon-freertos
 1. opensslでテスト用の鍵を作る
-    * [参考リンク](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
+    * [参考リンク](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
 1. ファームウェア検証にECDSA+SHA256を使用するため、ブートローダに署名検証用の公開鍵=secp256r1.publickeyを仕込む（以下は例）
-    * [code_signer_public_key.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2/src/key/code_signer_public_key.h)
+    * [code_signer_public_key.h](https://github.com/renesas/amazon-freertos/blob/e1ea181475e20685609c03eb358f57740d1dc758/projects/renesas/rx65n-rsk/e2studio/boot_loader/src/key/code_signer_public_key.h#L39)
 ```
------BEGIN PUBLIC KEY-----
-MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWiAlaCQGEgIKoP+qk7Uqc/ME/hjw
-amq1v/z/LWx15CKig59Pd3+ar2RFOlMMOhIfkYgS+Ha7tH+w0ggnKDrUug==
------END PUBLIC KEY-----
+#define CODE_SIGNENR_PUBLIC_KEY_PEM \
+"-----BEGIN PUBLIC KEY-----"\
+"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWiAlaCQGEgIKoP+qk7Uqc/ME/hjw"\
+"amq1v/z/LWx15CKig59Pd3+ar2RFOlMMOhIfkYgS+Ha7tH+w0ggnKDrUug=="\
+"-----END PUBLIC KEY-----"\
 ```
 5. 以下ブートローダのプロジェクトをe2 studioでビルドする
-    * C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\rx65n-rsk\e2studio\ccrx\boot_loader\type2
+    * C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\boot_loader
         * ビルド後、\HardwareDebug\boot_loader.mot が存在することを確認
 1. e2 studioを閉じておく
 1. Windows環境変数に以下を追加する
@@ -79,14 +76,14 @@ amq1v/z/LWx15CKig59Pd3+ar2RFOlMMOhIfkYgS+Ha7tH+w0ggnKDrUug==
     * AWS_SECRET_ACCESS_KEY
         * AWSのシークレットアクセスキー：U6FyF/...................GxJw のような文字列
     * AWSのアクセスキーIDとシークレットアクセスキーはAWS IAMにてユーザ毎に作成可能
-1. デバイステスタのconfigsフォルダの[コンフィグファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#configjson-%E3%81%AE%E4%BE%8B)例を参考に更新する
+1. デバイステスタのconfigsフォルダの[コンフィグファイル例](https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#configjson-%E3%81%AE%E4%BE%8B)例を参考に更新する
     * C:\devicetester_afreertos_win\configs\config.json
-1. デバイステスタのconfigsフォルダの[デバイスファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#devicejson-%E3%81%AE%E4%BE%8B)を参考に更新する
+1. デバイステスタのconfigsフォルダの[デバイスファイル例](https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#devicejson-%E3%81%AE%E4%BE%8B)を参考に更新する
     * C:\devicetester_afreertos_win\configs\device.json
-1. デバイステスタのconfigsフォルダの[ユーザデータ例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#userdatajson-%E3%81%AE%E4%BE%8B)を参考に更新する
+1. デバイステスタのconfigsフォルダの[ユーザデータ例](https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#userdatajson-%E3%81%AE%E4%BE%8B)を参考に更新する
     * C:\devicetester_afreertos_win\configs\userdata.json
-1. デバイステスタのconfigs\script_templatesフォルダの[ビルドファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#buildbat-%E3%81%AE%E4%BE%8B)を参考に更新する
-1. デバイステスタのconfigs\script_templatesフォルダの[フラッシュファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#flashbat-%E3%81%AE%E4%BE%8B)を参考に更新する
+1. デバイステスタのconfigs\script_templatesフォルダの[ビルドファイル例](https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#buildbat-%E3%81%AE%E4%BE%8B)を参考に更新する
+1. デバイステスタのconfigs\script_templatesフォルダの[フラッシュファイル例](https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#flashbat-%E3%81%AE%E4%BE%8B)を参考に更新する
 1. コマンドプロンプトで"c:\devicetester_afreertos_win\bin"に移動し以下のように実行する
 ```
 ■テスト全件実行する場合
@@ -96,6 +93,11 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id Full
 ```
 1. デバイステスタのresultsフォルダにテスト結果が記録されていく
     * \results\xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxxx\logs\test_manager.log の最後に全テストの結果のサマリが書き込まれる
+
+***
+以下旧リポジトリから移植して無編集状態
+***
+
 # config.json の例
 * "awsRegion" を使用しているリージョンに変更
 ```
