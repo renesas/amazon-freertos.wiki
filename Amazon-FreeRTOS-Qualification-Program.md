@@ -293,13 +293,13 @@ IF %1 == test GOTO test_flash
 GOTO END
 
 :demo_flash
-"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\rx_mcu_boards\boards\rx65n-rsk\aws_tests\flash_project\erase_from_bank1\erase.rpj" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\test.log"
-"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\rx_mcu_boards\boards\rx65n-rsk\aws_tests\flash_project\flash_project.rpj" /file "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\userprog.mot" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\test.log"
+"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\boards\rx65n-rsk\aws_tests\flash_project\erase_from_bank1\erase.rpj" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\test.log"
+"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\boards\rx65n-rsk\aws_tests\flash_project\flash_project.rpj" /file "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\userprog.mot" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\test.log"
 GOTO END
 
 :test_flash
-"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\rx_mcu_boards\boards\rx65n-rsk\aws_tests\flash_project\erase_from_bank1\erase.rpj" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\HardwareDebug\test.log"
-"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\rx_mcu_boards\boards\rx65n-rsk\aws_tests\flash_project\flash_project.rpj" /file "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\HardwareDebug\aws_tests.mot" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\HardwareDebug\test.log"
+"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\boards\rx65n-rsk\aws_tests\flash_project\erase_from_bank1\erase.rpj" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\HardwareDebug\test.log"
+"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\boards\rx65n-rsk\aws_tests\flash_project\flash_project.rpj" /file "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\HardwareDebug\aws_tests.mot" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\HardwareDebug\test.log"
 GOTO END
 
 :END
@@ -328,7 +328,8 @@ GOTO END
             * 1 の場合は、aws_tests プロジェクトを用いたAWS作成のテストベクタを用いた詳細動作確認するテストが行われる 
         * aws_demos
             * aws_demosはOTAを利用しないユーザ向けに、通常のセクション配置設定となっているが、OTAのテストを実行する際はセクション配置を切り替えなければならない
-            * そのため、OTAsection.py を用いてセクション配置を保持する.cprojectを書き換える動作を行う
+                * そのため、OTAsection.py を用いてセクション配置を保持する.cprojectを書き換える動作を行う
+                * さらに、aws_demosの起動デモ設定を aws_demo_config.h にて CONFIG_MQTT_DEMO_ENABLED -> CONFIG_OTA_UPDATE_DEMO_ENABLEDへの切り替えを行わなければならない
             * この調整が完了すると、ヘッドレスビルドを用いてaws_demosのビルドが行われる
             * ヘッドレスビルドが終わるとMOT変換ツールを用いて、ブートローダとユーザアプリケーション(aws_demos)のMOTファイルの結合を行う
                 * その際、MOT変換ツールには署名付加用の秘密鍵(secp256r1.privatekey)が指定される
