@@ -32,7 +32,8 @@ PC-----------------+
 # ソフトウェア環境@RX65N RSK (2MB)
 * gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする: https://github.com/renesas/amazon-freertos
     * 動作確認済みのコミット: https://github.com/renesas/amazon-freertos/commit/e1ea181475e20685609c03eb358f57740d1dc758
-        * test result log: xxxxxxxxxxxxxx  ★要確認
+        * test result log: https://github.com/renesas/amazon-freertos/wiki/data/d3746fdb-ef6f-11ea-87b5-1c872c605805.zip  ★SecureSockets と OTA と Integrity Check のテストの一部がNGになる。
+
 * gitでAmazon FreeRTOS Toolsリポジトリをクローンする: https://github.com/renesas/Amazon-FreeRTOS-Tools
     * 動作確認済みのコミット: https://github.com/renesas/Amazon-FreeRTOS-Tools/commit/2dc4b4028de2f4642ae57c01b5363d5b45f1004f
 
