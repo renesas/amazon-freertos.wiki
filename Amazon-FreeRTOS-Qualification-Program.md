@@ -102,6 +102,7 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id Full
     * C:\devicetester_freertos_win\amazon-freertos\tests\include\aws_clientcredential_keys.h
         * 毎回以下からクリーンなaws_clientcredential_keys.hをコピーしてテスト用鍵を消せばよい
             * build.bat で毎回この作業をさせれば良いのでは？
+* build.bat から呼び出されるヘッドレスビルド実行時にmakeのパスが通らずエラーになる場合はmake.exeの存在するe2 studioインストールフォルダのUtilitiesフォルダを環境変数PATHに登録すること
 
 ***
 以下旧リポジトリから移植して無編集状態
