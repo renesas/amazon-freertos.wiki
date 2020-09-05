@@ -96,6 +96,12 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id Full
 1. デバイステスタのresultsフォルダにテスト結果が記録されていく
     * \results\xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxxx\logs\test_manager.log の最後に全テストの結果のサマリが書き込まれる
 
+## デバイステスタ実行時の注意事項
+* 以下ファイルにテスト用の鍵が追記され続けるため、デバイステスタを複数回実行するとビルドエラーになることがある
+    * C:\devicetester_freertos_win\amazon-freertos\tests\include\aws_clientcredential_keys.h
+        * 毎回以下からクリーンなaws_clientcredential_keys.hをコピーしてテスト用鍵を消せばよい
+            * build.bat で毎回この作業をさせれば良いのでは？
+
 ***
 以下旧リポジトリから移植して無編集状態
 ***
