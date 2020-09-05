@@ -45,6 +45,8 @@ PC-----------------+
 * Java 
     * e2 studio でJavaランタイムを32bit/64bit両方抱えていて適切な方が呼ばれるので追加インストール要らないが、もしデバイステスタ実行中にエラーが出る場合は、PCにインストールされている Java を32bit版にすれば直る可能性あり。（調査中）
 
+* [e2 studio 2020-07](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
+* [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.01 を使用すること ★旧バージョンであり要注意★
 
 ***
 以下旧リポジトリから移植して無編集状態
