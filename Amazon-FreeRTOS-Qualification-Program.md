@@ -308,12 +308,18 @@ GOTO END
 
 * 注意事項
     * デバイステスタに同梱される同名ファイルの改行コードがLFであるのに対し、Windows上で実行する際は改行コード=CRLFである必要があることに注意
+
+# build.bat と flash.bat の役割
 * メカニズム
     * 概要
         * IDTを起動するとIDTがAmazon FreeRTOSのコンフィグ値をテスト用に書き換えてビルドを実行する
         * IDTがビルドを実行する際にbuild.batが呼び出される
         * build.batの中身はマイコンベンダが用意するものであり、マイコンに応じたビルドコマンドを書くことでIDTによる自動ビルド環境に任意のマイコン環境を組み込むことができる
-        * RXマイコンでは、e2 studioのヘッドレスビルド(GUI無しで動作するビルドモード)を用いてビルドを行う
+            * RXマイコンでは、e2 studioのヘッドレスビルド(GUI無しで動作するビルドモード)を用いてビルドを行う
+        * IDTによるbuild.batの呼び出しとその実行が完了すると、続いてflash.batが呼び出される
+            * RXマイコンでは、Renesas Flash ProgramerをCUIモードで起動しコマンドライン上からフラッシュ書き込みを行う
+            * 2回Renesas Flash Programerが起動されるのは、オプション設定メモリを初期状態に戻すために1回目起動時に必ずEraseしたいためである
+            * 2回目の起動時にWriteされる
     * システム全体の動作説明
         * ファームウェアアップデートを含むシステムとなっており、システムは以下2プロジェクトにより構成されている
             * ブートローダ（ファームウェアの正当性検証やライフサイクル管理等）
@@ -343,3 +349,7 @@ GOTO END
                     * 毎回以下からクリーンなaws_clientcredential_keys.hをコピーしてテスト用鍵を消せばよい
                         * C:\devicetester_freertos_win\amazon-freertos\demos\include\aws_clientcredential_keys.h
                             * build.bat の:TESTでビルド完了後にaws_clientcredential_keys.hをクリーンすることで対策とした
+    * flash.batの説明
+        * IDTからはflash.batは引数 0 or 1 を伴って呼び出される
+            * 0 の場合は、aws_demos プロジェクトを用いた実際のAWSとの通信における挙動を確認するテストが行われる 
+            * 1 の場合は、aws_tests プロジェクトを用いたAWS作成のテストベクタを用いた詳細動作確認するテストが行われる 
