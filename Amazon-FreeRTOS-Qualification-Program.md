@@ -1,0 +1,223 @@
+# はじめに
+
+* 本稿ではAmazon FreeRTOSのテストを実行するために必要な情報をまとめます。
+* 以降説明では「ですます調」でなくなります。
+* 2020/09/25 時点で本ページは調整中です
+    * 特に ★ マーク付きのところは要注意
+
+# メモを書いている人
+* hiroki.ishiguro.fv@renesas.com
+
+# ハードウェア環境
+## 準備するもの
+1. RX65N RSK (2MB) + 電源ACアダプタ
+1. インターネット接続可能なルータ
+1. Windows PC (RX MCUsの開発環境一式が入っていること(e2 studio/CC-RX/Renesas Flash Programmer))
+1. Ethernet HUB
+1. LANケーブル × 3本
+
+## 接続方法
+```
+RX65N RSK (2MB) ---+---Ethernet HUB---インターネット接続可能なルータ
+ |(*)              |
+PC-----------------+
+ |(ACアダプタ)
+電源
+
+(*)RX65N RSK (2MB)とPCは別途以下2接続が成されていること。
+・RX65N RSK (2MB)のE1/E2 Liteコネクタ---E1/E2 Liteエミュレータ---PC(USB)
+・RX65N RSK (2MB)のG1CUSBコネクタ---PC(USB)
+```
+
+# ソフトウェア環境@RX65N RSK (2MB)
+* gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする: https://github.com/renesas/amazon-freertos
+    * 動作確認済みのコミット: https://github.com/renesas/amazon-freertos/commit/1c8ceb1a903ca84301fcfc8ea68fb029c000c969 ★要確認
+        * NGが2件出るが、NGについてAmazonに問い合わせし問題ないことを確認。 ★要確認
+            * test result log: xxxxxxxxxxxxxx  ★要確認
+
+# ソフトウェア環境@Windows PC
+* Amazon Web Services の doc サイトから、[AWS IoT Device Tester for FreeRTOS のサポートされているバージョン](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/dev-test-versions-afr.html) を入手
+    * 動作確認済みのバージョン: IDT v3.1.0およびTest Suiteバージョン1.1.0 FreeRTOS 202007年00月  ★要確認
+        * IDT for Amazon FreeRTOS: Windows
+        * IDT = IoT Device Tester (以下『デバイステスタ』と呼称)
+
+* [AWS CLI](https://aws.amazon.com/cli/) を入手しインストール
+* Java 
+    * e2 studio でJavaランタイムを32bit/64bit両方抱えていて適切な方が呼ばれるので追加インストール要らないが、もしデバイステスタ実行中にエラーが出る場合は、PCにインストールされている Java を32bit版にすれば直る可能性あり。（調査中）
+
+
+***
+以下旧リポジトリから移植して無編集状態
+***
+
+# デバイステスタ実行手順
+1. デバイステスタをダウンロードし解凍。解凍後のフォルダをCドライブ直下にコピーする
+    * C:\devicetester_afreertos_win
+        * このフォルダを「デバイステスタのルートフォルダ」とする
+        * もしこのフォルダを変更したい場合は、デバイステスタのファイル群を全文"devicetester_afreertos_win"でgrep検索し、パスを書き換えること
+1. gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする。クローン後のフォルダをデバイステスタのルートフォルダにコピーする
+    * C:\devicetester_afreertos_win\amazon-freertos
+1. opensslでテスト用の鍵を作る
+    * [参考リンク](https://github.com/renesas-rx/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
+1. ファームウェア検証にECDSA+SHA256を使用するため、ブートローダに署名検証用の公開鍵=secp256r1.publickeyを仕込む（以下は例）
+    * [code_signer_public_key.h](https://github.com/renesas-rx/amazon-freertos/blob/master/demos/renesas/rx65n-rsk/e2studio/ccrx/boot_loader/type2/src/key/code_signer_public_key.h)
+```
+-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWiAlaCQGEgIKoP+qk7Uqc/ME/hjw
+amq1v/z/LWx15CKig59Pd3+ar2RFOlMMOhIfkYgS+Ha7tH+w0ggnKDrUug==
+-----END PUBLIC KEY-----
+```
+5. 以下ブートローダのプロジェクトをe2 studioでビルドする
+    * C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\rx65n-rsk\e2studio\ccrx\boot_loader\type2
+        * ビルド後、\HardwareDebug\boot_loader.mot が存在することを確認
+1. e2 studioを閉じておく
+1. Windows環境変数に以下を追加する
+    * AWS_ACCESS_KEY_ID
+        * AWSのアクセスキーID：AKIARLZC6.................XG のような文字列
+    * AWS_SECRET_ACCESS_KEY
+        * AWSのシークレットアクセスキー：U6FyF/...................GxJw のような文字列
+    * AWSのアクセスキーIDとシークレットアクセスキーはAWS IAMにてユーザ毎に作成可能
+1. デバイステスタのconfigsフォルダの[コンフィグファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#configjson-%E3%81%AE%E4%BE%8B)例を参考に更新する
+    * C:\devicetester_afreertos_win\configs\config.json
+1. デバイステスタのconfigsフォルダの[デバイスファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#devicejson-%E3%81%AE%E4%BE%8B)を参考に更新する
+    * C:\devicetester_afreertos_win\configs\device.json
+1. デバイステスタのconfigsフォルダの[ユーザデータ例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#userdatajson-%E3%81%AE%E4%BE%8B)を参考に更新する
+    * C:\devicetester_afreertos_win\configs\userdata.json
+1. デバイステスタのconfigs\script_templatesフォルダの[ビルドファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#buildbat-%E3%81%AE%E4%BE%8B)を参考に更新する
+1. デバイステスタのconfigs\script_templatesフォルダの[フラッシュファイル例](https://github.com/renesas-rx/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#flashbat-%E3%81%AE%E4%BE%8B)を参考に更新する
+1. コマンドプロンプトで"c:\devicetester_afreertos_win\bin"に移動し以下のように実行する
+```
+■テスト全件実行する場合
+$ devicetester_win_x86-64.exe run-suite --userdata userdata.json
+■OTAテストだけ実行する場合
+$ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id FullOTA
+```
+1. デバイステスタのresultsフォルダにテスト結果が記録されていく
+    * \results\xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxxx\logs\test_manager.log の最後に全テストの結果のサマリが書き込まれる
+# config.json の例
+* "awsRegion" を使用しているリージョンに変更
+```
+{
+  "log": {
+    "location": "../logs/"
+  },
+  "configFiles": {
+    "root": "../configs",
+    "device": "../configs/device.json"
+  },
+  "testPath": "../tests/",
+  "reportPath": "../results/",
+  "certificatePath": "../certificates/",
+  "awsRegion": "ap-northeast-1",
+  "auth": {
+    "method": "environment"
+  }
+}
+```
+# device.json の例
+* "serialPort"は使用しているPCで認識しているCOMポートに変更する。(COMポートの先にはRX65N RSKのG1CUSBポートが接続されていること)
+```
+[
+  {
+    "id": "<renesas-pool-id-1>",
+    "sku": "<RX65N Starter Kit>",
+    "features": [
+      {
+        "name": "WIFI",
+        "value": "No"
+      },
+      {
+        "name": "OTA",
+        "value": "Yes"
+      },
+      {
+        "name": "TCP/IP",
+        "value": "On-chip"
+      },
+      {
+        "name": "TLS",
+        "value": "On-chip"
+      }
+    ],
+    "devices": [
+      {
+        "id": "<renesas-pool-id-1>",
+        "connectivity": {
+          "protocol": "uart",
+          "serialPort": "COM6"
+        },
+        "identifiers": [
+          {
+            "name": "serialNo",
+            "value": "<serialNo-value>"
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+# userdata.json の例
+* "clientWifiConfig", "testWifiConfig" は RX65N RSK(Ether)環境において設定不要
+* "awsSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したものを指定
+* "awsUntrustedSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したもの以外を指定
+```
+{
+  "sourcePath": "C:/devicetester_afreertos_win/amazon-freertos",
+  "buildTool": {
+    "name": "e2studio",
+    "version": "7.6",
+    "command": [
+      "C:/devicetester_afreertos_win/configs/script_templates/build.bat"
+    ]
+  },
+  "flashTool":{
+    "name": "RFPV3",
+    "version": "v3.06",
+    "command": [
+      "C:/devicetester_afreertos_win/configs/script_templates/flash.bat"
+    ]
+  },
+  "clientWifiConfig": {
+    "wifiSSID": "xxxxx",
+    "wifiPassword": "xxxxx",
+    "wifiSecurityType": "eWiFiSecurityWPA2"
+  },
+  "testWifiConfig": {
+    "wifiSSID": "xxxxx",
+    "wifiPassword": "xxxxx",
+    "wifiSecurityType": "eWiFiSecurityWPA2"
+  },
+   "otaConfiguration":{
+    "otaFirmwareFilePath":"C:/devicetester_afreertos_win/amazon-freertos/tests/renesas/rx65n-rsk/e2studio/HardwareDebug/userprog.rsu",
+    "deviceFirmwareFileName":"userprog.rsu",
+    "awsSignerPlatform":"AmazonFreeRTOS-Default",
+    "awsSignerCertificateArn":"arn:aws:acm:ap-northeast-1:094025684215:certificate/f7bf6fc9-4f70-4c5c-a09e-724f81c677cb",
+    "awsUntrustedSignerCertificateArn":"arn:aws:acm:ap-northeast-1:094025684215:certificate/19e68e65-2a0e-4c47-a9ad-09b9903d458d",
+    "awsSignerCertificateFileName":"xxxxx.xxx",
+    "compileCodesignerCertificate":true,
+    "otaDemoConfigFilePath": "C:/devicetester_afreertos_win/amazon-freertos/tests/renesas/rx65n-rsk/common/config_files/aws_demo_config.h"
+  }
+}
+```
+# build.bat の例
+* <<C:\Renesas\e2_studio_v760\eclipse>> は使用している e2 studioのパスで置き換える
+* <<C:\cygwin64\home\a5088582\openssl_exp\secp256r1.privatekey>> は作成したテスト用鍵が存在するパスで置き換える
+* 以下コマンドラインは、e2 studioのサイレントビルド機能（コマンドライン起動GUI無し）を用いたGUI無しでのビルド手法を活用している
+    * cc-rxなどのコンパイラのコマンドを使ってコンパイルしていく方法も採れるがmakefile作成等が面倒なので、GUIでプロジェクトを組み立てて手動デバッグ時はそのままGUIでビルド・デバッグするが、テストフェーズに移り自動テスト環境にプロジェクトを組み込みたい際に、改めてmakefileを作らなくても既存のプロジェクトファイルを使ってコマンドラインからビルド制御でき、非常に便利である
+
+```
+C:\Renesas\e2_studio_v760\eclipse\eclipsec.exe -nosplash -debug -consolelog -application org.eclipse.cdt.managedbuilder.core.headlessbuild -data C:\devicetester_afreertos_win\results -import C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio -cleanBuild all
+"C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\tools\mot_file_converter\Renesas Secure Flash Programmer\bin\Debug\Renesas Secure Flash Programmer.exe" CUI Initial "RX65N(ROM 2MB)/Secure Bootloader=256KB" "sig-sha256-ecdsa" 1 "C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\rx65n-rsk\e2studio\ccrx\boot_loader\type2\HardwareDebug\boot_loader.mot" "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\aws_tests.mot" "C:\cygwin64\home\a5088582\openssl_exp\secp256r1.privatekey" "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\userprog.mot"
+"C:\devicetester_afreertos_win\amazon-freertos\demos\renesas\tools\mot_file_converter\Renesas Secure Flash Programmer\bin\Debug\Renesas Secure Flash Programmer.exe" CUI Update "RX65N(ROM 2MB)/Secure Bootloader=256KB" "sig-sha256-ecdsa" 1 "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\aws_tests.mot" "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\userprog.rsu"
+
+```
+# flash.bat の例
+* <<C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\>> は使用している はRenesas Flash Programmerのパスで置き換える
+* GitHubに登録されているプロジェクトはE2 Lite設定なので、E1やE2など他のエミュレータ使用者はプロジェクトファイルを開いてデバッガ設定変更が必要
+
+```
+"C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\flash_project_dummy.rpj" /file "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\userprog.mot" /log "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\test.log"
+"C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\flash_project.rpj" /file "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\HardwareDebug\userprog.mot" /log "C:\devicetester_afreertos_win\amazon-freertos\tests\renesas\rx65n-rsk\e2studio\flash_project\test.log"
+ECHO %ErrorLevel%
+```
