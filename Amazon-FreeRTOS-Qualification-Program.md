@@ -162,7 +162,7 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id Full
 ]
 ```
 # userdata.json の例
-* "clientWifiConfig", "testWifiConfig" は RX65N RSK(Ether)環境において設定不要
+* "clientWifiConfig", "testWifiConfig" は RX65N RSK(Ether)環境において設定不要(だがとりあえず以下のように指定だけはしておく)
 * "awsSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したものを指定
 * "awsUntrustedSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したもの以外を指定
 ```
