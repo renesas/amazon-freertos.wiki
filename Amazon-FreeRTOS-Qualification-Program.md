@@ -45,7 +45,8 @@ PC-----------------+
 * [AWS CLI](https://aws.amazon.com/cli/) を入手しインストール
 * Java 
     * e2 studio でJavaランタイムを32bit/64bit両方抱えていて適切な方が呼ばれるので追加インストール要らないが、もしデバイステスタ実行中にエラーが出る場合は、PCにインストールされている Java を32bit版にすれば直る可能性あり。（調査中）
-
+* python 3.8.5
+    * https://www.python.org/downloads/release/python-385/
 * [e2 studio 7.8](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html) ★旧バージョンであり要注意★
 * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.01 を使用すること ★旧バージョンであり要注意★
     * 2020-07だとヘッドレスビルドの仕様が変わっている。
