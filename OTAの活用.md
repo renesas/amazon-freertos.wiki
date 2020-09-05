@@ -577,10 +577,11 @@ Verified OK
 1. ファームウェア検証にECDSA+SHA256を使用するため、ブートローダに署名検証用の公開鍵=secp256r1.publickeyを仕込む
     * [code_signer_public_key.h](https://github.com/renesas/amazon-freertos/blob/master/projects/renesas/rx65n-rsk/e2studio/boot_loader/src/key/code_signer_public_key.h)
 ```
------BEGIN PUBLIC KEY-----
-MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWiAlaCQGEgIKoP+qk7Uqc/ME/hjw
-amq1v/z/LWx15CKig59Pd3+ar2RFOlMMOhIfkYgS+Ha7tH+w0ggnKDrUug==
------END PUBLIC KEY-----
+#define CODE_SIGNENR_PUBLIC_KEY_PEM \
+"-----BEGIN PUBLIC KEY-----"\
+"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWiAlaCQGEgIKoP+qk7Uqc/ME/hjw"\
+"amq1v/z/LWx15CKig59Pd3+ar2RFOlMMOhIfkYgS+Ha7tH+w0ggnKDrUug=="\
+"-----END PUBLIC KEY-----"\
 ```
 6. ファームウェア検証にECDSA+SHA256を使用するため、アプリケーションに署名検証用の公開鍵(証明書形式)=secp256r1.crtを仕込む
     * 改行コードなどの1行末処理が必要なので注意
