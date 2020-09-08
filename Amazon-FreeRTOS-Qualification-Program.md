@@ -97,7 +97,7 @@ PC-----------------+
 ■テスト全件実行する場合
 $ devicetester_win_x86-64.exe run-suite --userdata userdata.json
 ■OTAテストだけ実行する場合
-$ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id FullOTA
+$ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id OTADataplaneMQTT
 ```
 1. デバイステスタのresultsフォルダにテスト結果が記録されていく
     * \results\xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxxx\logs\test_manager.log の最後に全テストの結果のサマリが書き込まれる
