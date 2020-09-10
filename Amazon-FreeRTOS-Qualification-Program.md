@@ -99,8 +99,30 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json
 ■OTAテストだけ実行する場合
 $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id OTADataplaneMQTT
 ```
-1. デバイステスタのresultsフォルダにテスト結果が記録されていく
+* デバイステスタのresultsフォルダにテスト結果が記録されていく
     * \results\xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxxx\logs\test_manager.log の最後に全テストの結果のサマリが書き込まれる
+
+```
+========== Test Summary ==========
+Execution Time: 	1h13m35s
+Tests Completed: 	174
+Tests Passed: 		172
+Tests Failed: 		1
+Tests Skipped: 		1
+----------------------------------
+Test Groups:
+    FullSecureSockets: 		PASSED
+    FreeRTOSVersion: 		PASSED
+    FreeRTOSIntegrity: 		FAILED
+    FullPKCS11_Core: 		PASSED
+    FullTLS: 			PASSED
+    FullPKCS11_ECC: 		PASSED
+    FullMQTT: 			PASSED
+Optional Test Groups:
+    OTACore: 			PASSED
+    OTADataplaneMQTT: 		PASSED
+----------------------------------
+```
 
 ## デバイステスタ実行時の注意事項
 * build.bat から呼び出されるヘッドレスビルド実行時にmakeのパスが通らずエラーになる場合はmake.exeの存在するe2 studioインストールフォルダのUtilitiesフォルダを環境変数PATHに登録すること
