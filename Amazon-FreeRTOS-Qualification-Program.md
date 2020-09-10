@@ -40,8 +40,9 @@ PC-----------------+
 # ソフトウェア環境@Windows PC
 * Amazon Web Services の doc サイトから、[AWS IoT Device Tester for FreeRTOS のサポートされているバージョン](https://docs.aws.amazon.com/freertos/latest/userguide/dev-test-versions-afr.html) を入手
     * 動作確認済みのバージョン: IDT v3.0.0 for FreeRTOS 202002.00 ★日本語版ページに掲載のバージョンは少し古い場合がある。最新版を使いたい場合は英語版ページから入手すべし
-        * IDT for Amazon FreeRTOS: Windows
-        * IDT = IoT Device Tester (以下『デバイステスタ』と呼称)
+        * Linux用、macOS用、Windows用と3個並んでいる。Windows用で動作確認を行った。
+            * IDT for Amazon FreeRTOS: Windows
+                * IDT = IoT Device Tester (以下『デバイステスタ』と呼称)
 
 * [AWS CLI](https://aws.amazon.com/cli/) を入手しインストール
 * Java 
