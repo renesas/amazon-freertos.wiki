@@ -280,6 +280,8 @@ Optional Test Groups:
         * このユースケースを救うのがヘッドレスビルドである
             * ただしこのユースケースを救うための世の中の流れはCMakeである。Amazon FreeRTOSもMicrosoft AzureもCMake。皆CMake。ならば俺もCMakeとならなければならない。
                 * ヘッドレスビルドも良いがCMake環境も整備する必要がある
+                    * ところがCC-RXはCMake非対応。Amazonに以下のように注意書きが書かれてる。早く手を打つ必要が有る。
+                        * https://github.com/aws/amazon-freertos/blob/master/tools/cmake/toolchains/cc-rx.cmake
 
 ```
 @echo off
