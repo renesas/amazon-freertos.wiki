@@ -387,3 +387,12 @@ GOTO END
                         * https://github.com/aws/amazon-freertos/blob/master/tools/cmake/toolchains/cc-rx.cmake
         * ちなみに「ひとつのソフトウェア」が「複数のコンパイラでコンパイルされるユースケース」の代表例は「ゲーム」である
             * 1回の開発でiPhone/Android/PS4/XBOX/Switch などの複数のゲーム機に同一のゲームが同時期に発売できるのはこのあたりの仕掛けが洗練されているからである
+        * 組み込みマイコンの場合は、ユーザによって使用するコンパイラが「MCUベンダ純正」「IAR」「GCC」と大別される
+            * コンパイラ毎にソフトウェアを個別に開発するのは論外であり、コンパイラ依存しないコードと依存するコードを分離し、コードの再利用性を高めることがセオリーとなる
+                * RX Driver Package においては、r_rx_compiler.h でコンパイラ差分を吸収し、ドライバ本体では一切コンパイラ依存の記述をしないことでマルチコンパイラ対応を実現している
+                     * https://github.com/renesas-rx/rx-driver-package/blob/master/source/r_bsp/r_bsp_vx.xx/r_bsp/mcu/all/r_rx_compiler.h
+                * これにより、RX Driver Packageは1回の開発で「MCUベンダ純正」「IAR」「GCC」の3種類のコンパイラを利用するユーザに向けてリリース可能
+                    * ただし、開発時にCMakeを使いこなしていないため、コンパイラ毎に評価環境を構築し手動評価を行っており、場合によっては「CC-RXで評価したから他のコンパイラは評価しない」という妥協策が取られることもある。
+                        * さらなる開発効率向上、品質向上に向け、CMakeを活用して自動化を推し進めていかなければならない
+
+
