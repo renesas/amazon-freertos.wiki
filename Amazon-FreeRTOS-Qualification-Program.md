@@ -31,15 +31,15 @@ PC-----------------+
 
 # ソフトウェア環境@RX65N RSK (2MB)
 * gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする: https://github.com/renesas/amazon-freertos
-    * 動作確認済みのコミット: https://github.com/renesas/amazon-freertos/commit/e1ea181475e20685609c03eb358f57740d1dc758
-        * test result log: https://github.com/renesas/amazon-freertos/wiki/data/d3746fdb-ef6f-11ea-87b5-1c872c605805.zip  ★SecureSockets と OTA と Integrity Check のテストの一部がNGになる。
+    * 動作確認済みのコミット: https://github.com/renesas/amazon-freertos/commit/cb68c7f3d8cedca721a041300bfff130a7234f4a (branch: test_IDT)
+        * test result log: https://github.com/renesas/amazon-freertos/wiki/data/eae8ea7d-f230-11ea-adc9-1c872c605805.zip  ★Integrity Check がNGになる。
 
 * gitでAmazon FreeRTOS Toolsリポジトリをクローンする: https://github.com/renesas/Amazon-FreeRTOS-Tools
     * 動作確認済みのコミット: https://github.com/renesas/Amazon-FreeRTOS-Tools/commit/2dc4b4028de2f4642ae57c01b5363d5b45f1004f
 
 # ソフトウェア環境@Windows PC
 * Amazon Web Services の doc サイトから、[AWS IoT Device Tester for FreeRTOS のサポートされているバージョン](https://docs.aws.amazon.com/freertos/latest/userguide/dev-test-versions-afr.html) を入手
-    * 動作確認済みのバージョン: IDT v3.1.2 and Test Suite version 1.1.1 for FreeRTOS 202007.00 ★日本語版ページに掲載のバージョンは少し古い場合がある。英語版ページから入手すべし
+    * 動作確認済みのバージョン: IDT v3.0.0 for FreeRTOS 202002.00 ★日本語版ページに掲載のバージョンは少し古い場合がある。最新版を使いたい場合は英語版ページから入手すべし
         * IDT for Amazon FreeRTOS: Windows
         * IDT = IoT Device Tester (以下『デバイステスタ』と呼称)
 
