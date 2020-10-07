@@ -148,11 +148,11 @@ Optional Test Groups:
 ----------------------------------
 ```
 
-### デバイステスタ実行時の注意事項
+# デバイステスタ実行時の注意事項
 ## RX65N RSK
 * build.bat から呼び出されるヘッドレスビルド実行時にmakeのパスが通らずエラーになる場合はmake.exeの存在するe2 studioインストールフォルダのUtilitiesフォルダを環境変数PATHに登録すること
 
-# config.json の例
+### config.json の例
 * "awsRegion" を使用しているリージョンに変更
 ```
 {
@@ -172,7 +172,7 @@ Optional Test Groups:
   }
 }
 ```
-# device.json の例
+### device.json の例
 * "serialPort"は使用しているPCで認識しているCOMポートに変更する。(COMポートの先にはRX65N RSKのG1CUSBポートが接続されていること)
 ```
 [
@@ -237,7 +237,7 @@ Optional Test Groups:
   }
 ]
 ```
-# userdata.json の例
+### userdata.json の例
 * "clientWifiConfig", "testWifiConfig" は RX65N RSK(Ether)環境において設定不要(だがとりあえず以下のように指定だけはしておく)
 * "awsSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したものを指定
 * "awsUntrustedSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したもの以外を指定
@@ -295,7 +295,7 @@ Optional Test Groups:
 	}
 }
 ```
-# build.bat の例 
+### build.bat の例 
 * <<C:\Renesas\e2_studio_v780\eclipse>> は使用している e2 studioのパスで置き換える
 * <<C:\devicetester_freertos_win\sample_keys\secp256r1.privatekey>> は作成したテスト用鍵が存在するパスで置き換える
 
@@ -326,7 +326,7 @@ GOTO END
     * デバイステスタに同梱される同名ファイルの改行コードがLFであるのに対し、Windows上で実行する際は改行コード=CRLFである必要があることに注意
 
 
-# flash.bat の例
+### flash.bat の例
 * <<C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\>> は使用している はRenesas Flash Programmerのパスで置き換える
 * GitHubに登録されているプロジェクトはE2 Lite設定なので、E1やE2など他のエミュレータ使用者はプロジェクトファイルを開いてデバッガ設定変更が必要
 
@@ -424,7 +424,7 @@ GOTO END
 ## RX65N Cloud Kit
 * build.bat から呼び出されるヘッドレスビルド実行時にmakeのパスが通らずエラーになる場合はmake.exeの存在するe2 studioインストールフォルダのUtilitiesフォルダを環境変数PATHに登録すること
 
-# config.json の例
+### config.json の例
 * "awsRegion" を使用しているリージョンに変更
 ```
 {
@@ -444,7 +444,7 @@ GOTO END
   }
 }
 ```
-# device.json の例
+### device.json の例
 * "serialPort"は使用しているPCで認識しているCOMポートに変更する。(COMポートの先にはRX65N RSKのG1CUSBポートが接続されていること)
 ```
 [
@@ -509,7 +509,7 @@ GOTO END
   }
 ]
 ```
-# userdata.json の例
+### userdata.json の例
 * "clientWifiConfig", "testWifiConfig" は RX65N RSK(Ether)環境において設定必要
 * "awsSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したものを指定
 * "awsUntrustedSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したもの以外を指定
@@ -567,7 +567,7 @@ GOTO END
 	}
 }
 ```
-# build.bat の例 
+### build.bat の例 
 * <<C:\Renesas\e2_studio_v780\eclipse>> は使用している e2 studioのパスで置き換える
 * <<C:\devicetester_freertos_win\sample_keys\secp256r1.privatekey>> は作成したテスト用鍵が存在するパスで置き換える
 
@@ -598,7 +598,7 @@ GOTO END
     * デバイステスタに同梱される同名ファイルの改行コードがLFであるのに対し、Windows上で実行する際は改行コード=CRLFである必要があることに注意
 
 
-# flash.bat の例
+### flash.bat の例
 * <<C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\>> は使用している はRenesas Flash Programmerのパスで置き換える
 * GitHubに登録されているプロジェクトはE2 Lite設定なので、E1やE2など他のエミュレータ使用者はプロジェクトファイルを開いてデバッガ設定変更が必要
 
@@ -626,7 +626,7 @@ GOTO END
 * 注意事項
     * デバイステスタに同梱される同名ファイルの改行コードがLFであるのに対し、Windows上で実行する際は改行コード=CRLFである必要があることに注意
 
-# build.bat と flash.bat の役割
+### build.bat と flash.bat の役割
 * メカニズム
     * 概要
         * IDTを起動するとIDTがAmazon FreeRTOSのコンフィグ値をテスト用に書き換えてビルドを実行する
@@ -671,7 +671,7 @@ GOTO END
             * 0 の場合は、aws_demos プロジェクトを用いた実際のAWSとの通信における挙動を確認するテストが行われる 
             * 1 の場合は、aws_tests プロジェクトを用いたAWS作成のテストベクタを用いた詳細動作確認するテストが行われる 
 
-# ヘッドレスビルドとCMakeの話
+### ヘッドレスビルドとCMakeの話
 * build.batは、e2 studioのヘッドレスビルド機能（コマンドライン起動GUI無し）を用いたGUI無しでのビルド手法を活用している
     * cc-rxなどのコンパイラのコマンドを使ってコンパイルしていく方法も採れるがmakefile作成等が面倒である。
         * 通常GUIでプロジェクトを組み立てて手動デバッグ時はそのままGUIでビルド・デバッグする
