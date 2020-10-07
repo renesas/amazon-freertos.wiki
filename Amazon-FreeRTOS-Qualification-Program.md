@@ -50,6 +50,9 @@ PC-----------------+
 * gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする: https://github.com/renesas/amazon-freertos
     * 動作確認済みのコミット: https://github.com/renesas/amazon-freertos/commit/cb68c7f3d8cedca721a041300bfff130a7234f4a (branch: test_IDT)
         * test result log: https://github.com/renesas/amazon-freertos/wiki/data/eae8ea7d-f230-11ea-adc9-1c872c605805.zip  ★Integrity Check がNGになる。
+* gitでAmazon FreeRTOS Toolsリポジトリをクローンする: https://github.com/renesas/Amazon-FreeRTOS-Tools
+    * 動作確認済みのコミット: https://github.com/renesas/Amazon-FreeRTOS-Tools/commit/2d645e666706d1320e436193f8b3e685dda7ca84
+
 # RX65N Cloud Kit
 * gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする: https://github.com/renesas/amazon-freertos
     * 動作確認済みのコミット: https://github.com/renesas/amazon-freertos/commit/cac97abb98758bb8388259a0d7305899d1a80d58(branch: 202002.00_IDT)
@@ -146,6 +149,7 @@ Optional Test Groups:
 ```
 
 ## デバイステスタ実行時の注意事項
+# RX65N RSK
 * build.bat から呼び出されるヘッドレスビルド実行時にmakeのパスが通らずエラーになる場合はmake.exeの存在するe2 studioインストールフォルダのUtilitiesフォルダを環境変数PATHに登録すること
 
 # config.json の例
