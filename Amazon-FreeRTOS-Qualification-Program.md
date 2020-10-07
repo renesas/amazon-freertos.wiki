@@ -445,7 +445,7 @@ GOTO END
 }
 ```
 ### device.json の例
-* "serialPort"は使用しているPCで認識しているCOMポートに変更する。(COMポートの先にはRX65N RSKのG1CUSBポートが接続されていること)
+* "serialPort"は使用しているPCで認識しているCOMポートに変更する。
 ```
 [
   {
@@ -510,7 +510,7 @@ GOTO END
 ]
 ```
 ### userdata.json の例
-* "clientWifiConfig", "testWifiConfig" は RX65N RSK(Ether)環境において設定必要
+* "clientWifiConfig", "testWifiConfig" は 設定必要
 * "awsSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したものを指定
 * "awsUntrustedSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したもの以外を指定
 ```
