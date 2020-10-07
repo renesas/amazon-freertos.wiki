@@ -8,7 +8,7 @@
 # メモを書いている人
 * hiroki.ishiguro.fv@renesas.com
 
-# RX65N－RSKのハードウェア環境
+# RX65N RSKのハードウェア環境
 ## 準備するもの
 1. RX65N RSK (2MB) + 電源ACアダプタ
 1. インターネット接続可能なルータ
@@ -28,7 +28,7 @@ PC-----------------+
 ・RX65N RSK (2MB)のE1/E2 Liteコネクタ---E1/E2 Liteエミュレータ---PC(USB)
 ・RX65N RSK (2MB)のG1CUSBコネクタ---PC(USB)
 ```
-# RX65N－Cloud Kitのハードウェア環境
+# RX65NCloud Kitのハードウェア環境
 ## 準備するもの
 1. RX65N Cloud Kit + WiFiモジュール
 1. インターネット接続可能なルータ
@@ -45,13 +45,17 @@ PC-----------------+
 ・RX65N Cloud Kitコネクタ-----PC(USB)
 ```
 
-# ソフトウェア環境@RX65N RSK (2MB)
+# ソフトウェア環境
+# RX65N RSK (2MB)
 * gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする: https://github.com/renesas/amazon-freertos
     * 動作確認済みのコミット: https://github.com/renesas/amazon-freertos/commit/cb68c7f3d8cedca721a041300bfff130a7234f4a (branch: test_IDT)
         * test result log: https://github.com/renesas/amazon-freertos/wiki/data/eae8ea7d-f230-11ea-adc9-1c872c605805.zip  ★Integrity Check がNGになる。
-
+# RX65N Cloud Kit
+* gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする: https://github.com/renesas/amazon-freertos
+    * 動作確認済みのコミット: https://github.com/renesas/amazon-freertos/commit/cac97abb98758bb8388259a0d7305899d1a80d58(branch: 202002.00_IDT)
+        * test result log: 更新中
 * gitでAmazon FreeRTOS Toolsリポジトリをクローンする: https://github.com/renesas/Amazon-FreeRTOS-Tools
-    * 動作確認済みのコミット: https://github.com/renesas/Amazon-FreeRTOS-Tools/commit/2dc4b4028de2f4642ae57c01b5363d5b45f1004f
+    * 動作確認済みのコミット: https://github.com/renesas/Amazon-FreeRTOS-Tools/commit/2d645e666706d1320e436193f8b3e685dda7ca84
 
 # ソフトウェア環境@Windows PC
 * Amazon Web Services の doc サイトから、[AWS IoT Device Tester for FreeRTOS のサポートされているバージョン](https://docs.aws.amazon.com/freertos/latest/userguide/dev-test-versions-afr.html) を入手
