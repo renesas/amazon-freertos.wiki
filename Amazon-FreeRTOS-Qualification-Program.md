@@ -148,8 +148,8 @@ Optional Test Groups:
 ----------------------------------
 ```
 
-## デバイステスタ実行時の注意事項
-# RX65N RSK
+### デバイステスタ実行時の注意事項
+## RX65N RSK
 * build.bat から呼び出されるヘッドレスビルド実行時にmakeのパスが通らずエラーになる場合はmake.exeの存在するe2 studioインストールフォルダのUtilitiesフォルダを環境変数PATHに登録すること
 
 # config.json の例
