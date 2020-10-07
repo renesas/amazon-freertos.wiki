@@ -80,7 +80,7 @@
 <a href="https://github.com/renesas/amazon-freertos/wiki/data/aws_register_things4_en.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/aws_register_things4_en.png" width="480px" target="_blank"></a>
 
 * Be sure to download **A certificate for this thing/A public key/A private key** here
-* Press the **Activate** button
+* Push the **Activate** button
 
 <a href="https://github.com/renesas/amazon-freertos/wiki/data/aws_register_things5_en.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/aws_register_things5_en.png" width="480px" target="_blank"></a>
 
