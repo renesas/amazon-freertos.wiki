@@ -8,7 +8,7 @@
 # メモを書いている人
 * hiroki.ishiguro.fv@renesas.com
 
-# ハードウェア環境
+# RX65N－RSKのハードウェア環境
 ## 準備するもの
 1. RX65N RSK (2MB) + 電源ACアダプタ
 1. インターネット接続可能なルータ
@@ -27,6 +27,22 @@ PC-----------------+
 (*)RX65N RSK (2MB)とPCは別途以下2接続が成されていること。
 ・RX65N RSK (2MB)のE1/E2 Liteコネクタ---E1/E2 Liteエミュレータ---PC(USB)
 ・RX65N RSK (2MB)のG1CUSBコネクタ---PC(USB)
+```
+# RX65N－Cloud Kitのハードウェア環境
+## 準備するもの
+1. RX65N Cloud Kit + WiFiモジュール
+1. インターネット接続可能なルータ
+1. Windows PC (RX MCUsの開発環境一式が入っていること(e2 studio/CC-RX/Renesas Flash Programmer))
+1. Wifi ルータ
+
+## 接続方法
+```
+RX65N Cloud Kit ---+---WiFiモジュール---インターネット接続可能なルータ
+ |(*)              |
+PC-----------------+
+
+(*)RX65N Cloud KitとPCは別途以下2接続が成されていること。
+・RX65N Cloud Kitコネクタ-----PC(USB)
 ```
 
 # ソフトウェア環境@RX65N RSK (2MB)
