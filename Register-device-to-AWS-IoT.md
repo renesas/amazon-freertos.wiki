@@ -15,7 +15,7 @@
 
 <a href="https://github.com/renesas/amazon-freertos/wiki/data/aws_iot_core_en.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/aws_iot_core_en.png" width="480px" target="_blank"></a>
 
-# Create a safety policy
+# Create a security policy
 
 * Secure -> Policies -> Create a policy
 
