@@ -421,4 +421,276 @@ GOTO END
                         * さらなる開発効率向上、品質向上に向け、CMakeを活用して自動化を推し進めていかなければならない
                             * 自動化により浮いた開発費はアプリケーション開発に再投資されるべきだ
 
+## RX65N Cloud Kit
+* build.bat から呼び出されるヘッドレスビルド実行時にmakeのパスが通らずエラーになる場合はmake.exeの存在するe2 studioインストールフォルダのUtilitiesフォルダを環境変数PATHに登録すること
+
+# config.json の例
+* "awsRegion" を使用しているリージョンに変更
+```
+{
+  "log": {
+    "location": "../logs/"
+  },
+  "configFiles": {
+    "root": "../configs",
+    "device": "../configs/device.json"
+  },
+  "testPath": "../tests/",
+  "reportPath": "../results/",
+  "certificatePath": "../certificates/",
+  "awsRegion": "ap-northeast-1",
+  "auth": {
+    "method": "environment"
+  }
+}
+```
+# device.json の例
+* "serialPort"は使用しているPCで認識しているCOMポートに変更する。(COMポートの先にはRX65N RSKのG1CUSBポートが接続されていること)
+```
+[
+  {
+    "id": "<renesas-pool-id-1>",
+    "sku": "<RX65N Starter Kit>",
+    "features": [
+      {
+        "name": "WIFI",
+        "value": "Yes"
+      },
+      {
+        "name": "OTA",
+        "value": "Yes",
+        "configs": [
+          {
+            "name": "OTADataPlaneProtocol",
+            "value": "MQTT"
+          }
+        ]
+      },
+      {
+        "name": "TCP/IP",
+        "value": "On-chip"
+      },
+      {
+        "name": "TLS",
+        "value": "Yes"
+      },
+      {
+        "name": "PKCS11",
+        "value": "ECC"
+      },
+      {
+        "name": "KeyProvisioning",
+        "value": "Import"
+      },
+      {
+        "name": "BLE",
+        "value": "No"
+      }
+    ],
+    "devices": [
+      {
+         "id": "<renesas-pool-id-1>",
+        "connectivity": {
+          "protocol": "uart",
+          "serialPort": "COM3"
+        },
+    "secureElementConfig": {
+        "publicKeyAsciiHexFilePath": "<absolute-path-to-public-key>",
+        "secureElementSerialNumber": "<optional: serialnumber-of-secure-element>"
+		},	
+        "identifiers": [
+          {
+            "name": "serialNo",
+            "value": "<serialNo-value>"
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+# userdata.json の例
+* "clientWifiConfig", "testWifiConfig" は RX65N RSK(Ether)環境において設定必要
+* "awsSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したものを指定
+* "awsUntrustedSignerCertificateArn"はブートローダに仕込んだ公開鍵をAWS Certification Managerに登録したもの以外を指定
+```
+{
+  "sourcePath": "C:/devicetester_freertos_win/amazon-freertos",
+  "vendorPath": "C:/devicetester_freertos_win/amazon-freertos/vendors/renesas/rx_mcu_boards/boards/rx65n-cloud-kit-uart-sx-ulpgn",
+  "buildTool": {
+    "name": "e2studio",
+    "version": "7.8",
+    "command": [
+      "C:/devicetester_freertos_win/configs/script_templates/build.bat {{enableTests}}"
+    ]
+  },
+  "flashTool": {
+    "name": "RFPV3",
+    "version": "v3.06",
+    "command": [
+      "C:/devicetester_freertos_win/configs/script_templates/flash.bat {{buildImageName}}"
+    ],
+    "buildImageInfo" : {
+      "testsImageName": "test",
+      "demosImageName": "demo"
+    }
+  },
+  "clientWifiConfig": {
+    "wifiSSID": "xxxxxx",
+    "wifiPassword": "xxxxxx",
+    "wifiSecurityType": "eWiFiSecurityWPA2"
+  },
+  "testWifiConfig": {
+    "wifiSSID": "xxxxxx",
+    "wifiPassword": "xxxxxx",
+    "wifiSecurityType": "eWiFiSecurityWPA2"
+  },
+  "echoServerConfiguration": {
+    "securePortForSecureSocket": 33333,
+    "insecurePortForSecureSocket": 33334,
+    "insecurePortForWiFi": 33335
+  },
+  "otaConfiguration": {
+    "otaFirmwareFilePath": "C:/devicetester_freertos_win/amazon-freertos/projects/renesas/rx65n-cloud-kit-uart-sx-ulpgn/e2studio/aws_demos/HardwareDebug/userprog.rsu",
+    "deviceFirmwareFileName": "userprog.rsu",
+    "otaDemoConfigFilePath": "C:/devicetester_freertos_win/amazon-freertos/vendors/renesas/rx_mcu_boards/boards/rx65n-cloud-kit-uart-sx-ulpgn/aws_demos/config_files/aws_demo_config.h",
+    "codeSigningConfiguration": {
+      "signingMethod": "AWS",
+      "signerHashingAlgorithm": "SHA256",
+      "signerSigningAlgorithm": "ECDSA",
+      "signerCertificate": "arn:aws:acm:ap-northeast-1:094025684215:certificate/19e68e65-2a0e-4c47-a9ad-09b9903d458d",
+      "signerCertificateFileName": "secp256r1.crt",
+      "compileSignerCertificate": true,
+      "signerPlatform": "AmazonFreeRTOS-Default",
+      "untrustedSignerCertificate": "arn:aws:acm:ap-northeast-1:094025684215:certificate/f7bf6fc9-4f70-4c5c-a09e-724f81c677cb"
+    }
+	}
+}
+```
+# build.bat の例 
+* <<C:\Renesas\e2_studio_v780\eclipse>> は使用している e2 studioのパスで置き換える
+* <<C:\devicetester_freertos_win\sample_keys\secp256r1.privatekey>> は作成したテスト用鍵が存在するパスで置き換える
+
+```
+@echo off
+set message =  Hello Build
+IF %1 == 0 GOTO demo_build
+IF %1 == 1 GOTO test_build
+
+echo %message%
+GOTO END
+
+:demo_build
+python C:\devicetester_freertos_win\Amazon-FreeRTOS-Tools\section_OTA\OTAsection.py --path-aws "C:\devicetester_freertos_win" --path-project "rx65n-cloud-kit-uart-sx-ulpgn"
+C:\Renesas\e2_studio_v780\eclipse\eclipsec.exe -nosplash -debug -consolelog -application org.eclipse.cdt.managedbuilder.core.headlessbuild -data C:\devicetester_freertos_win\devicetester_freertos_win\builddemoscloudkit -import C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-cloud-kit-uart-sx-ulpgn\e2studio\aws_demos -cleanBuild all
+"C:\devicetester_freertos_win\Amazon-FreeRTOS-Tools\Renesas Secure Flash Programmer.exe" CUI Initial "RX65N(ROM 2MB)/Secure Bootloader=256KB" "sig-sha256-ecdsa" 1 "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-cloud-kit-uart-sx-ulpgn\e2studio\boot_loader\HardwareDebug\boot_loader.mot" "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-cloud-kit-uart-sx-ulpgn\e2studio\aws_demos\HardwareDebug\aws_demos.mot" "C:\devicetester_freertos_win\sample_keys\secp256r1.privatekey" "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-cloud-kit-uart-sx-ulpgn\e2studio\aws_demos\HardwareDebug\userprog.mot"
+"C:\devicetester_freertos_win\Amazon-FreeRTOS-Tools\Renesas Secure Flash Programmer.exe" CUI Update "RX65N(ROM 2MB)/Secure Bootloader=256KB" "sig-sha256-ecdsa" 1 "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-cloud-kit-uart-sx-ulpgn\e2studio\aws_demos\HardwareDebug\aws_demos.mot" "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-cloud-kit-uart-sx-ulpgn\e2studio\aws_demos\HardwareDebug\userprog.rsu"
+GOTO END
+
+:test_build
+C:\Renesas\e2_studio_v780\eclipse\eclipsec.exe -nosplash -debug -consolelog -application org.eclipse.cdt.managedbuilder.core.headlessbuild -data C:\devicetester_freertos_win\buildtestcloudkit -import C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-cloud-kit-uart-sx-ulpgn\e2studio\aws_tests -cleanBuild all
+copy /y C:\devicetester_freertos_win\amazon-freertos\demos\include\aws_clientcredential_keys.h C:\devicetester_freertos_win\amazon-freertos\tests\include\aws_clientcredential_keys.h
+GOTO END
+
+:END
+```
+* 注意事項
+    * デバイステスタに同梱される同名ファイルの改行コードがLFであるのに対し、Windows上で実行する際は改行コード=CRLFである必要があることに注意
+
+
+# flash.bat の例
+* <<C:\Renesas\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\>> は使用している はRenesas Flash Programmerのパスで置き換える
+* GitHubに登録されているプロジェクトはE2 Lite設定なので、E1やE2など他のエミュレータ使用者はプロジェクトファイルを開いてデバッガ設定変更が必要
+
+```
+@echo off
+set message =  Hello Flash
+IF %1== demo GOTO demo_flash
+IF %1 == test GOTO test_flash
+
+GOTO END
+
+:demo_flash
+"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\boards\rx65n-cloud-kit-uart-sx-ulpgn\aws_tests\flash_project\erase_from_bank1\erase.rpj" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-cloud-kit-uart-sx-ulpgn\e2studio\aws_demos\HardwareDebug\test.log"
+"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\boards\rx65n-cloud-kit-uart-sx-ulpgn\aws_tests\flash_project\flash_project.rpj" /file "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-cloud-kit-uart-sx-ulpgn\e2studio\aws_demos\HardwareDebug\userprog.mot" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-cloud-kit-uart-sx-ulpgn\e2studio\aws_demos\HardwareDebug\test.log"
+GOTO END
+
+:test_flash
+"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\boards\rx65n-cloud-kit-uart-sx-ulpgn\aws_tests\flash_project\erase_from_bank1\erase.rpj" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-cloud-kit-uart-sx-ulpgn\e2studio\aws_tests\HardwareDebug\test.log"
+"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\boards\rx65n-cloud-kit-uart-sx-ulpgn\aws_tests\flash_project\flash_project.rpj" /file "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-cloud-kit-uart-sx-ulpgn\e2studio\aws_tests\HardwareDebug\aws_tests.mot" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-cloud-kit-uart-sx-ulpgn\e2studio\aws_tests\HardwareDebug\test.log"
+GOTO END
+
+:END
+```
+
+* 注意事項
+    * デバイステスタに同梱される同名ファイルの改行コードがLFであるのに対し、Windows上で実行する際は改行コード=CRLFである必要があることに注意
+
+# build.bat と flash.bat の役割
+* メカニズム
+    * 概要
+        * IDTを起動するとIDTがAmazon FreeRTOSのコンフィグ値をテスト用に書き換えてビルドを実行する
+        * IDTがビルドを実行する際にbuild.batが呼び出される
+        * build.batの中身はマイコンベンダが用意するものであり、マイコンに応じたビルドコマンドを書くことでIDTによる自動ビルド環境に任意のマイコン環境を組み込むことができる
+            * RXマイコンでは、e2 studioのヘッドレスビルド(GUI無しで動作するビルドモード)を用いてビルドを行う
+        * IDTによるbuild.batの呼び出しとその実行が完了すると、続いてflash.batが呼び出される
+            * RXマイコンでは、Renesas Flash ProgramerをCUIモードで起動しコマンドライン上からフラッシュ書き込みを行う
+            * 2回Renesas Flash Programerが起動されるのは、オプション設定メモリを初期状態に戻すために1回目起動時に必ずEraseしたいためである
+            * 2回目の起動時にWriteされる
+    * システム全体の動作説明
+        * ファームウェアアップデートを含むシステムとなっており、システムは以下2プロジェクトにより構成されている
+            * ブートローダ（ファームウェアの正当性検証やライフサイクル管理等）
+            * ユーザアプリケーション
+        * ブートローダとユーザアプリケーションは個別のプロジェクトとなっておりそれぞれ独立している
+        * リセット解除時はブートローダが起動され、ユーザアプリケーションの正当性が確認できた場合にユーザアプリケーションにプログラムカウンタが引き渡される仕組み
+        * ファームウェアは[MOT変換ツール](https://github.com/renesas/Amazon-FreeRTOS-Tools.git) により以下のように変換される
+            * ファームウェアアップデート時はユーザアプリケーション部分のみをバイナリ(userprog.rsu)として配信するべく構築される
+            * 初期ファームウェアインストール時はブートローダとユーザアプリケーションが合成され1枚のテキスト(userprog.mot)として構築される
+    * build.batの説明
+        * IDTからはbuild.batは引数 0 or 1 を伴って呼び出される
+            * 0 の場合は、aws_demos プロジェクトを用いた実際のAWSとの通信における挙動を確認するテストが行われる 
+            * 1 の場合は、aws_tests プロジェクトを用いたAWS作成のテストベクタを用いた詳細動作確認するテストが行われる 
+        * aws_demos
+            * aws_demosはOTAを利用しないユーザ向けに、通常のセクション配置設定となっているが、OTAのテストを実行する際はセクション配置を切り替えなければならない
+                * そのため、OTAsection.py を用いてセクション配置を保持する.cprojectを書き換える動作を行う
+                * さらに、OTAsection.py を用いてaws_demosの起動デモ設定を aws_demo_config.h にて CONFIG_MQTT_DEMO_ENABLED -> CONFIG_OTA_UPDATE_DEMO_ENABLEDへの切り替えを行う
+            * この調整が完了すると、ヘッドレスビルドを用いてaws_demosのビルドが行われる
+            * ヘッドレスビルドが終わるとMOT変換ツールを用いて、ブートローダとユーザアプリケーション(aws_demos)のMOTファイルの結合を行う
+                * その際、MOT変換ツールには署名付加用の秘密鍵(secp256r1.privatekey)が指定される
+            * ヘッドレスビルドが終わるとMOT変換ツールを用いて、ユーザアプリケーション(aws_demos)のRSUファイルへの変換を行う
+                * その際、署名はAWS側が付与するため、MOT変換ツールには署名付加用の秘密鍵(secp256r1.privatekey)が指定されない
+        * aws_tests
+            * ヘッドレスビルドを用いてaws_testsのビルドが行われる
+            * 以下ファイルにテスト用の鍵が追記され続けるため、デバイステスタを複数回実行するとビルドエラーになることがある
+                * C:\devicetester_freertos_win\amazon-freertos\tests\include\aws_clientcredential_keys.h
+                    * 毎回以下からクリーンなaws_clientcredential_keys.hをコピーしてテスト用鍵を消せばよい
+                        * C:\devicetester_freertos_win\amazon-freertos\demos\include\aws_clientcredential_keys.h
+                            * build.bat の:TESTでビルド完了後にaws_clientcredential_keys.hをクリーンすることで対策とした
+    * flash.batの説明
+        * IDTからはflash.batは引数 0 or 1 を伴って呼び出される
+            * 0 の場合は、aws_demos プロジェクトを用いた実際のAWSとの通信における挙動を確認するテストが行われる 
+            * 1 の場合は、aws_tests プロジェクトを用いたAWS作成のテストベクタを用いた詳細動作確認するテストが行われる 
+
+# ヘッドレスビルドとCMakeの話
+* build.batは、e2 studioのヘッドレスビルド機能（コマンドライン起動GUI無し）を用いたGUI無しでのビルド手法を活用している
+    * cc-rxなどのコンパイラのコマンドを使ってコンパイルしていく方法も採れるがmakefile作成等が面倒である。
+        * 通常GUIでプロジェクトを組み立てて手動デバッグ時はそのままGUIでビルド・デバッグする
+        * 通常テストフェーズに移り自動テスト環境にプロジェクトを組み込みたい際にコマンドラインからビルド制御できた方が都合が良いが、makefile作成などが面倒であるため手動デバッグ時に作ったプロジェクトをそのまま流用したくなる
+        * このユースケースを救うのがヘッドレスビルドである
+        * また、「ひとつのソフトウェア」が「複数のコンパイラでコンパイルされるユースケース」の場合にコンパイラ毎のビルド手順の作り込みが必要になり大変な工数となる
+            * このユースケースはヘッドレスビルドでは救えず、これをを救うための世の中の流れはCMakeである。Amazon FreeRTOSもMicrosoft AzureもCMake。皆CMake。ならば俺もCMakeとならなければならない。
+                * ヘッドレスビルドも良いがCMake環境も整備する必要がある
+                    * ところがCC-RXはCMake非対応。Amazonに以下のように注意書きが書かれてる。早く手を打つ必要が有る。
+                        * https://github.com/aws/amazon-freertos/blob/master/tools/cmake/toolchains/cc-rx.cmake
+        * ちなみに「ひとつのソフトウェア」が「複数のコンパイラでコンパイルされるユースケース」の代表例は「ゲーム」である
+            * 1回の開発でiPhone/Android/PS4/XBOX/Switch などの複数のゲーム機に同一のゲームが同時期に発売できるのはこのあたりの仕掛けが洗練されているからである
+        * 組み込みマイコンの場合は、ユーザによって使用するコンパイラが「MCUベンダ純正」「IAR」「GCC」と大別される
+            * コンパイラ毎にソフトウェアを個別に開発するのは論外であり、コンパイラ依存しないコードと依存するコードを分離し、コードの再利用性を高めることがセオリーとなる
+                * RX Driver Package においては、r_rx_compiler.h でコンパイラ差分を吸収し、ドライバ本体ではコンパイラ依存の機能はr_rx_compler.hに定義される差分吸収後の関数を呼び出すことで一切のコンパイラ依存を断ち切ることができ、マルチコンパイラ対応を実現している
+                     * https://github.com/renesas-rx/rx-driver-package/blob/master/source/r_bsp/r_bsp_vx.xx/r_bsp/mcu/all/r_rx_compiler.h
+                * これにより、RX Driver Packageは1回の開発で「MCUベンダ純正」「IAR」「GCC」の3種類のコンパイラを利用するユーザに向けてリリース可能
+                    * ただし、開発時にCMakeを使いこなしていないため、コンパイラ毎に評価環境を構築し手動評価を行っており、場合によっては「CC-RXで評価したから他のコンパイラでは評価しない」という妥協策がとられることもある。
+                        * さらなる開発効率向上、品質向上に向け、CMakeを活用して自動化を推し進めていかなければならない
+                            * 自動化により浮いた開発費はアプリケーション開発に再投資されるべきだ
+
 
