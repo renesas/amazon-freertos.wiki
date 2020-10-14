@@ -570,6 +570,9 @@ GOTO END
 ### build.bat の例 
 * <<C:\Renesas\e2_studio_v780\eclipse>> は使用している e2 studioのパスで置き換える
 * <<C:\devicetester_freertos_win\sample_keys\secp256r1.privatekey>> は作成したテスト用鍵が存在するパスで置き換える
+* RX72N Envision Kit のように FINE 接続の場合は、ボーレートを 500,000bps まで落とさないと安定してフラッシュ書き込みができない場合がある
+    * もしデフォルトの 1,000,000bps でIDTが時々失敗する等があれば、ボーレートを下げることで安定するかもしれない
+        * https://github.com/renesas/amazon-freertos/blob/63cd424d789ba158aa0459a4213f3b0c2266d04e/vendors/renesas/rx_mcu_boards/boards/rx72n-envision-kit/aws_demos/flash_project/erase_from_bank1/erase.rpj#L66
 
 ```
 @echo off
