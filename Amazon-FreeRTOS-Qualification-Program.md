@@ -28,7 +28,7 @@ PC-----------------+
 ・RX65N RSK (2MB)のE1/E2 Liteコネクタ---E1/E2 Liteエミュレータ---PC(USB)
 ・RX65N RSK (2MB)のG1CUSBコネクタ---PC(USB)
 ```
-# RX65NCloud Kitのハードウェア環境
+# RX65N Cloud Kitのハードウェア環境
 ## 準備するもの
 1. RX65N Cloud Kit + WiFiモジュール
 1. インターネット接続可能なルータ
