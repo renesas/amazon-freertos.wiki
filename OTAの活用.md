@@ -663,12 +663,10 @@ send "userprog.rsu" via UART.
 1. すべてのインストールが終わると再起動して、boot_loader経由でuser_applicationが起動してくる
 1. バージョンデータ値を増加させ(0.9.2 -> 0.9.3等)、再ビルド
     * [aws_application_version.h](https://github.com/renesas/amazon-freertos/blob/master/demos/include/aws_application_version.h)
-1. 再度[MOTファイル変換ツール](https://github.com/renesas/amazon-freertos/tree/master/vendors/renesas/rx_mcu_boards/tools/mot_file_converter)を使ってuserprog.rsu を生成
+1. 再度[MOTファイル変換ツール](https://github.com/renesas/Amazon-FreeRTOS-Tools)を使ってuserprog.rsu を生成
     * このとき、MOTファイル変換ツールのタブは"Initial Firm" ではなく、"Update Firm" を選択する
-    * Select Firmware Verification Type には "user-specified" を選択する
-        * この後AWSがuserprog.rsuに対し署名を付与するためである
-            * SDカードからファームアップデートする場合などはSelect Firmware Verification Type に "sig-sha256-ecdsa" などを指定し本ツールで署名を付与することも可能
-            * またAWSに署名を付与させる方法ではユーザの秘密鍵をAWSに預ける必要があり、実運用においては自前で秘密鍵を管理することが望ましい
+        * SDカードからファームアップデートする場合などはSelect Firmware Verification Type に "sig-sha256-ecdsa" などを指定し本ツールで署名を付与することも可能
+        * またAWSに署名を付与させる方法ではユーザの秘密鍵をAWSに預ける必要があり、実運用においては自前で秘密鍵を管理することが望ましい(具体的方法を検討中)
 1. OTAジョブが参照するS3のOTA対象フォルダにuserprog.rsuを格納
     * OTAジョブの作成、S3の設定については、「[OTAジョブの作成](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#ota%E3%82%B8%E3%83%A7%E3%83%96%E3%81%AE%E4%BD%9C%E6%88%90)」の項目を参照
 1. boot_loader 経由でaws_demosを実行するとaws_demos 上のOTAエージェントがS3上のuserprog.rsuを検出し、RX65Nのファームウェアが書き変わり、自動的にリブートしてファームアップデートが完了。
