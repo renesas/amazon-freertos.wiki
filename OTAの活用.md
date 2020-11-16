@@ -713,6 +713,10 @@ send "userprog.rsu" via UART.
             * [[モノの証明書に紐づく秘密鍵等の重要データをTrusted Secure IPで秘匿する方法]]
             * [[SSL TLS通信のマスターシークレットをTrusted Secure IPで秘匿する方法]]
 
+# tips
+* boot_loader および aws_demos のデバッグ
+    * https://github.com/renesas/rx72n-envision-kit/wiki/%E3%83%87%E3%83%90%E3%83%83%E3%82%B0%E6%96%B9%E6%B3%95#boot_loader-%E3%81%8A%E3%82%88%E3%81%B3-aws_demos-%E3%81%AE%E3%83%87%E3%83%90%E3%83%83%E3%82%B0
+
 # AWS IoT Console ではできない OTA関連の AWS CLI の役に立つコマンド
 * コード署名プロファイルのリストを取得
 ```
