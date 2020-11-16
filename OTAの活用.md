@@ -556,18 +556,27 @@ Verified OK
 
 # 実機動作確認方法
 ## 確実に動くビルド
-* xxxxxxxxxxxxxxxxxxx
+* https://github.com/renesas/amazon-freertos/releases/tag/202002.00-rx-1.0.3
+    * fix_GCC ブランチの以下コミットからタグを打っているので、クローン時等にこのコミット番号に切り替えること
+        * https://github.com/renesas/amazon-freertos/commit/62ea96d3d9c88a0b8592891d37fb6f412f6b354d
+
+
 ## 動作確認済のボード
 * RX65N RSK (Ether)
+    * https://github.com/renesas/amazon-freertos/tree/fix_GCC/projects/renesas/rx65n-rsk/e2studio
+* RX65N Cloud Kit (WiFi)
+    * https://github.com/renesas/amazon-freertos/tree/fix_GCC/projects/renesas/rx65n-cloud-kit-uart-sx-ulpgn/e2studio
+
+* 以下ではRX65N RSK (Ether)のファイル構成にて説明を行うが、他ボードにおける特筆事項は都度注釈を入れる
 
 ## 手順まとめ
 1. e2 studio でboot_loaderプロジェクトとuser_applicationプロジェクトを読み込みビルド
-    * [boot_loader](https://github.com/renesas/amazon-freertos/tree/master/projects/renesas/rx65n-rsk/e2studio/boot_loader)
-    * [user_application](https://github.com/renesas/amazon-freertos/tree/master/projects/renesas/rx65n-rsk/e2studio/aws_demos)
-1. user_applicationプロジェクトの [aws_demos_config.h](https://github.com/renesas/amazon-freertos/blob/304131c12542c8e3a92ac9e06511876ffd43bf6a/vendors/renesas/rx_mcu_boards/boards/rx65n-rsk/aws_demos/config_files/aws_demo_config.h#L46) を以下のように変更
+    * [boot_loader](https://github.com/renesas/amazon-freertos/tree/fix_GCC/projects/renesas/rx65n-rsk/e2studio/boot_loader)
+    * [user_application](https://github.com/renesas/amazon-freertos/tree/fix_GCC/projects/renesas/rx65n-rsk/e2studio/aws_demos)
+1. user_applicationプロジェクトの [aws_demos_config.h](https://github.com/renesas/amazon-freertos/blob/8b295b8717fe271edac7cdd84c5ba54df6adabbf/vendors/renesas/boards/rx_mcu_boards/rx65n-rsk/aws_demos/config_files/aws_demo_config.h#L46) を以下のように変更
     * 変更前: #define CONFIG_OTA_UPDATE_DEMO_ENABLED 以外が選択されている場合
     * 変更後: #define CONFIG_OTA_UPDATE_DEMO_ENABLED
-1. AWS関連のセットアップを以下参照して行う ([aws_clientcredential.h](https://github.com/renesas/amazon-freertos/blob/master/demos/include/aws_clientcredential.h) と [aws_clientcredential_keys.h](https://github.com/renesas/amazon-freertos/blob/master/demos/include/aws_clientcredential_keys.h) に 各種パラメータをセットできればセットアップ完了)
+1. AWS関連のセットアップを以下参照して行う ([aws_clientcredential.h](https://github.com/renesas/amazon-freertos/tree/fix_GCC/demos/include/aws_clientcredential.h) と [aws_clientcredential_keys.h](https://github.com/renesas/amazon-freertos/tree/fix_GCC/demos/include/aws_clientcredential_keys.h) に 各種パラメータをセットできればセットアップ完了)
     * [デバイスをAWS IoTに登録する](https://github.com/renesas/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)
     * [Amazon FreeRTOS 無線による更新](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html)
         * 参考: [RX72N Envision Kit による実験メモ](https://github.com/renesas/rx72n-envision-kit/wiki/AWS%E3%81%A8FreeRTOS%E3%82%92%E7%94%A8%E3%81%84%E3%81%9FOTA%E3%81%AB%E3%82%88%E3%82%8B%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%A2%E3%83%83%E3%83%97%E3%83%87%E3%83%BC%E3%83%88%E6%96%B9%E6%B3%95)
@@ -575,7 +584,7 @@ Verified OK
 1. ファームウェア検証に使用する鍵をOpenSSLで作成する
     * [OpenSSLでのECDSA+SHA256用の鍵ペア生成方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
 1. ファームウェア検証にECDSA+SHA256を使用するため、ブートローダに署名検証用の公開鍵=secp256r1.publickeyを仕込む
-    * [code_signer_public_key.h](https://github.com/renesas/amazon-freertos/blob/master/projects/renesas/rx65n-rsk/e2studio/boot_loader/src/key/code_signer_public_key.h)
+    * [code_signer_public_key.h](https://github.com/renesas/amazon-freertos/tree/fix_GCC/projects/renesas/rx65n-rsk/e2studio/boot_loader/src/key/code_signer_public_key.h)
 ```
 #define CODE_SIGNENR_PUBLIC_KEY_PEM \
 "-----BEGIN PUBLIC KEY-----"\
@@ -585,7 +594,7 @@ Verified OK
 ```
 6. ファームウェア検証にECDSA+SHA256を使用するため、アプリケーションに署名検証用の公開鍵(証明書形式)=secp256r1.crtを仕込む
     * 改行コードなどの1行末処理が必要なので注意
-    * [aws_ota_codesigner_certificate.h](https://github.com/renesas/amazon-freertos/blob/master/demos/include/aws_ota_codesigner_certificate.h)
+    * [aws_ota_codesigner_certificate.h](https://github.com/renesas/amazon-freertos/tree/fix_GCC/demos/include/aws_ota_codesigner_certificate.h)
 ```
 static const char signingcredentialSIGNING_CERTIFICATE_PEM[] =
 "-----BEGIN CERTIFICATE-----\n"\
