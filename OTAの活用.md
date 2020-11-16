@@ -447,6 +447,9 @@ Hardware ID             : OTA Imageが正しいプラットフォーム用に構
 1. File Path にユーザプログラムのMOTファイルを指定する
     * 書き込み全体の流れは、[実機動作確認方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) 参照
 1. Generateボタンを押して userprog.rsu を出力する
+
+## 開発中の新MOTファイル変換ツールの情報
+* https://github.com/renesas/mot-file-converter
     * 参考: Select Output Format で"Bank0 User Program + Boot Loader (Motorola S Format)"を選ぶと、ブートローダとユーザプログラムを1枚のMOTファイルとして出力することが可能。量産工程ではこのほうが効率が良い。なぜならば1枚のMOTファイルをROMライタで書き込めばよいからである
     * 参考: Select Output Format で"Bank0 & Bank1 User Program + Boot Loader (Motorola S Format)"を選ぶと、ブートローダとユーザプログラム1(bank0用)とユーザプログラム2(bank1用)を1枚のMOTファイルとして出力することが可能。量産工程ではこのほうが効率が良い。なぜならば1枚のMOTファイルをROMライタで書き込めばよいからである
 
