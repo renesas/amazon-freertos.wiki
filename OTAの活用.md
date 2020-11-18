@@ -582,6 +582,8 @@ Verified OK
 1. AWS関連のセットアップを以下参照して行う ([aws_clientcredential.h](https://github.com/renesas/amazon-freertos/tree/fix_GCC/demos/include/aws_clientcredential.h) と [aws_clientcredential_keys.h](https://github.com/renesas/amazon-freertos/tree/fix_GCC/demos/include/aws_clientcredential_keys.h) に 各種パラメータをセットできればセットアップ完了)
     * [デバイスをAWS IoTに登録する](https://github.com/renesas/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)
     * RX65N Cloud Kit 等のWiFi対応のボードの場合、[aws_clientcredential.h](https://github.com/renesas/amazon-freertos/tree/fix_GCC/demos/include/aws_clientcredential.h) に接続先のアクセスポイントのSSIDとパスワードの設定をAWS関連設定に追加で行う必要がある
+        * #define clientcredentialWIFI_SSID                    "wifi_ssid"
+        * #define clientcredentialWIFI_PASSWORD                "password"
     * [Amazon FreeRTOS 無線による更新(OTAの実験をする場合)](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html)
         * 参考: [RX72N Envision Kit による実験メモ](https://github.com/renesas/rx72n-envision-kit/wiki/AWS%E3%81%A8FreeRTOS%E3%82%92%E7%94%A8%E3%81%84%E3%81%9FOTA%E3%81%AB%E3%82%88%E3%82%8B%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%A2%E3%83%83%E3%83%97%E3%83%87%E3%83%BC%E3%83%88%E6%96%B9%E6%B3%95)
         * 注意事項: AWS設定のみ参照すること。RX72N Envision Kitのファームウェアは鍵データをUART経由で入力できる機構を独自に追加しているが、Amazon FreeRTOSのデフォルト状態ではコンパイル時にソースコードに埋め込む方式であるため。
