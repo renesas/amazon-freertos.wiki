@@ -6,6 +6,16 @@
 
 <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio_debug7.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio_debug7.png" width="480px" target="_blank"></a>
 
+# デバッグログを表示する
+* Amazon FreeRTOSはデバッグログを常に出力している
+* RX65N RSKにおける出力先は、G1CUSB0 である
+* USBケーブルでG1CUSB0 コネクタと、PC のUSBポートを接続しPC上で以下設定でTeratermのシリアルポートを開いておく
+    * ボーレート：115200 bps
+    * データ：8 bit
+    * パリティ：none
+    * ストップ：1 bit
+    * フロー制御：none
+
 # RX65NにAmazon FreeRTOSをダウンロード
 
 * e2 studio 画面左上の 虫 アイコンを押す
@@ -37,3 +47,4 @@
 # IoT Core コントロールパネル で RX65N からの Hello World メッセージを確認する
 
 <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio_debug8.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio_debug8.png" width="480px" target="_blank"></a>
+
