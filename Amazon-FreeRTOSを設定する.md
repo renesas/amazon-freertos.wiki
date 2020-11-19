@@ -38,7 +38,7 @@
 
 <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio8.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio8.png" width="480px" target="_blank"></a>
 
-* プロジェクトエクスプローラ -> aws_demos -> application_code -> common_demos -> include -> aws_credential.h
+* プロジェクトエクスプローラ -> demos -> include -> aws_credential.h
 
 <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio9.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio9.png" width="480px" target="_blank"></a>
 
