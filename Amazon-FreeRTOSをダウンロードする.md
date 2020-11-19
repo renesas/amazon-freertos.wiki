@@ -5,21 +5,7 @@
 1. [GitHub(aws)](https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B#githubaws%E3%81%8B%E3%82%89%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B) からダウンロードする
 1. [GitHub(renesas)](https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B#githubrenesas%E3%81%8B%E3%82%89%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B) からダウンロードする
 
-	* Amazon FreeRTOS Qualification Programによる検証をパスした環境をそのまま使用したい場合は、1 からダウンロードしてください。（推奨）
-	* 最新版のAmazon FreeRTOSを使用する場合は、2 からダウンロードしてください。
-	* GR-ROSE 等で実験する場合は、3 からダウンロードしてください。
-
---
-
-1. はAmazon FreeRTOS Qualification Programによる検証に合格したパッケージがダウンロードできます。ただし、最新版のコードや、検証に使用したRXマイコンボード以外のパッケージは含まれません。
-1. は最新版のコードが含まれます。検証に使用したRXマイコンボード以外のパッケージは含まれません。
-1. は最新版のコードは含まれません。検証に使用したRXマイコンボード以外のパッケージが含まれます。
-
-|No|Amazon FreeRTOS Qualification Programによる検証|最新版|検証に使用したRXマイコンボード以外のパッケージ|
-|:-:|:-:|:-:|:-:|
-|1|〇|×|×|
-|2|×|〇|×|
-|3|×|×|〇|
+	* それぞれの特長については、[[各種ダウンロード方法の解説]] を参照
 
 # Amazon Web Servicesからダウンロードする
 
