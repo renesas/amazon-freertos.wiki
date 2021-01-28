@@ -2,6 +2,8 @@
 
 * 本稿ではAmazon FreeRTOSのOTA機能を活用するために必要な情報をまとめます。
 * 以降説明では「ですます調」でなくなります。
+* 本稿を清書したドキュメントをルネサスウェブサイトに公開しました。
+  * https://www.renesas.com/document/apn/renesas-mcu-firmware-update-design-policy
 
 # メモを書いている人
 *  https://github.com/HirokiIshiguro
