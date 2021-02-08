@@ -4,9 +4,16 @@
 * 以降説明では「ですます調」でなくなります。
 * 2020/09/05 時点で本ページは調整中です
     * 特に ★ マーク付きのところは要注意
+* 本ページはRX65N RSK環境について説明します
+  * 他に認証OKになった、RX65N Cloud Kitの情報は別ページに載せています
 
 # メモを書いている人
 * hiroki.ishiguro.fv@renesas.com
+
+# 認証リスト
+* RX65N RSK (本ページで解説)
+* [[RX65N Cloud Kit]]
+* [[RX72N Envision Kit]]
 
 # RX65N RSKのハードウェア環境
 ## 準備するもの
@@ -28,35 +35,12 @@ PC-----------------+
 ・RX65N RSK (2MB)のE1/E2 Liteコネクタ---E1/E2 Liteエミュレータ---PC(USB)
 ・RX65N RSK (2MB)のG1CUSBコネクタ---PC(USB)
 ```
-# RX65N Cloud Kitのハードウェア環境
-## 準備するもの
-1. RX65N Cloud Kit + WiFiモジュール
-1. インターネット接続可能なルータ
-1. Windows PC (RX MCUsの開発環境一式が入っていること(e2 studio/CC-RX/Renesas Flash Programmer))
-1. Wifi ルータ
-
-## 接続方法
-```
-RX65N Cloud Kit ---+---WiFiモジュール---インターネット接続可能なルータ
- |(*)              |
-PC-----------------+
-
-(*)RX65N Cloud KitとPCは別途以下2接続が成されていること。
-・RX65N Cloud Kitコネクタ-----PC(USB)
-```
 
 # ソフトウェア環境
 # RX65N RSK (2MB)
 * gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする: https://github.com/renesas/amazon-freertos
     * 動作確認済みのコミット: https://github.com/renesas/amazon-freertos/commit/cb68c7f3d8cedca721a041300bfff130a7234f4a (branch: test_IDT)
         * test result log: https://github.com/renesas/amazon-freertos/wiki/data/eae8ea7d-f230-11ea-adc9-1c872c605805.zip  ★Integrity Check がNGになる。
-* gitでAmazon FreeRTOS Toolsリポジトリをクローンする: https://github.com/renesas/Amazon-FreeRTOS-Tools
-    * 動作確認済みのコミット: https://github.com/renesas/Amazon-FreeRTOS-Tools/commit/2d645e666706d1320e436193f8b3e685dda7ca84
-
-# RX65N Cloud Kit
-* gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする: https://github.com/renesas/amazon-freertos
-    * 動作確認済みのコミット: https://github.com/renesas/amazon-freertos/commit/cac97abb98758bb8388259a0d7305899d1a80d58 (branch: 202002.00_IDT)
-        * test result log: 更新中
 * gitでAmazon FreeRTOS Toolsリポジトリをクローンする: https://github.com/renesas/Amazon-FreeRTOS-Tools
     * 動作確認済みのコミット: https://github.com/renesas/Amazon-FreeRTOS-Tools/commit/2d645e666706d1320e436193f8b3e685dda7ca84
 
