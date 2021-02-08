@@ -10,7 +10,7 @@
 # メモを書いている人
 * hiroki.ishiguro.fv@renesas.com
 
-# 認証リスト
+# 認証取得済みボードリスト
 * RX65N RSK (本ページで解説)
 * [[RX65N Cloud Kit]]
 * [[RX72N Envision Kit]]
