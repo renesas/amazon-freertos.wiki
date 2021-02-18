@@ -10,7 +10,7 @@ Welcome to the amazon-freertos wiki!
 * You can download separated/configured for each MCU vendors specific IDE projects from FreeRTOS console:
   * https://docs.aws.amazon.com/freertos/latest/userguide/freertos-ocw.html
 ## Partner Led qualification version
-* Partner (MCU vendor) is always maintaining for specific MCU boards (optional against AWS Led qualification boards).
+* Partner (MCU vendor) is always maintaining for specific MCU boards (optional against AWS Led qualification boards) related code.
   * The URL below includes renesas qualified boards:
     * https://devices.amazonaws.com/search?kw=renesas&page=1
       * You can access source code download link ">>source code access" on each pages.
