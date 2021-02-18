@@ -9,6 +9,7 @@ Welcome to the amazon-freertos wiki!
   * https://github.com/aws/amazon-freertos
 * You can download separated/configured for each MCU vendors specific IDE projects from FreeRTOS console:
   * https://docs.aws.amazon.com/freertos/latest/userguide/freertos-ocw.html
+* This is latest version of Amazon FreeRTOS implementation.
 * **RX65N RSK is champion case for Amazon FreeRTOS implementation for Renesas.**
 ## Partner Led qualification version
 * Partner (MCU vendor) is always maintaining for specific MCU boards (optional against AWS Led qualification boards) related code.
@@ -17,6 +18,7 @@ Welcome to the amazon-freertos wiki!
       * You can access source code download link ">>source code access" on each pages.
         * ">>source code access" link exists if board link would have "Qualified for FreeRTOS" mark.
           * <a href="https://github.com/renesas/amazon-freertos/wiki/data/aws1.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/aws1.png" width="480px" target="_blank"></a>
+* This may not be latest version of Amazon FreeRTOS implementation.
 
 # Release tags
 https://github.com/renesas/amazon-freertos/releases
