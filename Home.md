@@ -9,6 +9,7 @@ Welcome to the amazon-freertos wiki!
   * https://github.com/aws/amazon-freertos
 * You can download separated/configured for each MCU vendors specific IDE projects from FreeRTOS console:
   * https://docs.aws.amazon.com/freertos/latest/userguide/freertos-ocw.html
+* **RX65N RSK is champion case for Amazon FreeRTOS implementation for Renesas.**
 ## Partner Led qualification version
 * Partner (MCU vendor) is always maintaining for specific MCU boards (optional against AWS Led qualification boards) related code.
   * The URL below includes renesas qualified boards:
