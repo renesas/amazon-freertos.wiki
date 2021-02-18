@@ -14,6 +14,7 @@ Welcome to the amazon-freertos wiki!
   * The URL below includes renesas qualified boards:
     * https://devices.amazonaws.com/search?kw=renesas&page=1
       * You can access source code download link ">>source code access" on each pages.
+        * ">>source code access" link exists if board link would have "Qualified for FreeRTOS" mark.
 
 # Release tags
 https://github.com/renesas/amazon-freertos/releases
