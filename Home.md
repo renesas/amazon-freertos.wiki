@@ -4,12 +4,12 @@ Welcome to the amazon-freertos wiki!
 * If you have [Renesas Starter Kit+ for RX65N-2MB](https://www.renesas.com/us/en/products/software-tools/boards-and-kits/renesas-starter-kits/renesas-starter-kitplus-for-rx65n-2mb.html), you can find quick start guide into [Amazon Web Services FreeRTOS certified hardware platform](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-hardware.html).
 
 # Distribution scheme
-## AWS Led qualified
+## AWS Led qualification
 * AWS is always maintaining whole of master source code at:
   * https://github.com/aws/amazon-freertos
 * You can download separated/configured for each MCU vendors specific IDE projects from FreeRTOS console:
   * https://docs.aws.amazon.com/freertos/latest/userguide/freertos-ocw.html
-## Partner Led qualified
+## Partner Led qualification
 * Partner (MCU vendor) is always maintaining for specific MCU boards (optional against AWS Led qualified boards).
   * The URL below includes renesas qualified boards:
     * https://devices.amazonaws.com/search?kw=renesas&page=1
