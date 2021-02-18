@@ -15,7 +15,7 @@ Welcome to the amazon-freertos wiki!
     * https://devices.amazonaws.com/search?kw=renesas&page=1
       * You can access source code download link ">>source code access" on each pages.
         * ">>source code access" link exists if board link would have "Qualified for FreeRTOS" mark.
-          * <a href="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws1.jpg" target="_blank"><img src="https://github.com/renesas-rx/amazon-freertos/wiki/data/aws1.jpg" width="480px" target="_blank"></a>
+          * <a href="https://github.com/renesas/amazon-freertos/wiki/data/aws1.jpg" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/aws1.jpg" width="480px" target="_blank"></a>
 
 # Release tags
 https://github.com/renesas/amazon-freertos/releases
