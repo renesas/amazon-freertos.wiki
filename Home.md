@@ -20,6 +20,9 @@ Welcome to the amazon-freertos wiki!
           * <a href="https://github.com/renesas/amazon-freertos/wiki/data/aws1.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/aws1.png" width="480px" target="_blank"></a>
 * This may not be latest version of Amazon FreeRTOS implementation.
 
+# RX Cloud Connectivity Solutions
+* https://www.renesas.com/products/microcontrollers-microprocessors/rx-32-bit-performance-efficiency-mcus/cloud-solution
+
 # Release tags
 https://github.com/renesas/amazon-freertos/releases
 
