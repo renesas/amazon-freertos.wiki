@@ -19,6 +19,10 @@ Welcome to the amazon-freertos wiki!
         * ">>source code access" link exists if board link would have "Qualified for FreeRTOS" mark.
           * <a href="https://github.com/renesas/amazon-freertos/wiki/data/aws1.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/aws1.png" width="480px" target="_blank"></a>
 * This may not be latest version of Amazon FreeRTOS implementation.
+* This version exists in specific branch like:
+  * https://github.com/renesas/amazon-freertos/releases/tag/v202002.00-rl78-1.0.3
+    * click: 287ad67 link
+      * jump to specific commit onto the branch named "rl78_pkcs_test".
 
 # RX Cloud Connectivity Solutions
 * https://www.renesas.com/products/microcontrollers-microprocessors/rx-32-bit-performance-efficiency-mcus/cloud-solution
