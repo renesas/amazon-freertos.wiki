@@ -45,6 +45,12 @@ https://github.com/renesas/amazon-freertos/releases
 # Amazon FreeRTOS for Renesas MCUs versioning
 https://github.com/renesas/amazon-freertos/issues/8
 
+# Technical Support
+* Please contact Customer Support Center on Renesas website
+  * https://www.renesas.com/contact-us
+* Please add an issue ticket on GitHub if you would have actual code can solve the issue.
+  * https://github.com/renesas/amazon-freertos/issues
+
 Currently, following contents are for Japanese only.
 
 ----
