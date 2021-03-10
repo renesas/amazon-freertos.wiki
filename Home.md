@@ -50,7 +50,7 @@ https://github.com/renesas/amazon-freertos/issues/8
   * https://www.renesas.com/contact-us
 * Please add an issue ticket on GitHub if you would find the clear way to re-produce the issue
   * https://github.com/renesas/amazon-freertos/issues
-* Please add an pull requests ticket on GitHub if you would have actual code can solve the issue
+* Please add an pull requests ticket on GitHub if you would have actual code can solve the issue (improving idea is also OK)
   * https://github.com/renesas/amazon-freertos/pulls
 
 Currently, following contents are for Japanese only.
