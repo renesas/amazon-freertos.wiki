@@ -47,6 +47,8 @@ PC-----------------+
         * test result log: xxxxxxxxxxxxxxxxxxxxx
 * gitでAmazon FreeRTOS Toolsリポジトリをクローンする: https://github.com/renesas/Amazon-FreeRTOS-Tools
     * 動作確認済みのコミット: https://github.com/renesas/Amazon-FreeRTOS-Tools/commit/2d645e666706d1320e436193f8b3e685dda7ca84
+* クローン先の具体的なパスは以下参照
+  * https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%86%E3%82%B9%E3%82%BF%E5%AE%9F%E8%A1%8C%E6%89%8B%E9%A0%86
 
 # ソフトウェア環境@Windows PC
 * Amazon Web Services の doc サイトから、[AWS IoT Device Tester for FreeRTOS のサポートされているバージョン](https://docs.aws.amazon.com/freertos/latest/userguide/dev-test-versions-afr.html) を入手
