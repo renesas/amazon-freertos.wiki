@@ -82,7 +82,8 @@ PC-----------------+
     * 面倒であればRX72N Envision Kit用のサンプル鍵セットを使うとよい
       * https://github.com/renesas/rx72n-envision-kit/tree/master/sample_keys
 1. ファームウェア検証にECDSA+SHA256を使用するため、ブートローダに署名検証用の公開鍵=secp256r1.publickeyを仕込む
-    * [code_signer_public_key.h](https://github.com/renesas/amazon-freertos/blob/e1ea181475e20685609c03eb358f57740d1dc758/projects/renesas/rx65n-rsk/e2studio/boot_loader/src/key/code_signer_public_key.h#L39)
+    * 以下は仕込む先のパス
+        * [code_signer_public_key.h](https://github.com/renesas/amazon-freertos/blob/e1ea181475e20685609c03eb358f57740d1dc758/projects/renesas/rx65n-rsk/e2studio/boot_loader/src/key/code_signer_public_key.h#L39)
     * 以下は実際に仕込むソースコード例。\ や " の入れ方に注意。鍵データ自体は自分で生成したものに置き換えること。
 ```
 #define CODE_SIGNENR_PUBLIC_KEY_PEM \
