@@ -293,9 +293,9 @@ Optional Test Groups:
       "signerCertificateFileName": "secp256r1.crt",
       "compileSignerCertificate": true,
       "signerPlatform": "AmazonFreeRTOS-Default",
-      "untrustedSignerCertificate": "arn:aws:acm:ap-northeast-1:094025684215:certificate/f7bf6fc9-4f70-4c5c-a09e-724f81c677cb",
+      "untrustedSignerCertificate": "arn:aws:acm:ap-northeast-1:094025684215:certificate/f7bf6fc9-4f70-4c5c-a09e-724f81c677cb"
     }
-  },
+  }
 }
 ```
 ### build.bat の例 
