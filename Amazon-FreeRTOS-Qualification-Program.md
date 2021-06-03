@@ -2,10 +2,12 @@
 
 * 本稿ではAmazon FreeRTOSのテストを実行するために必要な情報をまとめます。
 * 以降説明では「ですます調」でなくなります。
-* 2020/09/05 時点で本ページは調整中です
-    * 特に ★ マーク付きのところは要注意
 * 本ページはRX65N RSK環境について説明します
   * 他に認証OKになった、RX65N Cloud Kitの情報は別ページに載せています
+* RX65N RSK はルネサス環境で唯一Amazon FreeRTOSのmainブランチに登録されたチャンピオンケースです
+* RX65N RSK 以外はルネサス側のフォークにてコードを管理しています
+  * 詳細は以下参照ください
+    * https://github.com/renesas/amazon-freertos/wiki/%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E7%8A%B6%E6%B3%81
 
 # メモを書いている人
 * hiroki.ishiguro.fv@renesas.com
@@ -40,9 +42,9 @@ PC-----------------+
 
 # ソフトウェア環境
 # RX65N RSK (2MB)
-* gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする: https://github.com/renesas/amazon-freertos
-    * 動作確認済みのコミット: https://github.com/renesas/amazon-freertos/commit/cb68c7f3d8cedca721a041300bfff130a7234f4a (branch: test_IDT)
-        * test result log: https://github.com/renesas/amazon-freertos/wiki/data/eae8ea7d-f230-11ea-adc9-1c872c605805.zip  ★Integrity Check がNGになる。
+* gitでAmazon FreeRTOSリポジトリをクローンする: https://github.com/aws/amazon-freertos
+    * 動作確認済みのコミット: https://github.com/aws/amazon-freertos/releases/tag/202012.00
+        * test result log: xxxxxxxxxxxxxxxxxxxxx
 * gitでAmazon FreeRTOS Toolsリポジトリをクローンする: https://github.com/renesas/Amazon-FreeRTOS-Tools
     * 動作確認済みのコミット: https://github.com/renesas/Amazon-FreeRTOS-Tools/commit/2d645e666706d1320e436193f8b3e685dda7ca84
 
