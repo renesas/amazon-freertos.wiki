@@ -238,7 +238,7 @@ Optional Test Groups:
 ```
 {
   "sourcePath": "C:/devicetester_freertos_win/amazon-freertos",
-  "vendorPath": "{{testData.sourcePath}}/vendors/renesas/boards/rx65n-rsk",
+  "vendorPath": "C:/devicetester_freertos_win/amazon-freertos/vendors/renesas/boards/rx65n-rsk",
   "buildTool": {
     "name": "e2studio",
     "version": "7.8",
