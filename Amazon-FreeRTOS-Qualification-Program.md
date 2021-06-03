@@ -12,7 +12,7 @@
 
 # 認証取得済みボードリスト
 * RX65N RSK (本ページで解説)
-  * 認証取得時の本ページスナップショット
+  * Amazon FreeRTOS 202002.00 でテスト全件OK時の本ページスナップショット
     * https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program/3f50e920ee0f423394597150c40822496ca39533
 * [[RX65N Cloud Kit]]
 * [[RX72N Envision Kit]]
