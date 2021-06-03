@@ -194,7 +194,7 @@ Optional Test Groups:
       },
       {
         "name": "BLE",
-        "value": "Yes | No"
+        "value": "No"
       },
       {
         "name": "TCP/IP",
