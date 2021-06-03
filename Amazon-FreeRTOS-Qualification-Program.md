@@ -632,6 +632,16 @@ GOTO END
 
 * 注意事項
     * デバイステスタに同梱される同名ファイルの改行コードがLFであるのに対し、Windows上で実行する際は改行コード=CRLFである必要があることに注意
+    * テストが動作していない(test_manager.log)様子であればフラッシュへの書き込みが失敗していないかをRFPのログを確認するとよい
+      * RFPのログは以下に格納される
+        * "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\rfp_flash_erase.log"
+        * "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\rfp_flash_write.log"
+        * "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\rfp_flash_erase.log"
+        * "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\rfp_flash_write.log"
+      * 本システム(RX65N)はデュアルバンク構成となっており、OTAの実施回数により実行バンクがどちらになるかは不定である
+      * 従ってwriteの前にeraseをすることで実行バンクを初期化している
+      * rfp_flash_erase.log がしばしば失敗しているのは、フラッシュ初期化用のRFPプロジェクトが記憶するバンク面と実際のデバイスのバンク面が食い違ったときにRFPが「デバイス情報が一致しない」というエラーを出力するためである
+        * このとき、eraseする必要はないので、これはこれで期待動作である
 
 ### build.bat と flash.bat の役割
 * メカニズム
