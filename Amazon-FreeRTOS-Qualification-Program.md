@@ -619,12 +619,12 @@ GOTO END
 
 :demo_flash
 "C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\boards\rx65n-rsk\aws_tests\flash_project\erase_from_bank1\erase.rpj" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\rfp_flash_erase.log"
-"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\boards\rx65n-rsk\aws_tests\flash_project\flash_project.rpj" /file "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\userprog.mot" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\rfp_flash_write.log"
+"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\boards\rx65n-rsk\aws_tests\flash_project\flash_project.rpj" /file "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\HardwareDebug\userprog.mot" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_demos\rfp_flash_write.log"
 GOTO END
 
 :test_flash
 "C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\boards\rx65n-rsk\aws_tests\flash_project\erase_from_bank1\erase.rpj" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\rfp_flash_erase.log"
-"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\boards\rx65n-rsk\aws_tests\flash_project\flash_project.rpj" /file "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\aws_tests.mot" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\rfp_flash_write.log"
+"C:\Program Files (x86)\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.06\RFPV3.exe" /silent "C:\devicetester_freertos_win\amazon-freertos\vendors\renesas\boards\rx65n-rsk\aws_tests\flash_project\flash_project.rpj" /file "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\HardwareDebug\aws_tests.mot" /log "C:\devicetester_freertos_win\amazon-freertos\projects\renesas\rx65n-rsk\e2studio\aws_tests\rfp_flash_write.log"
 GOTO END
 
 :END
