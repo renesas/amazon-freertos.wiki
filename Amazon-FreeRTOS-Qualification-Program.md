@@ -238,6 +238,7 @@ Optional Test Groups:
 ```
 {
   "sourcePath": "C:/devicetester_freertos_win/amazon-freertos",
+  "vendorPath": "{{testData.sourcePath}}/vendors/renesas/boards/rx65n-rsk",
   "buildTool": {
     "name": "e2studio",
     "version": "7.8",
@@ -282,7 +283,7 @@ Optional Test Groups:
     "insecurePortForWiFi": 33335
   },
   "otaConfiguration": {
-    "otaDemoConfigFilePath": "C:/devicetester_freertos_win/amazon-freertos/vendors/renesas/boards/rx65n-rsk/aws_demos/config_files/aws_demo_config.h",
+    "otaDemoConfigFilePath": "C:/devicetester_afreertos_win/amazon-freertos/vendors/renesas/boards/rx65n-rsk/aws_demos/config_files/aws_demo_config.h",
     "otaFirmwareFilePath": "C:/devicetester_freertos_win/amazon-freertos/projects/renesas/rx65n-rsk/e2studio/aws_demos/HardwareDebug/userprog.rsu",
     "deviceFirmwareFileName": "userprog.rsu",
     "codeSigningConfiguration": {
