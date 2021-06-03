@@ -69,13 +69,13 @@ PC-----------------+
 
 # デバイステスタ実行手順
 1. デバイステスタをダウンロードし解凍。解凍後のフォルダをCドライブ直下にコピーする
-    * C:\devicetester_afreertos_win
+    * C:\devicetester_freertos_win
         * このフォルダを「デバイステスタのルートフォルダ」とする
-        * もしこのフォルダを変更したい場合は、デバイステスタのファイル群を全文"devicetester_afreertos_win"でgrep検索し、パスを書き換えること
+        * もしこのフォルダを変更したい場合は、デバイステスタのファイル群を全文"devicetester_freertos_win"でgrep検索し、パスを書き換えること
 1. gitでAmazon FreeRTOSリポジトリをクローンする。クローン後のフォルダをデバイステスタのルートフォルダにコピーする
-    * C:\devicetester_afreertos_win\amazon-freertos
+    * C:\devicetester_freertos_win\amazon-freertos
 1. gitでAmazon FreeRTOS Toolsリポジトリをクローンする。クローン後のフォルダをデバイステスタのルートフォルダにコピーする
-    * C:\devicetester_afreertos_win\Amazon-FreeRTOS-Tools
+    * C:\devicetester_freertos_win\Amazon-FreeRTOS-Tools
 1. opensslでテスト用の鍵を作る
     * [参考リンク](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
     * 面倒であればRX72N Envision Kit用のサンプル鍵セットを使うとよい
@@ -103,14 +103,14 @@ PC-----------------+
     * AWSのアクセスキーIDとシークレットアクセスキーはAWS IAMにてユーザ毎に作成可能
         * 前提条件: AWSルートアカウントを所有していること、AWS IAMにてアクセスキーIDとシークレットアクセスキーを生成済であること
 1. デバイステスタのconfigsフォルダの[コンフィグファイル例](https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#configjson-%E3%81%AE%E4%BE%8B)例を参考に更新する
-    * C:\devicetester_afreertos_win\configs\config.json
+    * C:\devicetester_freertos_win\configs\config.json
 1. デバイステスタのconfigsフォルダの[デバイスファイル例](https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#devicejson-%E3%81%AE%E4%BE%8B)を参考に更新する
-    * C:\devicetester_afreertos_win\configs\device.json
+    * C:\devicetester_freertos_win\configs\device.json
 1. デバイステスタのconfigsフォルダの[ユーザデータ例](https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#userdatajson-%E3%81%AE%E4%BE%8B)を参考に更新する
-    * C:\devicetester_afreertos_win\configs\userdata.json
+    * C:\devicetester_freertos_win\configs\userdata.json
 1. デバイステスタのconfigs\script_templatesフォルダの[ビルドファイル例](https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#buildbat-%E3%81%AE%E4%BE%8B)を参考に更新する
 1. デバイステスタのconfigs\script_templatesフォルダの[フラッシュファイル例](https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#flashbat-%E3%81%AE%E4%BE%8B)を参考に更新する
-1. コマンドプロンプトで"c:\devicetester_afreertos_win\bin"に移動し以下のように実行する
+1. コマンドプロンプトで"c:\devicetester_freertos_win\bin"に移動し以下のように実行する
 ```
 ■テスト全件実行する場合
 $ devicetester_win_x86-64.exe run-suite --userdata userdata.json
@@ -282,7 +282,7 @@ Optional Test Groups:
     "insecurePortForWiFi": 33335
   },
   "otaConfiguration": {
-    "otaDemoConfigFilePath": "C:/devicetester_afreertos_win/amazon-freertos/vendors/renesas/boards/rx65n-rsk/aws_demos/config_files/aws_demo_config.h",
+    "otaDemoConfigFilePath": "C:/devicetester_freertos_win/amazon-freertos/vendors/renesas/boards/rx65n-rsk/aws_demos/config_files/aws_demo_config.h",
     "otaFirmwareFilePath": "C:/devicetester_freertos_win/amazon-freertos/projects/renesas/rx65n-rsk/e2studio/aws_demos/HardwareDebug/userprog.rsu",
     "deviceFirmwareFileName": "userprog.rsu",
     "codeSigningConfiguration": {
