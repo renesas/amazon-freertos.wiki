@@ -46,13 +46,13 @@ PC-----------------+
     * 動作確認済みのコミット: https://github.com/aws/amazon-freertos/releases/tag/202012.00
         * test result log: xxxxxxxxxxxxxxxxxxxxx
 * gitでAmazon FreeRTOS Toolsリポジトリをクローンする: https://github.com/renesas/Amazon-FreeRTOS-Tools
-    * 動作確認済みのコミット: https://github.com/renesas/Amazon-FreeRTOS-Tools/commit/2d645e666706d1320e436193f8b3e685dda7ca84
-* クローン先の具体的なパスは以下参照
+    * 動作確認済みのコミット: https://github.com/renesas/Amazon-FreeRTOS-Tools/commit/659c8f3e55afce4fce7be1d10a13cd03f688db50
+* 適当な場所にクローンし、そのあと試験環境にコピーする。コピー先の具体的なパスは以下参照
   * https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%86%E3%82%B9%E3%82%BF%E5%AE%9F%E8%A1%8C%E6%89%8B%E9%A0%86
 
 # ソフトウェア環境@Windows PC
 * Amazon Web Services の doc サイトから、[AWS IoT Device Tester for FreeRTOS のサポートされているバージョン](https://docs.aws.amazon.com/freertos/latest/userguide/dev-test-versions-afr.html) を入手
-    * 動作確認済みのバージョン: IDT v3.0.0 for FreeRTOS 202002.00 ★日本語版ページに掲載のバージョンは少し古い場合がある。最新版を使いたい場合は英語版ページから入手すべし
+    * 動作確認済みのバージョン: IDT v4.0.3 with test suite FRQ_1.5.0 for Windows ★日本語版ページに掲載のバージョンは少し古い場合がある。最新版を使いたい場合は英語版ページから入手すべし
         * Linux用、macOS用、Windows用と3個並んでいる。Windows用で動作確認を行った。
             * IDT for Amazon FreeRTOS: Windows
                 * IDT = IoT Device Tester (以下『デバイステスタ』と呼称)
@@ -64,7 +64,7 @@ PC-----------------+
     * https://www.python.org/downloads/release/python-385/
 * [e2 studio 7.8](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html) ★旧バージョンであり要注意★
     * 2020-07だとヘッドレスビルドの仕様が変わっている。
-        * -application org.eclipse.cdt.managedbuilder.core.headlessbuild -> -application org.eclipse.ease.listEngines ★要調査
+        * -application org.eclipse.cdt.managedbuilder.core.headlessbuild -> -application org.eclipse.ease.listEngines ★要調査 -> ルネサス内部的には対策発見済
 * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.01 を使用すること ★旧バージョンであり要注意★
 * [Renesas Flash Programmer 3.06.01](https://www.renesas.com/jp/ja/products/software-tools/tools/programmer/renesas-flash-programmer-programming-gui.html)
 
@@ -73,12 +73,14 @@ PC-----------------+
     * C:\devicetester_afreertos_win
         * このフォルダを「デバイステスタのルートフォルダ」とする
         * もしこのフォルダを変更したい場合は、デバイステスタのファイル群を全文"devicetester_afreertos_win"でgrep検索し、パスを書き換えること
-1. gitでRXマイコン用のAmazon FreeRTOSリポジトリをクローンする。クローン後のフォルダをデバイステスタのルートフォルダにコピーする
+1. gitでAmazon FreeRTOSリポジトリをクローンする。クローン後のフォルダをデバイステスタのルートフォルダにコピーする
     * C:\devicetester_afreertos_win\amazon-freertos
 1. gitでAmazon FreeRTOS Toolsリポジトリをクローンする。クローン後のフォルダをデバイステスタのルートフォルダにコピーする
     * C:\devicetester_afreertos_win\Amazon-FreeRTOS-Tools
 1. opensslでテスト用の鍵を作る
     * [参考リンク](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
+    * 面倒であればRX72N Envision Kit用のサンプル鍵セットを使うとよい
+      * https://github.com/renesas/rx72n-envision-kit/tree/master/sample_keys
 1. ファームウェア検証にECDSA+SHA256を使用するため、ブートローダに署名検証用の公開鍵=secp256r1.publickeyを仕込む（以下は例）
     * [code_signer_public_key.h](https://github.com/renesas/amazon-freertos/blob/e1ea181475e20685609c03eb358f57740d1dc758/projects/renesas/rx65n-rsk/e2studio/boot_loader/src/key/code_signer_public_key.h#L39)
 ```
