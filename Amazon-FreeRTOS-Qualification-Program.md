@@ -238,12 +238,6 @@ Optional Test Groups:
 ```
 {
   "sourcePath": "C:/devicetester_freertos_win/amazon-freertos",
-  ***********
-  vendorPath is only necessary if SDK information is not provided OR if you have not moved files IDT modifies from its
-  default location. These files can be found in the freertosFileConfiguration section below. Make sure these
-  files exist.
-  ***********
-  "vendorPath": "<C:/absolute-path-to/freertos/vendors/<vendor-name>/boards/<board-name>",
   "buildTool": {
     "name": "e2studio",
     "version": "7.8",
@@ -272,11 +266,6 @@ Optional Test Groups:
     "wifiPassword": "xxxxxx",
     "wifiSecurityType": "eWiFiSecurityWPA2"
   },
-  **********
-  This section is used to start echo server based on server certificate generation method,
-  When certificateGenerationMethod is set as Automatic specify the eccCurveFormat to generate certifcate and key based on curve format,
-  When certificateGenerationMethod is set as Custom specify the certificatePath and PrivateKeyPath to be used to start echo server
-  **********
   "echoServerCertificateConfiguration": {
     "certificateGenerationMethod": "Automatic",
     "customPath": {
@@ -288,9 +277,9 @@ Optional Test Groups:
     "eccCurveFormat": "P256"
   },
   "echoServerConfiguration": {
-    "securePortForSecureSocket": 33333 <secure tcp port used by SecureSocket test, default value is 33333, please make sure the port configured is not blocked by firewall or your corporate network>,
-    "insecurePortForSecureSocket": 33334 <insecure tcp port used by SecureSocket test, default value is 33334, please make sure the port configured is not blocked by firewall or your corporate network>,
-    "insecurePortForWiFi": 33335 <insecure tcp port used by WiFi test, default value is 33335, please make sure the port configured is not blocked by firewall or your corporate network>
+    "securePortForSecureSocket": 33333,
+    "insecurePortForSecureSocket": 33334,
+    "insecurePortForWiFi": 33335
   },
   "otaConfiguration": {
     "otaDemoConfigFilePath": "C:/devicetester_afreertos_win/amazon-freertos/vendors/renesas/boards/rx65n-rsk/aws_demos/config_files/aws_demo_config.h",
