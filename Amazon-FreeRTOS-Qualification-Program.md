@@ -101,6 +101,7 @@ PC-----------------+
     * AWS_SECRET_ACCESS_KEY
         * AWSのシークレットアクセスキー：U6FyF/...................GxJw のような文字列
     * AWSのアクセスキーIDとシークレットアクセスキーはAWS IAMにてユーザ毎に作成可能
+        * 前提条件: AWSルートアカウントを所有していること、AWS IAMにてアクセスキーIDとシークレットアクセスキーを生成済であること
 1. デバイステスタのconfigsフォルダの[コンフィグファイル例](https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#configjson-%E3%81%AE%E4%BE%8B)例を参考に更新する
     * C:\devicetester_afreertos_win\configs\config.json
 1. デバイステスタのconfigsフォルダの[デバイスファイル例](https://github.com/renesas/amazon-freertos/wiki/Amazon-FreeRTOS-Qualification-Program#devicejson-%E3%81%AE%E4%BE%8B)を参考に更新する
