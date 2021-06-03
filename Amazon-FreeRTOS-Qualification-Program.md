@@ -56,7 +56,6 @@ PC-----------------+
         * Linux用、macOS用、Windows用と3個並んでいる。Windows用で動作確認を行った。
             * IDT for Amazon FreeRTOS: Windows
                 * IDT = IoT Device Tester (以下『デバイステスタ』と呼称)
-
 * [AWS CLI](https://aws.amazon.com/cli/) を入手しインストール
 * Java 
     * e2 studio でJavaランタイムを32bit/64bit両方抱えていて適切な方が呼ばれるので追加インストール要らないが、もしデバイステスタ実行中にエラーが出る場合は、PCにインストールされている Java を32bit版にすれば直る可能性あり。（調査中）
