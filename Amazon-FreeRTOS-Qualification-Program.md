@@ -179,6 +179,10 @@ Optional Test Groups:
         "value": "No"
       },
       {
+        "name": "Cellular",
+        "value": "No"
+      },
+      {
         "name": "OTA",
         "value": "Yes",
         "configs": [
@@ -187,6 +191,10 @@ Optional Test Groups:
             "value": "MQTT"
           }
         ]
+      },
+      {
+        "name": "BLE",
+        "value": "Yes | No"
       },
       {
         "name": "TCP/IP",
@@ -203,23 +211,15 @@ Optional Test Groups:
       {
         "name": "KeyProvisioning",
         "value": "Import"
-      },
-      {
-        "name": "BLE",
-        "value": "No"
       }
     ],
     "devices": [
       {
-         "id": "<renesas-pool-id-1>",
+        "id": "<renesas-pool-id-1>>",
         "connectivity": {
           "protocol": "uart",
-          "serialPort": "COM3"
+          "serialPort": "COM4"
         },
-    "secureElementConfig": {
-        "publicKeyAsciiHexFilePath": "<absolute-path-to-public-key>",
-        "secureElementSerialNumber": "<optional: serialnumber-of-secure-element>"
-		},	
         "identifiers": [
           {
             "name": "serialNo",
