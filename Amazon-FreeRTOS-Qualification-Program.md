@@ -44,7 +44,7 @@ PC-----------------+
 # RX65N RSK (2MB)
 * gitでAmazon FreeRTOSリポジトリをクローンする: https://github.com/aws/amazon-freertos
     * 動作確認済みのコミット: https://github.com/aws/amazon-freertos/releases/tag/202012.00
-        * test result log: xxxxxxxxxxxxxxxxxxxxx
+        * test result log: https://github.com/renesas/amazon-freertos/wiki/data/da79e4dd-c485-11eb-9096-1c872c605805.zip
 * gitでAmazon FreeRTOS Toolsリポジトリをクローンする: https://github.com/renesas/Amazon-FreeRTOS-Tools
     * 動作確認済みのコミット: https://github.com/renesas/Amazon-FreeRTOS-Tools/commit/659c8f3e55afce4fce7be1d10a13cd03f688db50
 * 適当な場所にクローンし、そのあと試験環境にコピーする。コピー先の具体的なパスは以下参照
