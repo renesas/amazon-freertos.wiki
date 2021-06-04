@@ -119,27 +119,49 @@ $ devicetester_win_x86-64.exe run-suite --userdata userdata.json --group-id OTAD
 ```
 * デバイステスタのresultsフォルダにテスト結果が記録されていく
     * \results\xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxxx\logs\test_manager.log の最後に全テストの結果のサマリが書き込まれる
+        * Amazon FreeRTOS 202012.00 の状態では以下ログにあるテストFailedの2件「OTATestTwoUpdatesCancelFirst」「OTATestUnsignedImage」が不安定のようだ。エラーになったりならなかったりするのでAWS社に確認中。
 
 ```
 ========== Test Summary ==========
-Execution Time: 	1h13m35s
-Tests Completed: 	174
-Tests Passed: 		172
-Tests Failed: 		1
+Execution Time: 	1h37m36s
+Tests Completed: 	132
+Tests Passed: 		128
+Tests Failed: 		3
 Tests Skipped: 		1
 ----------------------------------
 Test Groups:
+    FullPKCS11_ECC: 		PASSED
     FullSecureSockets: 		PASSED
+    FullPKCS11_Core: 		PASSED
+    FullMQTT: 			PASSED
     FreeRTOSVersion: 		PASSED
     FreeRTOSIntegrity: 		FAILED
-    FullPKCS11_Core: 		PASSED
     FullTLS: 			PASSED
-    FullPKCS11_ECC: 		PASSED
-    FullMQTT: 			PASSED
 Optional Test Groups:
     OTACore: 			PASSED
-    OTADataplaneMQTT: 		PASSED
+    OTADataplaneMQTT: 		FAILED
 ----------------------------------
+Failed Tests:
+    Group Name: FreeRTOSIntegrity
+        Test Name: FreeRTOSSourceIntegrity
+            Reason: Following files are modified : C:\devicetester_freertos_win\amazon-freertos\tests\common\aws_test_runner.c, C:\devicetester_freertos_win\amazon-freertos\tests\include\aws_test_tcp.h, C:\devicetester_freertos_win\amazon-freertos\tests\common\aws_test_framework.c, C:\devicetester_freertos_win\amazon-freertos\tests\include\aws_clientcredential.h, C:\devicetester_freertos_win\amazon-freertos\tests\include\aws_clientcredential_keys.h, C:\devicetester_freertos_win\amazon-freertos\libraries\freertos_plus\standard\tls\test\iot_test_tls.h,  
+
+If you are having trouble with the FreeRTOSIntegrity check, please visit our troubleshooting page here: https://docs.aws.amazon.com/freertos/latest/userguide/dt-afr-troublshooting.html
+    Group Name: OTADataplaneMQTT
+        Test Name: OTATestTwoUpdatesCancelFirst
+            Reason: Failed to run test with error: OTA job finished before it could be canceled.: Please refer to C:\devicetester_freertos_win\results\da79e4dd-c485-11eb-9096-1c872c605805\logs\OTADataplaneMQTT__OTATestTwoUpdatesCancelFirst.log for more information. 
+        Test Name: OTATestUnsignedImage
+            Reason: Failed to run test with error: ResourceNotFoundException: Job execution for thing idt-2593874503625632109 cannot be found within job AFR_OTA-idt-5033170816659051645.: Please refer to C:\devicetester_freertos_win\results\da79e4dd-c485-11eb-9096-1c872c605805\logs\OTADataplaneMQTT__OTATestUnsignedImage.log for more information. 
+----------------------------------
+Skipped Tests:
+    Group Name: OTADataplaneMQTT
+        Test Name: OTATestIncorrectWiFiPassword
+            Reason: OTAE2EIncorrectWiFiPassword test is only applicable for WiFi enabled boards
+----------------------------------
+Path to AWS IoT Device Tester Report: C:\devicetester_freertos_win\results\da79e4dd-c485-11eb-9096-1c872c605805\awsiotdevicetester_report.xml
+Path to Test Execution Logs: C:\devicetester_freertos_win\results\da79e4dd-c485-11eb-9096-1c872c605805\logs
+Path to Aggregated JUnit Report: C:\devicetester_freertos_win\results\da79e4dd-c485-11eb-9096-1c872c605805\FRQ_Report.xml
+==================================
 ```
 
 # デバイステスタ実行時の注意事項
