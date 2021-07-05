@@ -42,7 +42,7 @@ https://github.com/renesas/amazon-freertos/releases
 1. Please rename from amazon-freertos to afr if you would use RTOS configuration features on SmartConfigrator.
     * (this issue will be fixed at next e2 studio version from 2020-07)
 
-# Amazon FreeRTOS for Renesas MCUs versioning / tags, branches naming
+# Amazon FreeRTOS for Renesas MCUs versioning / tags, branches naming / asset naming
 https://github.com/renesas/amazon-freertos/issues/8
 
 # Technical Support
