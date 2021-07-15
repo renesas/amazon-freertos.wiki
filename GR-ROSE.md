@@ -14,6 +14,9 @@
     * Etherを使ったクラウド接続実験開始したい人
     * 小型筐体（ロボット等）に組み込むためのIoTシステムを作りたい人
 
+# 動作確認済プロジェクト
+* https://github.com/renesas/amazon-freertos/wiki/%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E7%8A%B6%E6%B3%81
+
 # はんだ付け環境がある場合
 * GR-ROSE CN3用コネクタ: [B4B-PH-K-S](https://www.digikey.jp/product-detail/ja/jst-sales-america-inc/B4B-PH-K-S(LF)(SN)/455-1706-ND/926613)　
 * B4B-PH-K-S用ケーブル: [A04KR04KR26E51B](https://www.digikey.jp/product-detail/ja/jst-sales-america-inc/A04KR04KR26E51B/455-3147-ND/6194802)
