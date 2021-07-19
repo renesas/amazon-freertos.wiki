@@ -75,7 +75,7 @@ RX65Nに接続されたセンサ情報をAWSにアップロードし、AWSの各
 1. [[Amazon FreeRTOSを設定する]]
 1. [[Amazon FreeRTOSを実行し、RX65NをAWS IoTに接続する]]
 # トラブルシューティング
-* https://www.renesas.com/us/ja/document/apn/troubleshooting-when-using-amazon-web-services
+* https://www.renesas.com/document/apn/troubleshooting-when-using-amazon-web-services
 
 # AWSの各種サービスを使用する
 1. [[シャドウを使用しAWSからRX65Nを制御]]
