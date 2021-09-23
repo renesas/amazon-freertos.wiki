@@ -48,7 +48,7 @@
 1. [[乱数生成]]
 # Amazon FreeRTOSの通信性能に関する考察
 1. [[TCP/IP層の通信性能評価]]
-1. [[RX65N内蔵セキュリティIPを活用したSSL/TLS層の通信性能評価]]
+1. [[RX72N内蔵セキュリティIPを活用したSSL/TLS層の通信性能評価]]
 1. [[Tracealyzerを用いた通信中のCPU負荷率評価]]
 # セキュリティに関する考察
 1. [[RX65N内蔵セキュリティIP Trusted Secure IP]]
