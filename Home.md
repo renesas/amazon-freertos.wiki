@@ -1,17 +1,51 @@
+# Introduction
 Welcome to the amazon-freertos wiki!
-* Now we are trying translating this documents to English.
-* Stable release is here: https://github.com/renesas/amazon-freertos/releases/
-* If you have [Renesas Starter Kit+ for RX65N-2MB](https://www.renesas.com/us/en/products/software-tools/boards-and-kits/renesas-starter-kits/renesas-starter-kitplus-for-rx65n-2mb.html), you can find quick start guide into [Amazon Web Services FreeRTOS certified hardware platform](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-hardware.html).
+* This wiki describes our FreeRTOS products, how to use, use cases, technical information, and more.
+* We support some devices of RX, RE, and RL78 family.
+  * If you have [Renesas Starter Kit+ for RX65N-2MB](https://www.renesas.com/us/en/products/software-tools/boards-and-kits/renesas-starter-kits/renesas-starter-kitplus-for-rx65n-2mb.html), you can find quick start guide into [Amazon Web Services FreeRTOS certified hardware platform](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-hardware.html).
+  * In the future, there may be more families to be supported.
+* Now we are trying translating this wiki to English.
 
-# Distribution scheme
-## AWS Led qualification version
+# Products
+## Product List
+[Product List](動作確認状況.md)
+* Sorry, it's old information. We will update it.
+
+## Release tags
+https://github.com/renesas/amazon-freertos/releases
+
+## How to clone
+1. clone the master branch
+    * `git clone https://github.com/renesas/amazon-freertos.git`
+1. change directory to the master branch
+    * `cd amazon-freertos`
+1. check out the release tag like
+    * `git checkout v202002.00-rx-1.0.0`
+1. update the submodules like
+    * `git submodule update --init --recursive`
+1. Please rename from amazon-freertos to afr if you would use RTOS configuration features on SmartConfigrator.
+    * (this issue will be fixed at next e2 studio version from 2020-07)
+
+## How to import demo or create new project
+* Sorry, under construction. Please refer to application notes in our device's web page in [Renesas Web](https://www.renesas.com/).
+
+# About FreeRTOS
+* FreeRTOS has traditionally only had real-time OS processing.
+* However, since it has been managed by Amazon Web Services since 2018, the distribution now includes code for AWS connectivity called IoT Libraries.
+* For the sake of convenience, we call them as follows:
+  * "FreeRTOS(with IoT Libraries)": FreeRTOS with IoT Libraries
+  * "FreeRTOS(Kernel Only)": Real-time OS part only, it's as before 2018.
+* Initially, "Amazon FreeRTOS", which is was officially called by Amazon, means "FreeRTOS(with IoT Libraries)", but this has been consolidated into the "FreeRTOS" brand name.
+* When "Amazon FreeRTOS" is mentioned in this wiki, it can be read as "FreeRTOS(with IoT Libraries)".
+## Distribution scheme
+### AWS Led qualification version
 * AWS is always maintaining whole of master source code at:
   * https://github.com/aws/amazon-freertos
 * You can download separated/configured for each MCU vendors specific IDE projects from FreeRTOS console:
   * https://docs.aws.amazon.com/freertos/latest/userguide/freertos-ocw.html
 * This is latest version of Amazon FreeRTOS implementation.
 * **RX65N RSK is champion case for AWS Led qualification for Renesas.**
-## Partner Led qualification version
+### Partner Led qualification version
 * Partner (MCU vendor) is always maintaining for specific MCU boards (optional against AWS Led qualification boards) related code.
   * The URL below includes renesas qualified boards:
     * https://devices.amazonaws.com/search?kw=renesas&page=1
@@ -26,21 +60,6 @@ Welcome to the amazon-freertos wiki!
 
 # RX Cloud Connectivity Solutions
 * https://www.renesas.com/products/microcontrollers-microprocessors/rx-32-bit-performance-efficiency-mcus/cloud-solution
-
-# Release tags
-https://github.com/renesas/amazon-freertos/releases
-
-# How to clone
-1. clone the master branch
-    * `git clone https://github.com/renesas/amazon-freertos.git`
-1. change directory to the master branch
-    * `cd amazon-freertos`
-1. check out the release tag like
-    * `git checkout v202002.00-rx-1.0.0`
-1. update the submodules like
-    * `git submodule update --init --recursive`
-1. Please rename from amazon-freertos to afr if you would use RTOS configuration features on SmartConfigrator.
-    * (this issue will be fixed at next e2 studio version from 2020-07)
 
 # Amazon FreeRTOS for Renesas MCUs versioning / tags, branches naming / asset naming
 https://github.com/renesas/amazon-freertos/issues/8
