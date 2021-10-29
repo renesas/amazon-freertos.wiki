@@ -623,7 +623,7 @@ Verified OK
 "-----END PUBLIC KEY-----"\
 ```
 6. ファームウェア検証にECDSA+SHA256を使用するため、アプリケーションに署名検証用の公開鍵(証明書形式)=secp256r1.crtを仕込む
-    * *.crtファイルのままだと、改行コードなどの1行末処理が必要なので注意
+    * *.crtファイルのままだと、改行コードなどの1行末処理が必要なので注意。特に "\n" については忘れがちなので要注意。
     * [aws_ota_codesigner_certificate.h](https://github.com/renesas/amazon-freertos/tree/fix_GCC/demos/include/aws_ota_codesigner_certificate.h)
 ```
 static const char signingcredentialSIGNING_CERTIFICATE_PEM[] =
