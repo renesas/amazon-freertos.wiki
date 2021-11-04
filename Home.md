@@ -8,7 +8,7 @@ Welcome to the amazon-freertos wiki!
 
 # Products
 ## Product List
-[Product List](動作確認状況.md)
+[Product List](https://github.com/renesas/amazon-freertos/wiki/%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E7%8A%B6%E6%B3%81)
 * Sorry, it's old information. We will update it.
 
 ## Release tags
