@@ -21,5 +21,7 @@
   * https://github.com/aws/amazon-freertos/tree/a038063c3b0216e0b4d46d72425388a0c2938b13/libraries/freertos_plus/standard
     * https://github.com/FreeRTOS/FreeRTOS-Plus-TCP/tree/9a25860e761036a9eb780799c9db632e3eff60c9
 * git でこのコミット番号のソースコードを入手
+* 新規プロジェクトの src フォルダに git で入手した FreeRTOS-Plus-TCP をコピー
+  * <a href="https://github.com/renesas/amazon-freertos/wiki/data/aws_login.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/aws_login.png" width="480px" target="_blank"></a>
 
 
