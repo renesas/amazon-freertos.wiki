@@ -36,3 +36,7 @@
     * NetworkInterface
       * RX のみ使用する
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio13.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio13.png" width="480px" target="_blank"></a>
+* この時点でビルドすると、FreeRTOS+TCPから呼び出される以下ユーザ定義関数群が未定義となる（コンパイルは通る）
+  * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio14.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio14.png" width="480px" target="_blank"></a>
+
+## FreeRTOS+TCPの組み込み
