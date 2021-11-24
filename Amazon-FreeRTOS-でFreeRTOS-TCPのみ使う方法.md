@@ -1,0 +1,11 @@
+# はじめに
+* Amazon FreeRTOSのリファレンス実装をそのまま使う場合mbed TLSが統合されている
+* 一方で、SSL/TLS実装が不要なシステム(LAN内接続のみである場合等)や、mbed TLSの代わりに別のSSL/TLS実装体を使う場合等、FreeRTOSの上位にFreeRTOS+TCPのみを実装したくなるケースがある
+* ここではこういったケースに対応するための方法を解説する
+
+# 前提条件
+* 本ページではRX65N RSKを用いた解説とする
+* 基本的にボード依存のコードはスマートコンフィグレータが吸収するので「RX65N RSK」等のボード名は適宜自分が使用するボードに読み替えること
+* FreeRTOS(Kernel Only)のプロジェクト作成方法は以下参考のこと
+  * https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28FreeRTOS%29
+* ここでは、FreeRTOS(Kernel Only)に対しFreeRTOS+TCPのみを実装し、簡易的なTCP/IP通信の動作確認を行うまでを記す
