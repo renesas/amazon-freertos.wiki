@@ -58,3 +58,4 @@
   * 乱数の実装は以下のXorShift method部分を持ってくる
     * https://github.com/renesas/rx-driver-package/blob/6ed52180f9c7ed9c82705d9b586fdf96b6bef8b3/source/r_t4_driver_rx/r_t4_driver_rx_vx.xx/r_t4_driver_rx/src/t4_driver.c#L569
 
+## 以下工事中
