@@ -10,6 +10,11 @@
   * https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28FreeRTOS%29
 * ここでは、FreeRTOS(Kernel Only)に対しFreeRTOS+TCPのみを実装し、簡易的なTCP/IP通信の動作確認を行うまでを記す
 
+# 利用した環境
+* e2 studio 2021-10
+* CC-RX 3.02
+* Amazon FreeRTOS 202107.00
+
 # プロジェクト組み立て
 ## Etherドライバの組み込み
 * FreeRTOS(Kernel Only)が組み込まれた新規プロジェクトに対し以下手順でEtherドライバの追加を行う
@@ -41,6 +46,8 @@
   * コピー先: \src\frtos_config\FreeRTOSIPConfig.h
 * スマートコンフィグレータでFreeRTOSのヒープを128ブロック(128KB)確保し、コード生成する
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio15.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio15.png" width="480px" target="_blank"></a>
+* Etherドライバに必要なセクション「B_ETHERNET_BUFFERS_1」の先頭番地を0x00010000から0x00800000(拡張RAM)に変更
+  * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio16.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio16.png" width="480px" target="_blank"></a>
 * この時点でビルドすると、FreeRTOS+TCPから呼び出される以下ユーザ定義関数群が未定義となる（コンパイルは通る）
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio14.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio14.png" width="480px" target="_blank"></a>
 
