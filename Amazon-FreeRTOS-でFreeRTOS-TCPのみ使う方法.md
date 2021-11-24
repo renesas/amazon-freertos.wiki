@@ -23,5 +23,16 @@
 * git でこのコミット番号のソースコードを入手
 * 新規プロジェクトの src フォルダに git で入手した FreeRTOS-Plus-TCP をコピー
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/explorer1.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/explorer1.png" width="480px" target="_blank"></a>
-
+* FreeRTOS-Plus-TCP関連フォルダにインクルードパスを通す
+  * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio12.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio12.png" width="480px" target="_blank"></a>
+    * `${workspace_loc:/${ProjName}/src/FreeRTOS-Plus-TCP/portable/Compiler/Renesas}`
+    * `${workspace_loc:/${ProjName}/src/FreeRTOS-Plus-TCP/include}`
+* リソースフィルタ機能を活用し、不要なフォルダ・ファイルをフィルタしていく
+  * FreeRTOS-Plus-TCP
+    * BufferManagement
+      * BufferAllocation_1.c のみ使用する
+    * Compiler
+      * Renesas のみ使用する
+    * NetworkInterface
+      * RX のみ使用する
 
