@@ -36,7 +36,18 @@
     * NetworkInterface
       * RX のみ使用する
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio13.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio13.png" width="480px" target="_blank"></a>
+* FreeRTOSIPConfig.h を以下から新規プロジェクトのfreertos_configフォルダにコピー
+  * コピー元: \src\FreeRTOS-Plus-TCP\test\unit-test\ConfigFiles\FreeRTOSIPConfig.h
+  * コピー先: \src\frtos_config\FreeRTOSIPConfig.h
+* スマートコンフィグレータでFreeRTOSのヒープを128ブロック(128KB)確保し、コード生成する
+  * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio15.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio15.png" width="480px" target="_blank"></a>
 * この時点でビルドすると、FreeRTOS+TCPから呼び出される以下ユーザ定義関数群が未定義となる（コンパイルは通る）
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio14.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio14.png" width="480px" target="_blank"></a>
 
-## FreeRTOS+TCPの組み込み
+## main_task()の実装
+* 以下を参考に必要な個所を持ってくる
+  * https://github.com/renesas/amazon-freertos/blob/master/vendors/renesas/boards/rx65n-rsk/aws_demos/application_code/main.c
+* 未定義関数群も実装する
+  * 乱数の実装は以下のXorShift method部分を持ってくる
+    * https://github.com/renesas/rx-driver-package/blob/6ed52180f9c7ed9c82705d9b586fdf96b6bef8b3/source/r_t4_driver_rx/r_t4_driver_rx_vx.xx/r_t4_driver_rx/src/t4_driver.c#L569
+
