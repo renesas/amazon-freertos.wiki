@@ -9,3 +9,17 @@
 * FreeRTOS(Kernel Only)のプロジェクト作成方法は以下参考のこと
   * https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28FreeRTOS%29
 * ここでは、FreeRTOS(Kernel Only)に対しFreeRTOS+TCPのみを実装し、簡易的なTCP/IP通信の動作確認を行うまでを記す
+
+# プロジェクト組み立て
+## Etherドライバの組み込み
+* FreeRTOS(Kernel Only)が組み込まれた新規プロジェクトに対し以下手順でEtherドライバの追加を行う
+  * https://github.com/renesas/rx72n-envision-kit/wiki/1-Ether-TCP-IP
+    * 「セクション設定変更」の項目まででOK
+
+## FreeRTOS+TCPの組み込み
+* Amazon FreeRTOS 202107.00 (commit: a038063c3b0216e0b4d46d72425388a0c2938b13) のコンポーネントであるFreeRTOS+TCPの参照先を確認
+  * https://github.com/aws/amazon-freertos/tree/a038063c3b0216e0b4d46d72425388a0c2938b13/libraries/freertos_plus/standard
+    * https://github.com/FreeRTOS/FreeRTOS-Plus-TCP/tree/9a25860e761036a9eb780799c9db632e3eff60c9
+* git でこのコミット番号のソースコードを入手
+
+
