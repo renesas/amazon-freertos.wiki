@@ -45,10 +45,10 @@
 * FreeRTOSIPConfig.h を以下から新規プロジェクトのfreertos_configフォルダにコピー
   * コピー元: \src\FreeRTOS-Plus-TCP\test\unit-test\ConfigFiles\FreeRTOSIPConfig.h
   * コピー先: \src\frtos_config\FreeRTOSIPConfig.h
-    * configMAC_ADDR0等のネットワーク関連パラメータが一部無いので追加しておく
-      * 本ページ下部のソースコードリストの内容をコピー＆ペーストすればOK
 * スマートコンフィグレータでFreeRTOSのヒープを128ブロック(128KB)確保し、コード生成する
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio15.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio15.png" width="480px" target="_blank"></a>
+* FreeRTOSConfig.hについて、configMAC_ADDR0等のネットワーク関連パラメータが一部無いので追加しておく
+  * 本ページ下部のソースコードリストの内容をコピー＆ペーストすればOK
 * Etherドライバに必要なセクション「B_ETHERNET_BUFFERS_1」の先頭番地を0x00010000から0x00800000(拡張RAM)に変更
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio16.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio16.png" width="480px" target="_blank"></a>
 * この時点でビルドすると、FreeRTOS+TCPから呼び出される以下ユーザ定義関数群が未定義となる（コンパイルは通る）
