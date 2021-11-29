@@ -47,7 +47,7 @@
   * コピー先: \src\frtos_config\FreeRTOSIPConfig.h
 * スマートコンフィグレータでFreeRTOSのヒープを128ブロック(128KB)確保し、コード生成する
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio15.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio15.png" width="480px" target="_blank"></a>
-* FreeRTOSConfig.hについて、configMAC_ADDR0等のネットワーク関連パラメータが一部無いので追加しておく
+* /freertos_config/FreeRTOSConfig.hについて、configMAC_ADDR0等のネットワーク関連パラメータが一部無いので追加しておく
   * 本ページ下部のソースコードリストの内容をコピー＆ペーストすればOK
 * Etherドライバに必要なセクション「B_ETHERNET_BUFFERS_1」の先頭番地を0x00010000から0x00800000(拡張RAM)に変更
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio16.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio16.png" width="480px" target="_blank"></a>
@@ -62,7 +62,7 @@
     * https://github.com/renesas/rx-driver-package/blob/6ed52180f9c7ed9c82705d9b586fdf96b6bef8b3/source/r_t4_driver_rx/r_t4_driver_rx_vx.xx/r_t4_driver_rx/src/t4_driver.c#L569
 
 ## ソースコードリスト
-### FreeRTOSIPConfig.h
+### /freertos_config/FreeRTOSConfig.h
 ``` *.c
 /*
  * FreeRTOS Kernel V10.0.0
