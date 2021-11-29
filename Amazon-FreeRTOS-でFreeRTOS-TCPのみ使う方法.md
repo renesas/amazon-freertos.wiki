@@ -77,6 +77,9 @@
 * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio18.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio18.png" width="480px" target="_blank"></a>
   * 最適化設定を変更後、ビルドを再度行う
 
+### RX65N RSK用のデバッガ設定を施す
+* <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio21.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio21.png" width="480px" target="_blank"></a>
+
 ### プログラムをダウンロード・実行しDHCPで割り当てられたIPアドレスを調べる
 * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio17.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio17.png" width="480px" target="_blank"></a>
   * /src/rx65n_rsk_freertos_tcp.c の vApplicationIPNetworkEventHook の181行目にブレークを設定し実行
