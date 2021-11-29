@@ -66,6 +66,7 @@
 ## 動作確認
 ### 最適化をOFFにして、デバッグ時にウォッチ可能なローカル変数のスコープを最大化する
 * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio18.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio18.png" width="480px" target="_blank"></a>
+  * 最適化設定を変更後、ビルドを再度行う
 
 ### DHCPで割り当てられたIPアドレスを調べる
 * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio17.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio17.png" width="480px" target="_blank"></a>
