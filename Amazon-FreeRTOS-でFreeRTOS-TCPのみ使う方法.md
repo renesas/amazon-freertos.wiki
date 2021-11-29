@@ -20,6 +20,7 @@
 * FreeRTOS(Kernel Only)が組み込まれた新規プロジェクトに対し以下手順でEtherドライバの追加を行う
   * https://github.com/renesas/rx72n-envision-kit/wiki/1-Ether-TCP-IP
     * 「セクション設定変更」の項目まででOK
+* ここではプロジェクト名は「rx65n_rsk_freertos_tcp」とする
 
 ## FreeRTOS+TCPの組み込み
 * Amazon FreeRTOS 202107.00 (commit: a038063c3b0216e0b4d46d72425388a0c2938b13) のコンポーネントであるFreeRTOS+TCPの参照先を確認
@@ -60,6 +61,8 @@
 * 未定義関数群も実装する
   * 乱数の実装は以下のXorShift method部分を持ってくる
     * https://github.com/renesas/rx-driver-package/blob/6ed52180f9c7ed9c82705d9b586fdf96b6bef8b3/source/r_t4_driver_rx/r_t4_driver_rx_vx.xx/r_t4_driver_rx/src/t4_driver.c#L569
+* 上記反映したコードはソースコードリストの rx65n_rsk_freertos_tcp.c 参照
+  * 
 
 ## ソースコードリスト
 ### /src/freertos_config/FreeRTOSConfig.h
