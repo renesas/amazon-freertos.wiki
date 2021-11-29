@@ -79,7 +79,7 @@
 
 ### プログラムをダウンロード・実行しDHCPで割り当てられたIPアドレスを調べる
 * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio17.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio17.png" width="480px" target="_blank"></a>
-  * /src/rx65n_rsk_freertos_tcp.c の vApplicationIPNetworkEventHook の187行目にブレークを設定し実行
+  * /src/rx65n_rsk_freertos_tcp.c の vApplicationIPNetworkEventHook の181行目にブレークを設定し実行
   * 1秒程度でブレークすることを確認
     * ブレークしない場合は、RX65N RSKに正しくLANケーブルが接続されているか、LANケーブル接続先のネットワークにDHCPサーバが存在するかを確認する
   * この例では、cBuffer に 192.168.1.204 が格納されていることが分かる
