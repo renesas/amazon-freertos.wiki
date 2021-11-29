@@ -68,11 +68,14 @@
 * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio18.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio18.png" width="480px" target="_blank"></a>
   * 最適化設定を変更後、ビルドを再度行う
 
-### DHCPで割り当てられたIPアドレスを調べる
+### プログラムをダウンロード・実行しDHCPで割り当てられたIPアドレスを調べる
 * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio17.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio17.png" width="480px" target="_blank"></a>
+  * /src/rx65n_rsk_freertos_tcp.c の vApplicationIPNetworkEventHook の187行目にブレークを設定し実行
+  * 1秒程度でブレークすることを確認
+    * ブレークしない場合は、RX65N RSKに正しくLANケーブルが接続されているか、LANケーブル接続先のネットワークにDHCPサーバが存在するかを確認する
   * この例では、cBuffer に 192.168.1.204 が格納されていることが分かる
 
-### プログラムをダウンロード・実行し割り当てられたIPアドレスに対しpingで導通確認を行う
+### 割り当てられたIPアドレスに対しpingで導通確認を行う
 * <a href="https://github.com/renesas/amazon-freertos/wiki/data/freertos_plus_tcp_work.PNG" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/freertos_plus_tcp_work.PNG" width="480px" target="_blank"></a>
 
 ## ソースコードリスト
