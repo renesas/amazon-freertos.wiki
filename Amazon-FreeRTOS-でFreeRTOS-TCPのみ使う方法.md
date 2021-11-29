@@ -48,8 +48,10 @@
   * コピー先: /src/frtos_config/FreeRTOSIPConfig.h
   * ucGatewayAddress と ucDNSServerAddress の定義が足りていないので足しておく
     * 上記反映したコードはソースコードリストの FreeRTOSConfig.h 参照 (コード生成しなおしてもカスタム部分は消えないのでこの追加は初回のみ必要であり、コード生成しなおした後はこの追加は不要）
-* スマートコンフィグレータでFreeRTOSのヒープを128ブロック(128KB)確保し、コード生成する
+* スマートコンフィグレータでFreeRTOSのヒープを128ブロック(128KB)確保し
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio15.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio15.png" width="480px" target="_blank"></a>
+* スマートコンフィグレータでMACアドレスの設定を変更し、コード生成する (ルータによってはこの実験用のデフォルトのMACアドレスを受け付けないため)
+  * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio19.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio19.png" width="480px" target="_blank"></a>
 * Etherドライバに必要なセクション「B_ETHERNET_BUFFERS_1」の先頭番地を0x00010000から0x00800000(拡張RAM)に変更
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio16.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio16.png" width="480px" target="_blank"></a>
 * この時点でビルドすると、FreeRTOS+TCPから呼び出される以下ユーザ定義関数群が未定義となる（コンパイルは通る）
