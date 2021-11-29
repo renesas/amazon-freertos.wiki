@@ -36,7 +36,7 @@
   * FreeRTOS-Plus-TCP直下の *.c を使用する
   * FreeRTOS-Plus-TCP/portable
     * BufferManagement
-      * BufferAllocation_1.c のみ使用する
+      * BufferAllocation_2.c のみ使用する
     * Compiler
       * Renesas のみ使用する
     * NetworkInterface
