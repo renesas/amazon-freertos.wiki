@@ -26,7 +26,7 @@
   * r_t4_rx
   * r_t4_driver_rx
   * r_sys_time_rx
-* コンポーネント設定のr_ether_rxでは、RX65N RSKでは以下設定値とする
+* コンポーネント設定のr_ether_rxでは、RX65N RSKに適合した以下設定値とする
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio20.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio20.png" width="480px" target="_blank"></a>
 
 ## FreeRTOS+TCPの組み込み
