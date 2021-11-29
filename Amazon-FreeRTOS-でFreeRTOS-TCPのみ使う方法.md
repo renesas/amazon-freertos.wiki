@@ -43,11 +43,11 @@
       * RX のみ使用する
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio13.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio13.png" width="480px" target="_blank"></a>
 * FreeRTOSIPConfig.h を以下から新規プロジェクトのfreertos_configフォルダにコピー
-  * コピー元: \src\FreeRTOS-Plus-TCP\test\unit-test\ConfigFiles\FreeRTOSIPConfig.h
-  * コピー先: \src\frtos_config\FreeRTOSIPConfig.h
+  * コピー元: /src/FreeRTOS-Plus-TCP/test/unit-test/ConfigFiles/FreeRTOSIPConfig.h
+  * コピー先: /src/frtos_config/FreeRTOSIPConfig.h
 * スマートコンフィグレータでFreeRTOSのヒープを128ブロック(128KB)確保し、コード生成する
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio15.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio15.png" width="480px" target="_blank"></a>
-* /freertos_config/FreeRTOSConfig.hについて、configMAC_ADDR0等のネットワーク関連パラメータが一部無いので追加しておく
+* /src/freertos_config/FreeRTOSConfig.hについて、configMAC_ADDR0等のネットワーク関連パラメータが一部無いので追加しておく
   * 本ページ下部のソースコードリストの内容をコピー＆ペーストすればOK
 * Etherドライバに必要なセクション「B_ETHERNET_BUFFERS_1」の先頭番地を0x00010000から0x00800000(拡張RAM)に変更
   * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio16.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio16.png" width="480px" target="_blank"></a>
@@ -62,7 +62,7 @@
     * https://github.com/renesas/rx-driver-package/blob/6ed52180f9c7ed9c82705d9b586fdf96b6bef8b3/source/r_t4_driver_rx/r_t4_driver_rx_vx.xx/r_t4_driver_rx/src/t4_driver.c#L569
 
 ## ソースコードリスト
-### /freertos_config/FreeRTOSConfig.h
+### /src/freertos_config/FreeRTOSConfig.h
 ``` *.c
 /*
  * FreeRTOS Kernel V10.0.0
@@ -238,4 +238,182 @@ required to ensure flase positive timing errors are not reported. */
 #define configINCLUDE_PLATFORM_H_INSTEAD_OF_IODEFINE_H  1
 
 #endif /* FREERTOS_CONFIG_H */
+```
+
+### /src/rx65n_rsk_freertos_tcp.c
+```*.c
+/***********************************************************************
+*
+*  FILE        : rx65n_rsk_freertos_tcp.c
+*  DATE        : 2021-11-24
+*  DESCRIPTION : Main Program
+*
+*  NOTE:THIS IS A TYPICAL EXAMPLE.
+*
+***********************************************************************/
+#include "FreeRTOS.h"
+#include "FreeRTOS_IP.h"
+#include "FreeRTOSIPConfig.h"
+#include "task.h"
+
+static const uint8_t ucIPAddress[ 4 ] =
+{
+    configIP_ADDR0,
+    configIP_ADDR1,
+    configIP_ADDR2,
+    configIP_ADDR3
+};
+static const uint8_t ucNetMask[ 4 ] =
+{
+    configNET_MASK0,
+    configNET_MASK1,
+    configNET_MASK2,
+    configNET_MASK3
+};
+static const uint8_t ucGatewayAddress[ 4 ] =
+{
+    configGATEWAY_ADDR0,
+    configGATEWAY_ADDR1,
+    configGATEWAY_ADDR2,
+    configGATEWAY_ADDR3
+};
+
+/* The following is the address of an OpenDNS server. */
+static const uint8_t ucDNSServerAddress[ 4 ] =
+{
+    configDNS_SERVER_ADDR0,
+    configDNS_SERVER_ADDR1,
+    configDNS_SERVER_ADDR2,
+    configDNS_SERVER_ADDR3
+};
+
+static uint8_t ucMACAddress[ 6 ] =
+{
+    configMAC_ADDR0,
+    configMAC_ADDR1,
+    configMAC_ADDR2,
+    configMAC_ADDR3,
+    configMAC_ADDR4,
+    configMAC_ADDR5
+}; //XXX
+
+void main_task(void *pvParameters)
+{
+
+	/* Create all other application tasks here */
+    FreeRTOS_IPInit( ucIPAddress,
+                     ucNetMask,
+                     ucGatewayAddress,
+                     ucDNSServerAddress,
+                     ucMACAddress );
+
+	while(1)
+	{
+		vTaskDelay(1);
+	}
+
+	vTaskDelete(NULL);
+
+}
+
+uint32_t ulApplicationGetNextSequenceNumber( uint32_t ulSourceAddress,
+                                             uint16_t usSourcePort,
+                                             uint32_t ulDestinationAddress,
+                                             uint16_t usDestinationPort )
+{
+	uint32_t random;
+	xApplicationGetRandomNumber(&random);
+	return random;
+}
+
+BaseType_t xApplicationGetRandomNumber( uint32_t * pulNumber )
+{
+    static uint32_t y = 2463534242;
+    static uint32_t *z = (uint32_t *)&ucMACAddress[0];
+    uint32_t res;
+    uint32_t lp;
+    uint8_t *bPtr;
+    uint32_t len = 4;
+
+    if(z != NULL)
+    {
+        y ^= *z;
+        z = NULL;
+    }
+    res = len / 4;
+    /* WAIT_LOOP */
+    for (lp = 0; lp < res; lp++)
+    {
+        y = y ^ (y << 13);
+        y = y ^ (y >> 17);
+        y = y ^ (y << 5);
+        bPtr = (uint8_t*) & y;
+#if __LIT
+        *((uint32_t *)pulNumber) = (*(bPtr + 3) << 24) | (*(bPtr + 2) << 16) | (*(bPtr + 1) << 8) | *(bPtr + 0);
+#else
+        *((uint32_t *)data) = y;
+#endif
+        pulNumber += 4;
+    }
+    y = y ^ (y << 13);
+    y = y ^ (y >> 17);
+    y = y ^ (y << 5);
+    res = (uint32_t)len % 4;
+    bPtr = (uint8_t*) & y;
+    switch (res)
+    {
+        case 3:
+#if __LIT
+            *pulNumber++ = bPtr[3];
+            *pulNumber++ = bPtr[2];
+            *pulNumber++ = bPtr[1];
+#else
+            *pulNumber++ = bPtr[0];
+            *pulNumber++ = bPtr[1];
+            *pulNumber++ = bPtr[2];
+#endif
+            break;
+
+        case 2:
+#if __LIT
+            *pulNumber++ = bPtr[3];
+            *pulNumber++ = bPtr[2];
+#else
+            *pulNumber++ = bPtr[0];
+            *pulNumber++ = bPtr[1];
+#endif
+            break;
+
+        case 1:
+#if __LIT
+            *pulNumber++ = bPtr[3];
+#else
+            *pulNumber++ = bPtr[0];
+#endif
+            break;
+
+        default:
+            /* no op */
+            break;
+    }
+    return pdTRUE;
+}
+
+const char * pcApplicationHostnameHook( void )
+{
+    /* This function will be called during the DHCP: the machine will be registered
+     * with an IP address plus this name. */
+    return "RX65NRSK";
+}
+
+void vApplicationIPNetworkEventHook( eIPCallbackEvent_t eNetworkEvent )
+{
+    static BaseType_t xTasksAlreadyCreated = pdFALSE;
+
+    /* If the network has just come up...*/
+    if( ( eNetworkEvent == eNetworkUp ) && ( xTasksAlreadyCreated == pdFALSE ) )
+    {
+        xTasksAlreadyCreated = pdTRUE;
+    }
+}
 ```
