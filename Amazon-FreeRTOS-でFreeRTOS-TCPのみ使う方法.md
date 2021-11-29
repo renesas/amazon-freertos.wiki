@@ -8,6 +8,7 @@
 * 基本的にボード依存のコードはスマートコンフィグレータが吸収するので「RX65N RSK」等のボード名は適宜自分が使用するボードに読み替えること
 * FreeRTOS(Kernel Only)のプロジェクト作成方法は以下参考のこと
   * https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28FreeRTOS%29
+* ここではプロジェクト名は「rx65n_rsk_freertos_tcp」とする
 * ここでは、FreeRTOS(Kernel Only)に対しFreeRTOS+TCPのみを実装し、簡易的なTCP/IP通信の動作確認を行うまでを記す
 
 # 利用した環境
@@ -20,7 +21,13 @@
 * FreeRTOS(Kernel Only)が組み込まれた新規プロジェクトに対し以下手順でEtherドライバの追加を行う
   * https://github.com/renesas/rx72n-envision-kit/wiki/1-Ether-TCP-IP
     * 「セクション設定変更」の項目まででOK
-* ここではプロジェクト名は「rx65n_rsk_freertos_tcp」とする
+* 「端子設定」の項目は省略してOK（プロジェクト新規作成時にボードを選んでいてBDFによりボード依存の設定が実施されるため）
+* コンポーネント設定の以下モジュールはFreeRTOS/FreeRTOS+TCPに代替されるため不要
+  * r_t4_rx
+  * r_t4_driver_rx
+  * r_sys_time_rx
+* コンポーネント設定のr_ether_rxでは、RX65N RSKに適合した以下設定値とする
+  * <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio20.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio20.png" width="480px" target="_blank"></a>
 
 ## FreeRTOS+TCPの組み込み
 * Amazon FreeRTOS 202107.00 (commit: a038063c3b0216e0b4d46d72425388a0c2938b13) のコンポーネントであるFreeRTOS+TCPの参照先を確認
