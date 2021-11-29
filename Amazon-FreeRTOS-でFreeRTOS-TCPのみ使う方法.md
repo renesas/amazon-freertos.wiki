@@ -33,7 +33,8 @@
     * `${workspace_loc:/${ProjName}/src/FreeRTOS-Plus-TCP/portable/Compiler/Renesas}`
     * `${workspace_loc:/${ProjName}/src/FreeRTOS-Plus-TCP/include}`
 * リソースフィルタ機能を活用し、不要なフォルダ・ファイルをフィルタしていく
-  * FreeRTOS-Plus-TCP
+  * FreeRTOS-Plus-TCP直下の *.c を使用する
+  * FreeRTOS-Plus-TCP/portable
     * BufferManagement
       * BufferAllocation_1.c のみ使用する
     * Compiler
