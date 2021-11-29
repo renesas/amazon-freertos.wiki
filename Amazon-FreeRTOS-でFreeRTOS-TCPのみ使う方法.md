@@ -64,7 +64,15 @@
 * 上記反映したコードはソースコードリストの rx65n_rsk_freertos_tcp.c 参照
 
 ## 動作確認
-* 
+### 最適化をOFFにして、デバッグ時にウォッチ可能なローカル変数のスコープを最大化する
+* <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio18.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio18.png" width="480px" target="_blank"></a>
+
+### DHCPで割り当てられたIPアドレスを調べる
+* <a href="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio17.png" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/e2_studio17.png" width="480px" target="_blank"></a>
+  * この例では、cBuffer に 192.168.1.204 が格納されていることが分かる
+
+### プログラムをダウンロード・実行し割り当てられたIPアドレスに対しpingで導通確認を行う
+* <a href="https://github.com/renesas/amazon-freertos/wiki/data/freertos_plus_tcp_work.PNG" target="_blank"><img src="https://github.com/renesas/amazon-freertos/wiki/data/freertos_plus_tcp_work.PNG" width="480px" target="_blank"></a>
 
 ## ソースコードリスト
 ### /src/frtos_config/FreeRTOSIPConfig.h
