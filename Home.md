@@ -6,6 +6,11 @@ Welcome to the amazon-freertos wiki!
   * In the future, there may be more families to be supported.
 * Now we are trying translating this wiki to English.
 
+# Tutorial Videos
+* https://www.youtube.com/watch?v=c2QE48GsvEY (JP)
+* https://www.youtube.com/watch?v=L6KjIfdMbAc (EN)
+* https://www.bilibili.com/video/BV1Wt4y1A7vi/ (CN)
+
 # Products
 ## Product List
 [Product List](https://github.com/renesas/amazon-freertos/wiki/%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E7%8A%B6%E6%B3%81)
