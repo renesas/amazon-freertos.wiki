@@ -12,9 +12,9 @@ Welcome to the amazon-freertos wiki!
 * https://www.youtube.com/watch?v=c2QE48GsvEY (JP)
 * https://www.bilibili.com/video/BV1Wt4y1A7vi/ (CN)
 ## Renesas (same as YouTube contents)
-* https://www.renesas.com/us/en/video/getting-started-freertos-iot-using-smart-configurator-e2-studio
-* https://www.renesas.com/us/ja/video/getting-started-freertos-iot-using-smart-configurator-e2-studio
-* https://www.renesas.com/us/zh/video/getting-started-freertos-iot-using-smart-configurator-e2-studio
+* https://www.renesas.com/us/en/video/getting-started-freertos-iot-using-smart-configurator-e2-studio (EN)
+* https://www.renesas.com/us/ja/video/getting-started-freertos-iot-using-smart-configurator-e2-studio (JP)
+* https://www.renesas.com/us/zh/video/getting-started-freertos-iot-using-smart-configurator-e2-studio (CN)
  
 # Products
 ## Product List
