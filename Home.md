@@ -6,6 +6,15 @@ Welcome to the amazon-freertos wiki!
   * In the future, there may be more families to be supported.
 * Now we are trying translating this wiki to English.
 
+# Important Notice!
+* This repository is now deprecated.
+  * https://github.com/renesas/amazon-freertos#-deprecated
+* Now Renesas is developing new iot-reference repository on:
+  * https://github.com/renesas/iot-reference-rx
+    * Maybe after consolidating this repo for whole of Renesas devices, we would use...
+      * https://github.com/renesas/iot-reference-renesas (now considering)
+* Please visit the URL above if you would like to use [FreeRTOS 202210.01-LTS](https://github.com/FreeRTOS/FreeRTOS-LTS/releases/tag/202210.01-LTS) or later.
+
 # Tutorial Videos
 ## YouTube
 * https://www.youtube.com/watch?v=L6KjIfdMbAc (EN)
