@@ -1,3 +1,7 @@
+# ！注意！
+以下の記事は2020年時点の情報です。
+最新の設定方法は、"[デバイスをAWS-IoTに登録する](https://github.com/renesas/iot-reference-rx/wiki/デバイスをAWS-IoTに登録する)"を参照ください。
+
 # AWSアカウントを取得する
 * [AWSアカウントを取得する](https://aws.amazon.com/jp/?nc2=h_lg) -> 画面右上の「無料サインアップ」ボタンから。
 	* AWS利用検討時には、AWS無料利用枠が使用可能です。
