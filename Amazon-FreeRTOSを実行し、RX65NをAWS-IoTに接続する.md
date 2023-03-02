@@ -1,3 +1,7 @@
+# ！注意！
+以下の記事は2020年時点の情報です。
+最新の設定方法は、"[Amazon FreeRTOSを実行し、RXデバイスをAWS IoTに接続する](https://github.com/renesas/iot-reference-rx/wiki/FreeRTOSプログラムを実行し、AWS-IoTに接続する)"を参照ください。
+
 # IoT Core コントロールパネルで RX65N からのメッセージを待ち受ける設定を行う
 
 * IoT Core コントロールパネルで トピックへのサブスクライブを行う
